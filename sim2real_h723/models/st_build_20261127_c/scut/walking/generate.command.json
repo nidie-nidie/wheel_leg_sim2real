@@ -1,0 +1,32 @@
+{
+  "command": [
+    "E:\\wheel_leg_rl-main\\sim2real_h723\\toolchain\\STEdgeAI\\4.1\\Utilities\\windows\\stedgeai.exe",
+    "generate",
+    "-m",
+    "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\export_20261127_d\\scut\\walking\\network.onnx",
+    "--target",
+    "stm32h7",
+    "--name",
+    "scut_walking",
+    "--c-api",
+    "legacy",
+    "--compression",
+    "none",
+    "--output",
+    "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\st_build_20261127_c\\scut\\walking\\generated",
+    "--workspace",
+    "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\st_build_20261127_c\\scut\\walking\\generate_workspace"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 13.859999999999673,
+  "stdout": {
+    "path": "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\st_build_20261127_c\\scut\\walking\\generate.stdout.log",
+    "bytes": 6183,
+    "sha256": "5012ed36e5b6e3e5be05fadd6530298a0b2948a97ed0d06a5aeb8432e51b2ef2"
+  },
+  "stderr": {
+    "path": "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\st_build_20261127_c\\scut\\walking\\generate.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

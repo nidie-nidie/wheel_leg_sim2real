@@ -1,0 +1,18 @@
+{
+  "command": [
+    "E:\\wheel_leg_rl-main\\sim2real_h723\\toolchain\\STEdgeAI\\4.1\\Utilities\\windows\\stedgeai.exe",
+    "--version"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.09400000000005093,
+  "stdout": {
+    "path": "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\st_build_20261127_c\\version.stdout.log",
+    "bytes": 69,
+    "sha256": "d62df52bec5ce67c37d4c3425ba6c900d30239cdb1ccea24adb86b8d71e6a70e"
+  },
+  "stderr": {
+    "path": "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\st_build_20261127_c\\version.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

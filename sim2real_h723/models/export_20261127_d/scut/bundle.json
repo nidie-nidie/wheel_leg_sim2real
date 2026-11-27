@@ -1,0 +1,156 @@
+{
+  "schema": "H723FamilyModelBundleV1",
+  "family": "scut",
+  "firmware_variants": [
+    "scut_auto",
+    "scut_manual"
+  ],
+  "common_control": {
+    "family": "scut",
+    "action_axis_names": [
+      "jIO",
+      "jIJ",
+      "jAG",
+      "jAB",
+      "jwheel_left",
+      "jwheel_right"
+    ],
+    "observation_axis_names": [
+      "jIO",
+      "jOP",
+      "jAG",
+      "jGH",
+      "jwheel_left",
+      "jwheel_right"
+    ],
+    "wheel_signs": [
+      1.0,
+      -1.0
+    ],
+    "target_types": [
+      "position_rad",
+      "position_rad",
+      "position_rad",
+      "position_rad",
+      "velocity_rad_s",
+      "velocity_rad_s"
+    ],
+    "leg_action_scale_rad": 0.35,
+    "wheel_action_scale_rad_s": 25.0,
+    "raw_action_clipped": false,
+    "pace_sha256": "eed84e538375a41239246503868b5398eb138e020079ce5c2a829d01a284e8b4",
+    "pace_schema": "wheel_leg_pace/provisional_mit_velocity_model/v1",
+    "pace_runtime_contract": {
+      "physics_dt_s": 0.005,
+      "input": "actual_DM_position_targets_and_LK_velocity_targets_with_actual_feedback",
+      "output": "unclipped_actual_motor_current_telemetry_proxy_nm",
+      "DM_delay_semantics": "quantized_target_before_actual_motor_pd_feedback_undelayed",
+      "LK_delay_semantics": "quantized_velocity_target_before_torque_state_feedback_undelayed",
+      "interpolation": "causal_linear_fractional_quantized_targets_only",
+      "feedback_delayed": false,
+      "capability_clamp_owner": "caller_after_additional_friction",
+      "nominal_actual_effort_limits_nm": [
+        18.0,
+        18.0,
+        18.0,
+        18.0,
+        2.42,
+        2.42
+      ],
+      "capability_source": "training_contract_not_hardware_measurement",
+      "mounted_effective_armature_friction_encoder_bias_applied": false,
+      "physical_velocity_or_position_overwrite": false
+    },
+    "pace_binding": {
+      "jIO": "jIO",
+      "jIJ": "jIJ",
+      "jAG": "jAG",
+      "jAB": "jAB",
+      "jwheel_left": "jwheel_left",
+      "jwheel_right": "jwheel_right"
+    },
+    "control_dt_s": 0.02,
+    "response_dt_s": 0.005,
+    "geometry_sha256": "107b1f7123973dd6d7a9abd3e08d1a842908f15a7ccf5e6b7c38c1d569d8e2c0",
+    "geometry_branch": "M+1/N-1",
+    "geometry_plane": "common_hip_local_X_Z",
+    "response_implementation_sha256": "9319282a06f000f0634c483f81642f2c7700fed110a2697c63083d0c6553bb25",
+    "deployment_path": "actual_MIT_position_LK_internal_velocity"
+  },
+  "geometry": {
+    "path": "E:\\wheel_leg_rl-main\\policy_switching\\artifacts\\switch_common_nonwheel60_mujoco_all8_20261123_a\\models\\environment_00\\model.xml",
+    "bytes": 71776,
+    "sha256": "107b1f7123973dd6d7a9abd3e08d1a842908f15a7ccf5e6b7c38c1d569d8e2c0"
+  },
+  "response_implementation": {
+    "path": "E:\\wheel_leg_rl-main\\dreamwaq_supermimic_official\\src\\supermimic_isaac\\mit_velocity_response.py",
+    "bytes": 18204,
+    "sha256": "9319282a06f000f0634c483f81642f2c7700fed110a2697c63083d0c6553bb25"
+  },
+  "model_parameter_bytes": 598716,
+  "models": {
+    "walking": {
+      "checkpoint": {
+        "path": "R:\\wheel_leg_rl_runs\\university_comparison_20261124_4x1000\\training\\02_scut_walking\\learner\\checkpoints\\final.pt",
+        "bytes": 2310791,
+        "sha256": "bd3ebab72e0be737f33b256ecd90ad8f6f649f20aa8402ef484517efc9b209ea"
+      },
+      "export": {
+        "path": "sim2real_h723/models/export_20261127_d/scut/walking/export.json",
+        "bytes": 535182,
+        "sha256": "af973ce3b4e30ea6a27f023c376f58c3d4ae330388dc06e76717ee8a5f8b2e49"
+      },
+      "network": {
+        "path": "sim2real_h723/models/export_20261127_d/scut/walking/network.onnx",
+        "bytes": 322048,
+        "sha256": "4a3624894c864ee4e30143288c23192e2ab5693efdbba4f8c4c718d7c1e3ed2c"
+      },
+      "network_name": "scut_walking",
+      "action_reference_rad": [
+        0.177762970328331,
+        -0.24035078287124634,
+        0.031998418271541595,
+        -0.9609647393226624
+      ],
+      "observation_reference_rad": [
+        0.33367157,
+        -0.37150037,
+        0.33367112,
+        0.37148619
+      ]
+    },
+    "recovery": {
+      "checkpoint": {
+        "path": "R:\\wheel_leg_rl_runs\\university_comparison_20261125_scut_tgs_reset_a\\train\\checkpoint_001000.pt",
+        "bytes": 18352627,
+        "sha256": "0893242eecd989c5e8d5b44dad1ce58edcc1e37cc2200fdf59cf051f57edbbab"
+      },
+      "export": {
+        "path": "sim2real_h723/models/export_20261127_d/scut/recovery/export.json",
+        "bytes": 526063,
+        "sha256": "f69fd9b459ef5091f846f9948e79338536ca51f595c7433c0bf19af57bcf8c78"
+      },
+      "network": {
+        "path": "sim2real_h723/models/export_20261127_d/scut/recovery/network.onnx",
+        "bytes": 281076,
+        "sha256": "1622389f3425ffbc5838e85d5f7bde0a2c06dbefb78c3ab971c36dd5ace356e1"
+      },
+      "network_name": "scut_recovery",
+      "action_reference_rad": [
+        0.33367156982421875,
+        -0.33366918563842773,
+        0.33367112278938293,
+        -0.33366817235946655
+      ],
+      "observation_reference_rad": [
+        0.33367156982421875,
+        -0.3715003728866577,
+        0.33367112278938293,
+        0.37148618698120117
+      ]
+    }
+  },
+  "st_verified": false,
+  "hardware_verified": false,
+  "bundle_id": "65b702c075b47598b6322506f512af02d420d3574ff9ebb17a084bcd34192925"
+}

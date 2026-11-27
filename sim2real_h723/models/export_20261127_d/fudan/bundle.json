@@ -1,0 +1,156 @@
+{
+  "schema": "H723FamilyModelBundleV1",
+  "family": "fudan",
+  "firmware_variants": [
+    "fudan_auto",
+    "fudan_manual"
+  ],
+  "common_control": {
+    "family": "fudan",
+    "action_axis_names": [
+      "jIO",
+      "jOP",
+      "jAG",
+      "jGH",
+      "jwheel_left",
+      "jwheel_right"
+    ],
+    "observation_axis_names": [
+      "jIO",
+      "jOP",
+      "jAG",
+      "jGH",
+      "jwheel_left",
+      "jwheel_right"
+    ],
+    "wheel_signs": [
+      1.0,
+      -1.0
+    ],
+    "target_types": [
+      "position_rad",
+      "position_rad",
+      "position_rad",
+      "position_rad",
+      "velocity_rad_s",
+      "velocity_rad_s"
+    ],
+    "leg_action_scale_rad": 0.35,
+    "wheel_action_scale_rad_s": 25.0,
+    "raw_action_clipped": false,
+    "pace_sha256": "eed84e538375a41239246503868b5398eb138e020079ce5c2a829d01a284e8b4",
+    "pace_schema": "wheel_leg_pace/provisional_mit_velocity_model/v1",
+    "pace_runtime_contract": {
+      "physics_dt_s": 0.005,
+      "input": "actual_DM_position_targets_and_LK_velocity_targets_with_actual_feedback",
+      "output": "unclipped_actual_motor_current_telemetry_proxy_nm",
+      "DM_delay_semantics": "quantized_target_before_actual_motor_pd_feedback_undelayed",
+      "LK_delay_semantics": "quantized_velocity_target_before_torque_state_feedback_undelayed",
+      "interpolation": "causal_linear_fractional_quantized_targets_only",
+      "feedback_delayed": false,
+      "capability_clamp_owner": "caller_after_additional_friction",
+      "nominal_actual_effort_limits_nm": [
+        18.0,
+        18.0,
+        18.0,
+        18.0,
+        2.42,
+        2.42
+      ],
+      "capability_source": "training_contract_not_hardware_measurement",
+      "mounted_effective_armature_friction_encoder_bias_applied": false,
+      "physical_velocity_or_position_overwrite": false
+    },
+    "pace_binding": {
+      "jIO": "jIO",
+      "jOP": "jIJ",
+      "jAG": "jAG",
+      "jGH": "jAB",
+      "jwheel_left": "jwheel_left",
+      "jwheel_right": "jwheel_right"
+    },
+    "control_dt_s": 0.02,
+    "response_dt_s": 0.005,
+    "geometry_sha256": "107b1f7123973dd6d7a9abd3e08d1a842908f15a7ccf5e6b7c38c1d569d8e2c0",
+    "geometry_branch": "M+1/N-1",
+    "geometry_plane": "common_hip_local_X_Z",
+    "response_implementation_sha256": "9319282a06f000f0634c483f81642f2c7700fed110a2697c63083d0c6553bb25",
+    "deployment_path": "virtual_proxy_J_transpose_actual_cap"
+  },
+  "geometry": {
+    "path": "E:\\wheel_leg_rl-main\\policy_switching\\artifacts\\switch_common_nonwheel60_mujoco_all8_20261123_a\\models\\environment_00\\model.xml",
+    "bytes": 71776,
+    "sha256": "107b1f7123973dd6d7a9abd3e08d1a842908f15a7ccf5e6b7c38c1d569d8e2c0"
+  },
+  "response_implementation": {
+    "path": "E:\\wheel_leg_rl-main\\dreamwaq_supermimic_official\\src\\supermimic_isaac\\mit_velocity_response.py",
+    "bytes": 18204,
+    "sha256": "9319282a06f000f0634c483f81642f2c7700fed110a2697c63083d0c6553bb25"
+  },
+  "model_parameter_bytes": 598716,
+  "models": {
+    "walking": {
+      "checkpoint": {
+        "path": "R:\\wheel_leg_rl_runs\\university_comparison_20261124_4x1000\\training\\01_fudan_walking\\learner\\checkpoints\\final.pt",
+        "bytes": 2290759,
+        "sha256": "8b54f4e0d0cc7d197ac9b94d2d72d3724b848f02679eab347fcc02c4a2b42687"
+      },
+      "export": {
+        "path": "sim2real_h723/models/export_20261127_d/fudan/walking/export.json",
+        "bytes": 512085,
+        "sha256": "1b84ea9ffa03c2df83829537b333a76fdce77ef98006196580a639507c5e0533"
+      },
+      "network": {
+        "path": "sim2real_h723/models/export_20261127_d/fudan/walking/network.onnx",
+        "bytes": 322048,
+        "sha256": "6297d3a786d5901a712be396148b4f2d78de80e6904df0d6df24e0b5837aed3f"
+      },
+      "network_name": "fudan_walking",
+      "action_reference_rad": [
+        0.177762970328331,
+        -0.2137187272310257,
+        0.031998418271541595,
+        0.6061705350875854
+      ],
+      "observation_reference_rad": [
+        0.33367157,
+        -0.37150037,
+        0.33367112,
+        0.37148619
+      ]
+    },
+    "recovery": {
+      "checkpoint": {
+        "path": "R:\\wheel_leg_rl_runs\\university_comparison_20261125_fudan_recovery_retrain_a\\training\\fudan_recovery\\checkpoint_001000.pt",
+        "bytes": 10223923,
+        "sha256": "df574e28a337664070f3799395b4a6ade83c75ce9a57cc01b91369919d68339a"
+      },
+      "export": {
+        "path": "sim2real_h723/models/export_20261127_d/fudan/recovery/export.json",
+        "bytes": 488869,
+        "sha256": "721219cc2a6410791818385a2aea1e06a3c4145fac0463cd84271da7ce20a77e"
+      },
+      "network": {
+        "path": "sim2real_h723/models/export_20261127_d/fudan/recovery/network.onnx",
+        "bytes": 281076,
+        "sha256": "a2def7cc7dba32d38ba4efce4875abb92521477ffb15e51f0e5a6684b013dd89"
+      },
+      "network_name": "fudan_recovery",
+      "action_reference_rad": [
+        0.33367156982421875,
+        -0.3715003728866577,
+        0.33367112278938293,
+        0.37148618698120117
+      ],
+      "observation_reference_rad": [
+        0.33367156982421875,
+        -0.3715003728866577,
+        0.33367112278938293,
+        0.37148618698120117
+      ]
+    }
+  },
+  "st_verified": false,
+  "hardware_verified": false,
+  "bundle_id": "6cd53128cfa19d61c522e97940bce18896a27681422d287c057e38f9d1bbfa45"
+}

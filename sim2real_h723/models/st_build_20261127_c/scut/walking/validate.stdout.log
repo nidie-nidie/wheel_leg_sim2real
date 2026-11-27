@@ -1,0 +1,138 @@
+ST Edge AI Core v4.1.0-20732 33a7f37f5
+PASS:   0%|          | 0/195 [00:00<?, ?it/s]PASS:  34%|███▍      | 66/195 [00:00<00:00, 657.21it/s]PASS:  74%|███████▍  | 145/195 [00:00<00:00, 719.55it/s]                                                        
+PASS:  74%|███████▍  | 145/195 [00:01<00:00, 719.55it/s]                                                        Setting validation data...
+PASS:  74%|███████▍  | 145/195 [00:01<00:00, 719.55it/s]                                                         loading file: E:\wheel_leg_rl-main\sim2real_h723\models\export_20261127_d\scut\walking\golden_history.npy
+PASS:  74%|███████▍  | 145/195 [00:01<00:00, 719.55it/s]                                                           samples are reshaped: (64, 125) -> (64, 1, 1, 125)
+PASS:  74%|███████▍  | 145/195 [00:01<00:00, 719.55it/s]                                                         loading file: E:\wheel_leg_rl-main\sim2real_h723\models\export_20261127_d\scut\walking\golden_actions.npy
+PASS:  74%|███████▍  | 145/195 [00:01<00:00, 719.55it/s]                                                           samples are reshaped: (64, 6) -> (64, 1, 1, 6)
+PASS:  74%|███████▍  | 145/195 [00:01<00:00, 719.55it/s]                                                           I[1]: (64, 1, 1, 125)/float32, min/max=[-2.794279, 2.755218], mean/std=[-0.012419, 0.416252]
+PASS:  74%|███████▍  | 145/195 [00:01<00:00, 719.55it/s]                                                           O[1]: (64, 1, 1, 6)/float32, min/max=[-2.669530, 2.704359], mean/std=[-0.000023, 0.997824]
+PASS:  74%|███████▍  | 145/195 [00:01<00:00, 719.55it/s]                                                        
+Creating c (debug) info json file E:\wheel_leg_rl-main\sim2real_h723\models\st_build_20261127_c\scut\walking\validate\scut_walking_c_info_valid.json
+PASS:  74%|███████▍  | 145/195 [00:01<00:00, 719.55it/s]                                                        Copying the AI runtime files to the user workspace: E:\wheel_leg_rl-main\sim2real_h723\models\st_build_20261127_c\scut\walking\validate_workspace\inspector_scut_walking\workspace
+PASS:  74%|███████▍  | 145/195 [00:01<00:00, 719.55it/s]                                                         from: E:\wheel_leg_rl-main\sim2real_h723\toolchain\STEdgeAI\4.1\Utilities\windows\targets\common\EmbedNets\tools\inspector\workspace
+PASS:  74%|███████▍  | 145/195 [00:01<00:00, 719.55it/s]                                                         
+ Exec/report summary (validate)
+ -----------------------------------------------------------------------------------------------------------------------
+ model file         :   E:/wheel_leg_rl-main/sim2real_h723/models/export_20261127_d/scut/walking/network.onnx           
+ type               :   onnx                                                                                            
+ c_name             :   scut_walking                                                                                    
+ compression        :   none                                                                                            
+ options            :   allocate-inputs, allocate-outputs                                                               
+ optimization       :   balanced                                                                                        
+ target/series      :   stm32h7/stm32h7                                                                                 
+ workspace dir      :   E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/scut/walking/validate_workspace   
+ output dir         :   E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/scut/walking/validate             
+ vinput files       :   E:/wheel_leg_rl-main/sim2real_h723/models/export_20261127_d/scut/walking/golden_history.npy     
+ voutput files      :   E:/wheel_leg_rl-main/sim2real_h723/models/export_20261127_d/scut/walking/golden_actions.npy     
+ model_fmt          :   float                                                                                           
+ model_name         :   network                                                                                         
+ model_hash         :   0xd96544bb5fc61ef5be349a2f83484b8d                                                              
+ params #           :   79,721 items (311.41 KiB)                                                                       
+ -----------------------------------------------------------------------------------------------------------------------
+ input 1/1          :   'history', f32<1x1x125>, 500 Bytes, activations                                                 
+ output 1/1         :   'action', f32<1x1x6>, 24 Bytes, activations                                                     
+ macc               :   86,761                                                                                          
+ weights (ro)       :   318,884 B (311.41 KiB) (1 segment)                                                              
+ activations (rw)   :   1,536 B (1.50 KiB) (1 segment) *                                                                
+ ram (total)        :   1,536 B (1.50 KiB) = 1,536 + 0 + 0                                                              
+ -----------------------------------------------------------------------------------------------------------------------
+ (*) 'input'/'output' buffers are allocated in the activations buffer
+PASS:  74%|███████▍  | 145/195 [00:02<00:00, 719.55it/s]                                                        
+Running the ONNX model...
+PASS:  74%|███████▍  | 145/195 [00:02<00:00, 719.55it/s]                                                        
+PASS:  74%|███████▍  | 145/195 [00:02<00:00, 719.55it/s]                                                        Running the ST.AI c-model (AI RUNNER)...(name=scut_walking, mode=HOST)
+PASS:  74%|███████▍  | 145/195 [00:02<00:00, 719.55it/s]                                                        
+PASS:  74%|███████▍  | 145/195 [00:02<00:00, 719.55it/s]                                                         DLL Driver v2.0 - Direct Python binding (E:\wheel_leg_rl-main\sim2real_h723\models\st_build_20261127_c\scut\walking\validate_workspace\inspector_scut_walking\workspace\lib\libai_scut_walking.dll) ['scut_walking']
+PASS:  74%|███████▍  | 145/195 [00:02<00:00, 719.55it/s]                                                        
+PASS:  74%|███████▍  | 145/195 [00:02<00:00, 719.55it/s]                                                          Summary 'scut_walking' - ['scut_walking']
+PASS:  74%|███████▍  | 145/195 [00:02<00:00, 719.55it/s]                                                          ------------------------------------------------------------------------------------------------
+PASS:  74%|███████▍  | 145/195 [00:02<00:00, 719.55it/s]                                                          I[1 / 1] 'input_1'    :   f32[1,1,1,125], 500 Bytes, in activations buffer
+PASS:  74%|███████▍  | 145/195 [00:02<00:00, 719.55it/s]                                                          O[1 / 1] 'output_1'   :   f32[1,1,1,6], 24 Bytes, in activations buffer
+PASS:  74%|███████▍  | 145/195 [00:02<00:00, 719.55it/s]                                                          n_nodes               :   15
+PASS:  74%|███████▍  | 145/195 [00:02<00:00, 719.55it/s]                                                          activations           :   1536
+PASS:  74%|███████▍  | 145/195 [00:02<00:00, 719.55it/s]                                                          weights               :   318884
+PASS:  74%|███████▍  | 145/195 [00:02<00:00, 719.55it/s]                                                          macc                  :   86761
+PASS:  74%|███████▍  | 145/195 [00:02<00:00, 719.55it/s]                                                          hash                  :   0xd96544bb5fc61ef5be349a2f83484b8d
+PASS:  74%|███████▍  | 145/195 [00:02<00:00, 719.55it/s]                                                          compile_datetime      :   Nov 27 2026 11:35:38
+PASS:  74%|███████▍  | 145/195 [00:02<00:00, 719.55it/s]                                                          ------------------------------------------------------------------------------------------------
+PASS:  74%|███████▍  | 145/195 [00:02<00:00, 719.55it/s]                                                          protocol              :   DLL Driver v2.0 - Direct Python binding
+PASS:  74%|███████▍  | 145/195 [00:02<00:00, 719.55it/s]                                                          tools                 :   ST.AI (legacy api) v4.1.0
+PASS:  74%|███████▍  | 145/195 [00:02<00:00, 719.55it/s]                                                          runtime lib           :   v12.1.0
+PASS:  74%|███████▍  | 145/195 [00:02<00:00, 719.55it/s]                                                          capabilities          :   IO_ONLY, PER_LAYER, PER_LAYER_WITH_DATA
+PASS:  74%|███████▍  | 145/195 [00:02<00:00, 719.55it/s]                                                          device.desc           :   AMD64, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, Windows
+PASS:  74%|███████▍  | 145/195 [00:02<00:00, 719.55it/s]                                                          ------------------------------------------------------------------------------------------------
+PASS:  74%|███████▍  | 145/195 [00:02<00:00, 719.55it/s]                                                        
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                         NOTE: The duration and execution time per layer are just indications. They depend on the host machine's workload.
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                        
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          ST.AI Profiling results v2.0 - "scut_walking"
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          ------------------------------------------------------------
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          nb sample(s)   :   64
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          duration       :   0.028 ms by sample (0.023/0.051/0.003)
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          macc           :   86761
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          ------------------------------------------------------------
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                        
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          Statistic per tensor
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          ----------------------------------------------------------------------------------
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          tensor   #    type[shape]:size          min     max     mean      std  name
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          ----------------------------------------------------------------------------------
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          I.0      64   f32[1,1,1,125]:500     -2.794   2.755   -0.012    0.416  input_1
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          O.0      64   f32[1,1,1,6]:24        -2.670   2.704   -0.000    0.998  output_1
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          ----------------------------------------------------------------------------------
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                        
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                        Saving validation data...
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                         output directory: E:\wheel_leg_rl-main\sim2real_h723\models\st_build_20261127_c\scut\walking\validate
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                         creating E:\wheel_leg_rl-main\sim2real_h723\models\st_build_20261127_c\scut\walking\validate\scut_walking_val_io.npz
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                         m_outputs_1: (64, 6)/float64, min/max=[-2.669530, 2.704359], mean/std=[-0.000023, 0.997824], action
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                         c_outputs_1: (64, 1, 1, 6)/float32, min/max=[-2.669530, 2.704359], mean/std=[-0.000023, 0.997824], action
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                        
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                        Computing the metrics...
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                        
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                         Accuracy report #1 for the generated HOST C-model
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                         ----------------------------------------------------------------------------------------------------
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                         notes: - ACC metric is not computed ("--classifier" option can be used to force it)
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                                - computed against the provided ground truth values
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                                - 64 samples (6 items per sample)
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                        
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          acc=n.a. rmse=0.000000291 mae=0.000000210 l2r=0.000000292 mean=0.000000 std=0.000000 snr=130.703720 nse=1.000000 cos=1.000000
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                        
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                         Accuracy report #1 for the reference model
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                         ----------------------------------------------------------------------------------------------------
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                         notes: - data type is different: r/float32 instead p/float64
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                                - p/float64 data are converted to np.float32
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                                - ACC metric is not computed ("--classifier" option can be used to force it)
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                                - computed against the provided ground truth values
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                                - 64 samples (6 items per sample)
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                        
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          acc=n.a. rmse=0.000000288 mae=0.000000211 l2r=0.000000289 mean=0.000000 std=0.000000 snr=130.780701 nse=1.000000 cos=1.000000
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                        
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                         Cross accuracy report #1 (reference vs C-model)
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                         ----------------------------------------------------------------------------------------------------
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                         notes: - data type is different: r/float64 instead p/float32
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                                - ACC metric is not computed ("--classifier" option can be used to force it)
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                                - the output of the reference model is used as ground truth/reference value
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                                - 64 samples (6 items per sample)
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                        
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          acc=n.a. rmse=0.000000214 mae=0.000000145 l2r=0.000000215 mean=-0.000000 std=0.000000 snr=133.362747 nse=1.000000 cos=1.000000
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                        
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                         Evaluation report (summary)
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                         ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                         Output              acc    rmse          mae           l2r           mean        std        snr          nse        cos        tensor
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                         ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                         HOST c-model #1     n.a.   0.000000291   0.000000210   0.000000292   0.000000    0.000000   130.703720   1.000000   1.000000   'action', 64 x f32<1x1x6>, m_id=[23]
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                         original model #1   n.a.   0.000000288   0.000000211   0.000000289   0.000000    0.000000   130.780701   1.000000   1.000000   'action', 64 x f32<1x1x6>, m_id=[23]
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                         X-cross #1          n.a.   0.000000214   0.000000145   0.000000215   -0.000000   0.000000   133.362747   1.000000   1.000000   'action', 64 x f32<1x1x6>, m_id=[23]
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                         ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                        
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          acc  : Accuracy (class, axis=-1)
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          rmse : Root Mean Squared Error
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          mae  : Mean Absolute Error
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          l2r  : L2 relative error
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          mean : Mean error
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          std  : Standard deviation error
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          snr  : Signal-to-Noise Ratio (SNR), bigger is better
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          nse  : Nash-Sutcliffe efficiency criteria, bigger is better, best=1, range=(-inf, 1]
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                          cos  : COsine Similarity, bigger is better, best=1, range=(0, 1]
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                        
+Creating txt report file E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/scut/walking/validate/scut_walking_validate_report.txt
+PASS:  74%|███████▍  | 145/195 [00:03<00:00, 719.55it/s]                                                        elapsed time (VALIDATE): 14.337s

@@ -1,0 +1,167 @@
+{
+  "schema": "H723STModelBuildV1",
+  "network_name": "scut_walking",
+  "export": {
+    "path": "sim2real_h723/models/export_20261127_d/scut/walking/export.json",
+    "bytes": 535182,
+    "sha256": "af973ce3b4e30ea6a27f023c376f58c3d4ae330388dc06e76717ee8a5f8b2e49"
+  },
+  "commands": {
+    "analyze": {
+      "command": [
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\toolchain\\STEdgeAI\\4.1\\Utilities\\windows\\stedgeai.exe",
+        "analyze",
+        "-m",
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\export_20261127_d\\scut\\walking\\network.onnx",
+        "--target",
+        "stm32h7",
+        "--name",
+        "scut_walking",
+        "--c-api",
+        "legacy",
+        "--compression",
+        "none",
+        "--output",
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\st_build_20261127_c\\scut\\walking\\analyze",
+        "--workspace",
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\st_build_20261127_c\\scut\\walking\\analyze_workspace"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 13.484999999999673,
+      "stdout": {
+        "path": "sim2real_h723/models/st_build_20261127_c/scut/walking/analyze.stdout.log",
+        "bytes": 33440,
+        "sha256": "fbd724bfcf93a6d4f1ef215fb22507bc7211ffb3442f802da03002fcfb0f9f7e"
+      },
+      "stderr": {
+        "path": "sim2real_h723/models/st_build_20261127_c/scut/walking/analyze.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "validate": {
+      "command": [
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\toolchain\\STEdgeAI\\4.1\\Utilities\\windows\\stedgeai.exe",
+        "validate",
+        "-m",
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\export_20261127_d\\scut\\walking\\network.onnx",
+        "--target",
+        "stm32h7",
+        "--name",
+        "scut_walking",
+        "--c-api",
+        "legacy",
+        "--compression",
+        "none",
+        "--output",
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\st_build_20261127_c\\scut\\walking\\validate",
+        "--workspace",
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\st_build_20261127_c\\scut\\walking\\validate_workspace",
+        "--mode",
+        "host",
+        "--valinput",
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\export_20261127_d\\scut\\walking\\golden_history.npy",
+        "--valoutput",
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\export_20261127_d\\scut\\walking\\golden_actions.npy",
+        "--save-csv"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 14.655999999999949,
+      "stdout": {
+        "path": "sim2real_h723/models/st_build_20261127_c/scut/walking/validate.stdout.log",
+        "bytes": 24689,
+        "sha256": "79c3a2d6a45e25b127c8ce7e8357b6971d125e425085c82ac1d1d0ebcd8a3323"
+      },
+      "stderr": {
+        "path": "sim2real_h723/models/st_build_20261127_c/scut/walking/validate.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "generate": {
+      "command": [
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\toolchain\\STEdgeAI\\4.1\\Utilities\\windows\\stedgeai.exe",
+        "generate",
+        "-m",
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\export_20261127_d\\scut\\walking\\network.onnx",
+        "--target",
+        "stm32h7",
+        "--name",
+        "scut_walking",
+        "--c-api",
+        "legacy",
+        "--compression",
+        "none",
+        "--output",
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\st_build_20261127_c\\scut\\walking\\generated",
+        "--workspace",
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\st_build_20261127_c\\scut\\walking\\generate_workspace"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 13.859999999999673,
+      "stdout": {
+        "path": "sim2real_h723/models/st_build_20261127_c/scut/walking/generate.stdout.log",
+        "bytes": 6183,
+        "sha256": "5012ed36e5b6e3e5be05fadd6530298a0b2948a97ed0d06a5aeb8432e51b2ef2"
+      },
+      "stderr": {
+        "path": "sim2real_h723/models/st_build_20261127_c/scut/walking/generate.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "target": "stm32h7",
+  "c_api": "legacy",
+  "dtype": "float32",
+  "compression": "none",
+  "activation_bytes": 1536,
+  "st_host_numeric_verified": true,
+  "st_host_max_absolute_error": 1.4901161193847656e-06,
+  "validation_file": {
+    "path": "sim2real_h723/models/st_build_20261127_c/scut/walking/validate/scut_walking_val_io.npz",
+    "bytes": 69642,
+    "sha256": "ba92884d16858306e0bf5fc6ad30eb712215c5c3d3dc8b44cca759385c66b3dc"
+  },
+  "sources": [
+    {
+      "path": "sim2real_h723/models/st_build_20261127_c/scut/walking/generated/scut_walking.c",
+      "bytes": 40998,
+      "sha256": "b33254d4af7f6ecc6a1d3a16b4ac30b1ea4873657b75477b7d6e0df6aeabee5d"
+    },
+    {
+      "path": "sim2real_h723/models/st_build_20261127_c/scut/walking/generated/scut_walking_data.c",
+      "bytes": 3648,
+      "sha256": "ee5d02deb4cf007fc4ff7a97dbb03602d64711a30a3dedde79bfaf3f27b0cebc"
+    },
+    {
+      "path": "sim2real_h723/models/st_build_20261127_c/scut/walking/generated/scut_walking_data_params.c",
+      "bytes": 868348,
+      "sha256": "e74b1fba9df6e3fa6ae130fbe97a1f75c62d10958f28b5856a8223314387f2db"
+    }
+  ],
+  "headers": [
+    {
+      "path": "sim2real_h723/models/st_build_20261127_c/scut/walking/generated/scut_walking.h",
+      "bytes": 9587,
+      "sha256": "26b83e446af99b12cbd8f3e37819291a9784877ee8d048808bdb42076154266c"
+    },
+    {
+      "path": "sim2real_h723/models/st_build_20261127_c/scut/walking/generated/scut_walking_config.h",
+      "bytes": 1573,
+      "sha256": "6b8ce33053c3f05b73692ac1ca9cb31c09d4a7b46fb17ca0688941174f3fc574"
+    },
+    {
+      "path": "sim2real_h723/models/st_build_20261127_c/scut/walking/generated/scut_walking_data.h",
+      "bytes": 2426,
+      "sha256": "7a65a891d110834032641ada72e315fc301dc10a4a57277d543179b774a755f4"
+    },
+    {
+      "path": "sim2real_h723/models/st_build_20261127_c/scut/walking/generated/scut_walking_data_params.h",
+      "bytes": 1873,
+      "sha256": "c47a83791ceb8d2a47834188e85b48fbdcdef5fcefc7b2e8dce8e1773174bef8"
+    }
+  ],
+  "keil_link_verified": false,
+  "hardware_verified": false
+}

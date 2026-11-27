@@ -1,0 +1,41 @@
+ST Edge AI Core v4.1.0-20732 33a7f37f5
+PASS:   0%|          | 0/180 [00:00<?, ?it/s]PASS:  70%|███████   | 126/180 [00:00<00:00, 1241.17it/s]                                                         
+Creating c (debug) info json file E:\wheel_leg_rl-main\sim2real_h723\models\st_build_20261127_c\fudan\recovery\generated\fudan_recovery_c_info.json
+PASS:  70%|███████   | 126/180 [00:00<00:00, 1241.17it/s]                                                          
+ Exec/report summary (generate)
+ -------------------------------------------------------------------------------------------------------------------------
+ model file         :   E:/wheel_leg_rl-main/sim2real_h723/models/export_20261127_d/fudan/recovery/network.onnx           
+ type               :   onnx                                                                                              
+ c_name             :   fudan_recovery                                                                                    
+ compression        :   none                                                                                              
+ options            :   allocate-inputs, allocate-outputs                                                                 
+ optimization       :   balanced                                                                                          
+ target/series      :   stm32h7/stm32h7                                                                                   
+ workspace dir      :   E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/fudan/recovery/generate_workspace   
+ output dir         :   E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/fudan/recovery/generated            
+ model_fmt          :   float                                                                                             
+ model_name         :   network                                                                                           
+ model_hash         :   0x6333559ab2101d2c084f178d2a6b6184                                                                
+ params #           :   69,958 items (273.27 KiB)                                                                         
+ -------------------------------------------------------------------------------------------------------------------------
+ input 1/1          :   'history', f32<1x1x110>, 440 Bytes, activations                                                   
+ output 1/1         :   'action', f32<1x1x6>, 24 Bytes, activations                                                       
+ macc               :   74,886                                                                                            
+ weights (ro)       :   279,832 B (273.27 KiB) (1 segment)                                                                
+ activations (rw)   :   1,536 B (1.50 KiB) (1 segment) *                                                                  
+ ram (total)        :   1,536 B (1.50 KiB) = 1,536 + 0 + 0                                                                
+ -------------------------------------------------------------------------------------------------------------------------
+ (*) 'input'/'output' buffers are allocated in the activations buffer
+PASS:  70%|███████   | 126/180 [00:00<00:00, 1241.17it/s]                                                         
+PASS:  70%|███████   | 126/180 [00:00<00:00, 1241.17it/s]                                                          Generated files (7)
+PASS:  70%|███████   | 126/180 [00:00<00:00, 1241.17it/s]                                                          --------------------------------------------------------------------------------------------------------------------- ----------
+PASS:  70%|███████   | 126/180 [00:00<00:00, 1241.17it/s]                                                          E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/fudan/recovery/generated/fudan_recovery_data_params.h       1.9 KB
+PASS:  70%|███████   | 126/180 [00:00<00:00, 1241.17it/s]                                                          E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/fudan/recovery/generated/fudan_recovery_data_params.c     744.3 KB
+PASS:  70%|███████   | 126/180 [00:00<00:00, 1241.17it/s]                                                          E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/fudan/recovery/generated/fudan_recovery_data.h              2.4 KB
+PASS:  70%|███████   | 126/180 [00:00<00:00, 1241.17it/s]                                                          E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/fudan/recovery/generated/fudan_recovery_data.c              3.6 KB
+PASS:  70%|███████   | 126/180 [00:00<00:00, 1241.17it/s]                                                          E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/fudan/recovery/generated/fudan_recovery_config.h            1.5 KB
+PASS:  70%|███████   | 126/180 [00:00<00:00, 1241.17it/s]                                                          E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/fudan/recovery/generated/fudan_recovery.h                   9.5 KB
+PASS:  70%|███████   | 126/180 [00:00<00:00, 1241.17it/s]                                                          E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/fudan/recovery/generated/fudan_recovery.c                  24.8 KB
+PASS:  70%|███████   | 126/180 [00:00<00:00, 1241.17it/s]                                                         
+Creating txt report file E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/fudan/recovery/generated/fudan_recovery_generate_report.txt
+PASS:  70%|███████   | 126/180 [00:00<00:00, 1241.17it/s]                                                         elapsed time (GENERATE): 11.610s

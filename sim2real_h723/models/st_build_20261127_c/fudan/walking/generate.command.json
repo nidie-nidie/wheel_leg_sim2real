@@ -1,0 +1,32 @@
+{
+  "command": [
+    "E:\\wheel_leg_rl-main\\sim2real_h723\\toolchain\\STEdgeAI\\4.1\\Utilities\\windows\\stedgeai.exe",
+    "generate",
+    "-m",
+    "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\export_20261127_d\\fudan\\walking\\network.onnx",
+    "--target",
+    "stm32h7",
+    "--name",
+    "fudan_walking",
+    "--c-api",
+    "legacy",
+    "--compression",
+    "none",
+    "--output",
+    "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\st_build_20261127_c\\fudan\\walking\\generated",
+    "--workspace",
+    "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\st_build_20261127_c\\fudan\\walking\\generate_workspace"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 13.717999999999847,
+  "stdout": {
+    "path": "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\st_build_20261127_c\\fudan\\walking\\generate.stdout.log",
+    "bytes": 6225,
+    "sha256": "99c1c9f49d657c3d091c0e13a61cfa921bcc23a300a142ff966028c50dbfb6ca"
+  },
+  "stderr": {
+    "path": "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\st_build_20261127_c\\fudan\\walking\\generate.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

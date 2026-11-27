@@ -1,0 +1,94 @@
+{
+  "schema": "H723FP32LayerDiagnosticsV1",
+  "unit_roundoff": 5.960464477539063e-08,
+  "dot_product_budget": "gamma_(2*n+2) * (abs(input) @ abs(weight).T + abs(bias)); gamma_k=k*u/(1-k*u)",
+  "scope": "Gemm local arithmetic compared on identical ONNX inputs; ELU local error against float64 expm1; propagated Torch/ONNX error reported separately",
+  "layers": [
+    {
+      "name": "actor.0",
+      "operator": "Gemm",
+      "propagated_max_absolute_error": 9.5367431640625e-07,
+      "propagated_max_ulp": 57344,
+      "elements": 16384,
+      "onnx_local_max_absolute_error": 6.992588770238228e-07,
+      "onnx_local_max_budget_fraction": 0.01912842358137263,
+      "torch_local_max_absolute_error": 2.5441543938242717e-07,
+      "torch_local_max_budget_fraction": 0.0065746981420353205,
+      "dot_product_gamma": 1.3232406234394552e-05
+    },
+    {
+      "name": "actor.1",
+      "operator": "Elu",
+      "propagated_max_absolute_error": 9.5367431640625e-07,
+      "propagated_max_ulp": 32768,
+      "elements": 16384,
+      "onnx_local_max_absolute_error": 6.622017439950056e-08,
+      "torch_local_max_absolute_error": 4.533112613058776e-08,
+      "onnx_local_max_ulp_from_float64_rounded": 8403,
+      "torch_local_max_ulp_from_float64_rounded": 8403
+    },
+    {
+      "name": "actor.2",
+      "operator": "Gemm",
+      "propagated_max_absolute_error": 3.814697265625e-06,
+      "propagated_max_ulp": 6144,
+      "elements": 8192,
+      "onnx_local_max_absolute_error": 3.3342289311732998e-06,
+      "onnx_local_max_budget_fraction": 0.016632293923193056,
+      "torch_local_max_absolute_error": 7.628884439725425e-07,
+      "torch_local_max_budget_fraction": 0.003920849994187965,
+      "dot_product_gamma": 3.0637726056050824e-05
+    },
+    {
+      "name": "actor.3",
+      "operator": "Elu",
+      "propagated_max_absolute_error": 3.814697265625e-06,
+      "propagated_max_ulp": 6144,
+      "elements": 8192,
+      "onnx_local_max_absolute_error": 6.639919902795555e-08,
+      "torch_local_max_absolute_error": 4.688714155820506e-08,
+      "onnx_local_max_ulp_from_float64_rounded": 2026,
+      "torch_local_max_ulp_from_float64_rounded": 2026
+    },
+    {
+      "name": "actor.4",
+      "operator": "Gemm",
+      "propagated_max_absolute_error": 2.384185791015625e-06,
+      "propagated_max_ulp": 37376,
+      "elements": 4096,
+      "onnx_local_max_absolute_error": 2.57055181496213e-06,
+      "onnx_local_max_budget_fraction": 0.020559441653852314,
+      "torch_local_max_absolute_error": 6.987437934924401e-07,
+      "torch_local_max_budget_fraction": 0.005149860905976293,
+      "dot_product_gamma": 1.5378234838520785e-05
+    },
+    {
+      "name": "actor.5",
+      "operator": "Elu",
+      "propagated_max_absolute_error": 2.384185791015625e-06,
+      "propagated_max_ulp": 37376,
+      "elements": 4096,
+      "onnx_local_max_absolute_error": 6.423079784712016e-08,
+      "torch_local_max_absolute_error": 4.631635902585529e-08,
+      "onnx_local_max_ulp_from_float64_rounded": 522,
+      "torch_local_max_ulp_from_float64_rounded": 522
+    },
+    {
+      "name": "actor.6",
+      "operator": "Gemm",
+      "propagated_max_absolute_error": 9.5367431640625e-07,
+      "propagated_max_ulp": 1456,
+      "elements": 384,
+      "onnx_local_max_absolute_error": 6.512778498724003e-07,
+      "onnx_local_max_budget_fraction": 0.028127769320452755,
+      "torch_local_max_absolute_error": 2.8124762430081773e-07,
+      "torch_local_max_budget_fraction": 0.012195780511105408,
+      "dot_product_gamma": 7.74866386212719e-06
+    }
+  ],
+  "diagnostic_graph": {
+    "path": "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\export_20261127_d\\scut\\recovery\\diagnostic_intermediates.onnx",
+    "bytes": 281301,
+    "sha256": "ce3e61053583137a139792a8ab2a59281ccebc33ad38b5413fc082b5dcc093da"
+  }
+}

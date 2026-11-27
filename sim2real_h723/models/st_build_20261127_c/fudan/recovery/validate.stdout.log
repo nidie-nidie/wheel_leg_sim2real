@@ -1,0 +1,138 @@
+ST Edge AI Core v4.1.0-20732 33a7f37f5
+PASS:   0%|          | 0/195 [00:00<?, ?it/s]PASS:   6%|▌         | 11/195 [00:00<00:02, 71.30it/s]PASS:  78%|███████▊  | 152/195 [00:00<00:00, 691.18it/s]                                                        
+PASS:  78%|███████▊  | 152/195 [00:00<00:00, 691.18it/s]                                                        Setting validation data...
+PASS:  78%|███████▊  | 152/195 [00:00<00:00, 691.18it/s]                                                         loading file: E:\wheel_leg_rl-main\sim2real_h723\models\export_20261127_d\fudan\recovery\golden_history.npy
+PASS:  78%|███████▊  | 152/195 [00:00<00:00, 691.18it/s]                                                           samples are reshaped: (64, 110) -> (64, 1, 1, 110)
+PASS:  78%|███████▊  | 152/195 [00:00<00:00, 691.18it/s]                                                         loading file: E:\wheel_leg_rl-main\sim2real_h723\models\export_20261127_d\fudan\recovery\golden_actions.npy
+PASS:  78%|███████▊  | 152/195 [00:00<00:00, 691.18it/s]                                                           samples are reshaped: (64, 6) -> (64, 1, 1, 6)
+PASS:  78%|███████▊  | 152/195 [00:00<00:00, 691.18it/s]                                                           I[1]: (64, 1, 1, 110)/float32, min/max=[-4.267506, 4.373319], mean/std=[-0.043865, 0.445311]
+PASS:  78%|███████▊  | 152/195 [00:00<00:00, 691.18it/s]                                                           O[1]: (64, 1, 1, 6)/float32, min/max=[-3.523582, 3.680403], mean/std=[0.017618, 0.711651]
+PASS:  78%|███████▊  | 152/195 [00:00<00:00, 691.18it/s]                                                        
+Creating c (debug) info json file E:\wheel_leg_rl-main\sim2real_h723\models\st_build_20261127_c\fudan\recovery\validate\fudan_recovery_c_info_valid.json
+PASS:  78%|███████▊  | 152/195 [00:00<00:00, 691.18it/s]                                                        Copying the AI runtime files to the user workspace: E:\wheel_leg_rl-main\sim2real_h723\models\st_build_20261127_c\fudan\recovery\validate_workspace\inspector_fudan_recovery\workspace
+PASS:  78%|███████▊  | 152/195 [00:00<00:00, 691.18it/s]                                                         from: E:\wheel_leg_rl-main\sim2real_h723\toolchain\STEdgeAI\4.1\Utilities\windows\targets\common\EmbedNets\tools\inspector\workspace
+PASS:  78%|███████▊  | 152/195 [00:00<00:00, 691.18it/s]                                                         
+ Exec/report summary (validate)
+ -------------------------------------------------------------------------------------------------------------------------
+ model file         :   E:/wheel_leg_rl-main/sim2real_h723/models/export_20261127_d/fudan/recovery/network.onnx           
+ type               :   onnx                                                                                              
+ c_name             :   fudan_recovery                                                                                    
+ compression        :   none                                                                                              
+ options            :   allocate-inputs, allocate-outputs                                                                 
+ optimization       :   balanced                                                                                          
+ target/series      :   stm32h7/stm32h7                                                                                   
+ workspace dir      :   E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/fudan/recovery/validate_workspace   
+ output dir         :   E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/fudan/recovery/validate             
+ vinput files       :   E:/wheel_leg_rl-main/sim2real_h723/models/export_20261127_d/fudan/recovery/golden_history.npy     
+ voutput files      :   E:/wheel_leg_rl-main/sim2real_h723/models/export_20261127_d/fudan/recovery/golden_actions.npy     
+ model_fmt          :   float                                                                                             
+ model_name         :   network                                                                                           
+ model_hash         :   0x6333559ab2101d2c084f178d2a6b6184                                                                
+ params #           :   69,958 items (273.27 KiB)                                                                         
+ -------------------------------------------------------------------------------------------------------------------------
+ input 1/1          :   'history', f32<1x1x110>, 440 Bytes, activations                                                   
+ output 1/1         :   'action', f32<1x1x6>, 24 Bytes, activations                                                       
+ macc               :   74,886                                                                                            
+ weights (ro)       :   279,832 B (273.27 KiB) (1 segment)                                                                
+ activations (rw)   :   1,536 B (1.50 KiB) (1 segment) *                                                                  
+ ram (total)        :   1,536 B (1.50 KiB) = 1,536 + 0 + 0                                                                
+ -------------------------------------------------------------------------------------------------------------------------
+ (*) 'input'/'output' buffers are allocated in the activations buffer
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                        
+Running the ONNX model...
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                        
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                        Running the ST.AI c-model (AI RUNNER)...(name=fudan_recovery, mode=HOST)
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                        
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                         DLL Driver v2.0 - Direct Python binding (E:\wheel_leg_rl-main\sim2real_h723\models\st_build_20261127_c\fudan\recovery\validate_workspace\inspector_fudan_recovery\workspace\lib\libai_fudan_recovery.dll) ['fudan_recovery']
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                        
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          Summary 'fudan_recovery' - ['fudan_recovery']
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          ------------------------------------------------------------------------------------------------
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          I[1 / 1] 'input_1'    :   f32[1,1,1,110], 440 Bytes, in activations buffer
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          O[1 / 1] 'output_1'   :   f32[1,1,1,6], 24 Bytes, in activations buffer
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          n_nodes               :   7
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          activations           :   1536
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          weights               :   279832
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          macc                  :   74886
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          hash                  :   0x6333559ab2101d2c084f178d2a6b6184
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          compile_datetime      :   Nov 27 2026 11:34:58
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          ------------------------------------------------------------------------------------------------
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          protocol              :   DLL Driver v2.0 - Direct Python binding
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          tools                 :   ST.AI (legacy api) v4.1.0
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          runtime lib           :   v12.1.0
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          capabilities          :   IO_ONLY, PER_LAYER, PER_LAYER_WITH_DATA
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          device.desc           :   AMD64, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, Windows
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          ------------------------------------------------------------------------------------------------
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                        
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                         NOTE: The duration and execution time per layer are just indications. They depend on the host machine's workload.
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                        
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          ST.AI Profiling results v2.0 - "fudan_recovery"
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          ------------------------------------------------------------
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          nb sample(s)   :   64
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          duration       :   0.023 ms by sample (0.020/0.040/0.003)
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          macc           :   74886
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          ------------------------------------------------------------
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                        
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          Statistic per tensor
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          ----------------------------------------------------------------------------------
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          tensor   #    type[shape]:size          min     max     mean      std  name
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          ----------------------------------------------------------------------------------
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          I.0      64   f32[1,1,1,110]:440     -4.268   4.373   -0.044    0.445  input_1
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          O.0      64   f32[1,1,1,6]:24        -3.524   3.680    0.018    0.712  output_1
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          ----------------------------------------------------------------------------------
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                        
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                        Saving validation data...
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                         output directory: E:\wheel_leg_rl-main\sim2real_h723\models\st_build_20261127_c\fudan\recovery\validate
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                         creating E:\wheel_leg_rl-main\sim2real_h723\models\st_build_20261127_c\fudan\recovery\validate\fudan_recovery_val_io.npz
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                         m_outputs_1: (64, 6)/float64, min/max=[-3.523582, 3.680403], mean/std=[0.017618, 0.711651], action
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                         c_outputs_1: (64, 1, 1, 6)/float32, min/max=[-3.523582, 3.680403], mean/std=[0.017618, 0.711651], action
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                        
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                        Computing the metrics...
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                        
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                         Accuracy report #1 for the generated HOST C-model
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                         ----------------------------------------------------------------------------------------------------
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                         notes: - ACC metric is not computed ("--classifier" option can be used to force it)
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                                - computed against the provided ground truth values
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                                - 64 samples (6 items per sample)
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                        
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          acc=n.a. rmse=0.000000165 mae=0.000000118 l2r=0.000000232 mean=0.000000 std=0.000000 snr=132.672180 nse=1.000000 cos=1.000000
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                        
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                         Accuracy report #1 for the reference model
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                         ----------------------------------------------------------------------------------------------------
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                         notes: - data type is different: r/float32 instead p/float64
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                                - p/float64 data are converted to np.float32
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                                - ACC metric is not computed ("--classifier" option can be used to force it)
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                                - computed against the provided ground truth values
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                                - 64 samples (6 items per sample)
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                        
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          acc=n.a. rmse=0.000000165 mae=0.000000120 l2r=0.000000232 mean=0.000000 std=0.000000 snr=132.701004 nse=1.000000 cos=1.000000
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                        
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                         Cross accuracy report #1 (reference vs C-model)
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                         ----------------------------------------------------------------------------------------------------
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                         notes: - data type is different: r/float64 instead p/float32
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                                - ACC metric is not computed ("--classifier" option can be used to force it)
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                                - the output of the reference model is used as ground truth/reference value
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                                - 64 samples (6 items per sample)
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                        
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          acc=n.a. rmse=0.000000123 mae=0.000000086 l2r=0.000000173 mean=-0.000000 std=0.000000 snr=135.236954 nse=1.000000 cos=1.000000
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                        
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                         Evaluation report (summary)
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                         ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                         Output              acc    rmse          mae           l2r           mean        std        snr          nse        cos        tensor
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                         ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                         HOST c-model #1     n.a.   0.000000165   0.000000118   0.000000232   0.000000    0.000000   132.672180   1.000000   1.000000   'action', 64 x f32<1x1x6>, m_id=[7]
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                         original model #1   n.a.   0.000000165   0.000000120   0.000000232   0.000000    0.000000   132.701004   1.000000   1.000000   'action', 64 x f32<1x1x6>, m_id=[7]
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                         X-cross #1          n.a.   0.000000123   0.000000086   0.000000173   -0.000000   0.000000   135.236954   1.000000   1.000000   'action', 64 x f32<1x1x6>, m_id=[7]
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                         ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                        
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          acc  : Accuracy (class, axis=-1)
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          rmse : Root Mean Squared Error
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          mae  : Mean Absolute Error
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          l2r  : L2 relative error
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          mean : Mean error
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          std  : Standard deviation error
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          snr  : Signal-to-Noise Ratio (SNR), bigger is better
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          nse  : Nash-Sutcliffe efficiency criteria, bigger is better, best=1, range=(-inf, 1]
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                          cos  : COsine Similarity, bigger is better, best=1, range=(0, 1]
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                        
+Creating txt report file E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/fudan/recovery/validate/fudan_recovery_validate_report.txt
+PASS:  78%|███████▊  | 152/195 [00:02<00:00, 691.18it/s]                                                        elapsed time (VALIDATE): 25.609s

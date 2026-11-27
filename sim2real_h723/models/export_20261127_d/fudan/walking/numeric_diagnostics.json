@@ -1,0 +1,152 @@
+{
+  "schema": "H723FP32LayerDiagnosticsV1",
+  "unit_roundoff": 5.960464477539063e-08,
+  "dot_product_budget": "gamma_(2*n+2) * (abs(input) @ abs(weight).T + abs(bias)); gamma_k=k*u/(1-k*u)",
+  "scope": "Gemm local arithmetic compared on identical ONNX inputs; ELU local error against float64 expm1; propagated Torch/ONNX error reported separately",
+  "layers": [
+    {
+      "name": "encoder.0",
+      "operator": "Gemm",
+      "propagated_max_absolute_error": 9.5367431640625e-07,
+      "propagated_max_ulp": 2560,
+      "elements": 8192,
+      "onnx_local_max_absolute_error": 8.109041143011808e-07,
+      "onnx_local_max_budget_fraction": 0.019690364577322962,
+      "torch_local_max_absolute_error": 2.950285433733768e-07,
+      "torch_local_max_budget_fraction": 0.007130078793929127,
+      "dot_product_gamma": 1.5020596098316716e-05
+    },
+    {
+      "name": "encoder.1",
+      "operator": "Elu",
+      "propagated_max_absolute_error": 5.960464477539062e-07,
+      "propagated_max_ulp": 2560,
+      "elements": 8192,
+      "onnx_local_max_absolute_error": 6.30278780278104e-08,
+      "torch_local_max_absolute_error": 4.570804307268972e-08,
+      "onnx_local_max_ulp_from_float64_rounded": 4525,
+      "torch_local_max_ulp_from_float64_rounded": 3667
+    },
+    {
+      "name": "encoder.2",
+      "operator": "Gemm",
+      "propagated_max_absolute_error": 9.5367431640625e-07,
+      "propagated_max_ulp": 12032,
+      "elements": 4096,
+      "onnx_local_max_absolute_error": 9.313102471431023e-07,
+      "onnx_local_max_budget_fraction": 0.01906388909904921,
+      "torch_local_max_absolute_error": 1.9900145042939243e-07,
+      "torch_local_max_budget_fraction": 0.005391481553932551,
+      "dot_product_gamma": 1.5378234838520785e-05
+    },
+    {
+      "name": "encoder.3",
+      "operator": "Elu",
+      "propagated_max_absolute_error": 7.152557373046875e-07,
+      "propagated_max_ulp": 12032,
+      "elements": 4096,
+      "onnx_local_max_absolute_error": 6.154366466448735e-08,
+      "torch_local_max_absolute_error": 4.629849092996352e-08,
+      "onnx_local_max_ulp_from_float64_rounded": 921,
+      "torch_local_max_ulp_from_float64_rounded": 201
+    },
+    {
+      "name": "encoder.4",
+      "operator": "Gemm",
+      "propagated_max_absolute_error": 7.152557373046875e-07,
+      "propagated_max_ulp": 10624,
+      "elements": 2240,
+      "onnx_local_max_absolute_error": 2.945477339810765e-07,
+      "onnx_local_max_budget_fraction": 0.01900110395559299,
+      "torch_local_max_absolute_error": 1.407125678198895e-07,
+      "torch_local_max_budget_fraction": 0.007254510740978151,
+      "dot_product_gamma": 7.74866386212719e-06
+    },
+    {
+      "name": "actor.0",
+      "operator": "Gemm",
+      "propagated_max_absolute_error": 3.5762786865234375e-07,
+      "propagated_max_ulp": 8192,
+      "elements": 16384,
+      "onnx_local_max_absolute_error": 2.591731200762837e-07,
+      "onnx_local_max_budget_fraction": 0.05037780257720009,
+      "torch_local_max_absolute_error": 1.6675673064625585e-07,
+      "torch_local_max_budget_fraction": 0.021399922933904296,
+      "dot_product_gamma": 5.364446806920327e-06
+    },
+    {
+      "name": "actor.1",
+      "operator": "Elu",
+      "propagated_max_absolute_error": 3.5762786865234375e-07,
+      "propagated_max_ulp": 16384,
+      "elements": 16384,
+      "onnx_local_max_absolute_error": 6.402021562879057e-08,
+      "torch_local_max_absolute_error": 4.507277062693049e-08,
+      "onnx_local_max_ulp_from_float64_rounded": 4229,
+      "torch_local_max_ulp_from_float64_rounded": 4229
+    },
+    {
+      "name": "actor.2",
+      "operator": "Gemm",
+      "propagated_max_absolute_error": 1.9073486328125e-06,
+      "propagated_max_ulp": 32768,
+      "elements": 8192,
+      "onnx_local_max_absolute_error": 2.385327769971468e-06,
+      "onnx_local_max_budget_fraction": 0.016727901057823544,
+      "torch_local_max_absolute_error": 7.129209809164649e-07,
+      "torch_local_max_budget_fraction": 0.004180098298705334,
+      "dot_product_gamma": 3.0637726056050824e-05
+    },
+    {
+      "name": "actor.3",
+      "operator": "Elu",
+      "propagated_max_absolute_error": 1.430511474609375e-06,
+      "propagated_max_ulp": 32768,
+      "elements": 8192,
+      "onnx_local_max_absolute_error": 6.200202373740638e-08,
+      "torch_local_max_absolute_error": 4.468673692192837e-08,
+      "onnx_local_max_ulp_from_float64_rounded": 2543,
+      "torch_local_max_ulp_from_float64_rounded": 1553
+    },
+    {
+      "name": "actor.4",
+      "operator": "Gemm",
+      "propagated_max_absolute_error": 2.86102294921875e-06,
+      "propagated_max_ulp": 5120,
+      "elements": 4096,
+      "onnx_local_max_absolute_error": 1.935047602152906e-06,
+      "onnx_local_max_budget_fraction": 0.01777689516849872,
+      "torch_local_max_absolute_error": 6.447978400103693e-07,
+      "torch_local_max_budget_fraction": 0.006972476121000753,
+      "dot_product_gamma": 1.5378234838520785e-05
+    },
+    {
+      "name": "actor.5",
+      "operator": "Elu",
+      "propagated_max_absolute_error": 1.6689300537109375e-06,
+      "propagated_max_ulp": 4096,
+      "elements": 4096,
+      "onnx_local_max_absolute_error": 6.211235206721177e-08,
+      "torch_local_max_absolute_error": 4.5103799528600774e-08,
+      "onnx_local_max_ulp_from_float64_rounded": 7010,
+      "torch_local_max_ulp_from_float64_rounded": 7010
+    },
+    {
+      "name": "actor.6",
+      "operator": "Gemm",
+      "propagated_max_absolute_error": 7.152557373046875e-07,
+      "propagated_max_ulp": 7200,
+      "elements": 384,
+      "onnx_local_max_absolute_error": 6.973181791991578e-07,
+      "onnx_local_max_budget_fraction": 0.020765005271528914,
+      "torch_local_max_absolute_error": 2.260087406114053e-07,
+      "torch_local_max_budget_fraction": 0.00996645950388451,
+      "dot_product_gamma": 7.74866386212719e-06
+    }
+  ],
+  "diagnostic_graph": {
+    "path": "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\export_20261127_d\\fudan\\walking\\diagnostic_intermediates.onnx",
+    "bytes": 322559,
+    "sha256": "3f6749097222edef62d4f9aae441101f3f74ed32e7512d291d7d755bfc5663a2"
+  }
+}

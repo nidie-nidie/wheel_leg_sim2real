@@ -1,0 +1,46 @@
+{
+  "schema": "H723ModelBundleExportV1",
+  "sources": {
+    "path": "sim2real_h723/models/sources.json",
+    "bytes": 699,
+    "sha256": "1409800fb3565367842246ba3cfe3fcea35324b5794c8b8a6a97291500cdbc1d"
+  },
+  "families": {
+    "fudan": {
+      "path": "sim2real_h723/models/export_20261127_d/fudan/bundle.json",
+      "bytes": 5315,
+      "sha256": "49b8c7a67b25878d7caf9a50f4724ce4c88570e7cba471010bbf1083844ef269"
+    },
+    "scut": {
+      "path": "sim2real_h723/models/export_20261127_d/scut/bundle.json",
+      "bytes": 5285,
+      "sha256": "3f432d55112f4f10d2b97466f1d4ed1095cd98b364f7bbaf45f9f124afd5b9c3"
+    }
+  },
+  "contracts": {
+    "fudan": {
+      "path": "sim2real_h723/models/export_20261127_d/fudan/h723_model_contract.h",
+      "bytes": 857,
+      "sha256": "ddb91e0f6b0cf5268da6ade1eaba6517f6bf7ab29a4938f6814143f7bda88d71"
+    },
+    "scut": {
+      "path": "sim2real_h723/models/export_20261127_d/scut/h723_model_contract.h",
+      "bytes": 859,
+      "sha256": "0f3c8944fc493eacd94852964d25696ceda58b5941e8b31627497d0488ef36d5"
+    }
+  },
+  "replacement": {
+    "previous": {
+      "path": "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\export_20261127_c\\export_bundle.json",
+      "bytes": 1230,
+      "sha256": "cf2e9299ceea8a12a21244c60cbaa495bf1f14dc825388b4706cc19a73dc540d"
+    },
+    "changed_models": [],
+    "preserved_models": [
+      "fudan/walking",
+      "fudan/recovery",
+      "scut/walking",
+      "scut/recovery"
+    ]
+  }
+}

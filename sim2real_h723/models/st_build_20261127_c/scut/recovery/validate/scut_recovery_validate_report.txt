@@ -1,0 +1,282 @@
+ST Edge AI Core v4.1.0-20732 33a7f37f5
+Created date          : 2026-11-27 11:36:21
+Parameters            : validate -m E:\wheel_leg_rl-main\sim2real_h723\models\export_20261127_d\scut\recovery\network.onnx --target stm32h7 --name scut_recovery --c-api legacy --compression none --output E:\wheel_leg_rl-main\sim2real_h723\models\st_build_20261127_c\scut\recovery\validate --workspace E:\wheel_leg_rl-main\sim2real_h723\models\st_build_20261127_c\scut\recovery\validate_workspace --mode host --valinput E:\wheel_leg_rl-main\sim2real_h723\models\export_20261127_d\scut\recovery\golden_history.npy --valoutput E:\wheel_leg_rl-main\sim2real_h723\models\export_20261127_d\scut\recovery\golden_actions.npy --save-csv
+
+Exec/report summary (validate)
+------------------------------------------------------------------------------------------------------------------------
+model file         :   E:/wheel_leg_rl-main/sim2real_h723/models/export_20261127_d/scut/recovery/network.onnx           
+type               :   onnx                                                                                             
+c_name             :   scut_recovery                                                                                    
+compression        :   none                                                                                             
+options            :   allocate-inputs, allocate-outputs                                                                
+optimization       :   balanced                                                                                         
+target/series      :   stm32h7/stm32h7                                                                                  
+workspace dir      :   E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/scut/recovery/validate_workspace   
+output dir         :   E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/scut/recovery/validate             
+vinput files       :   E:/wheel_leg_rl-main/sim2real_h723/models/export_20261127_d/scut/recovery/golden_history.npy     
+voutput files      :   E:/wheel_leg_rl-main/sim2real_h723/models/export_20261127_d/scut/recovery/golden_actions.npy     
+model_fmt          :   float                                                                                            
+model_name         :   network                                                                                          
+model_hash         :   0x1ae7ad19f6a56647867172de0625fee4                                                               
+params #           :   69,958 items (273.27 KiB)                                                                        
+------------------------------------------------------------------------------------------------------------------------
+input 1/1          :   'history', f32<1x1x110>, 440 Bytes, activations                                                  
+output 1/1         :   'action', f32<1x1x6>, 24 Bytes, activations                                                      
+macc               :   74,886                                                                                           
+weights (ro)       :   279,832 B (273.27 KiB) (1 segment)                                                               
+activations (rw)   :   1,536 B (1.50 KiB) (1 segment) *                                                                 
+ram (total)        :   1,536 B (1.50 KiB) = 1,536 + 0 + 0                                                               
+------------------------------------------------------------------------------------------------------------------------
+(*) 'input'/'output' buffers are allocated in the activations buffer
+
+Model name - network
+------ ------------------------------------------------- --------------- ---------------- -------- ------------------------------ --- ----------------- ------------------ ------------------ 
+m_id   layer (type,original)                             oshape          param/size           macc                   connected to   | c_size            c_macc             c_type             
+------ ------------------------------------------------- --------------- ---------------- -------- ------------------------------ --- ----------------- ------------------ ------------------ 
+1      actor_0_weight (Placeholder, Gemm)                [b:256,c:110]   28,160/112,640                                             | +1,024(+0.9%)     +28,416(+100.0%)   Dense_[0]          
+       actor_0_bias (Placeholder, Gemm)                  [b:256]         256/1,024                                                  | -1,024(-100.0%)                      
+------ ------------------------------------------------- --------------- ---------------- -------- ------------------------------ --- ----------------- ------------------ ------------------ 
+3      actor_2_weight (Placeholder, Gemm)                [b:128,c:256]   32,768/131,072                                             | +512(+0.4%)       +32,896(+100.0%)   Dense_[2]          
+       actor_2_bias (Placeholder, Gemm)                  [b:128]         128/512                                                    | -512(-100.0%)                        
+------ ------------------------------------------------- --------------- ---------------- -------- ------------------------------ --- ----------------- ------------------ ------------------ 
+5      actor_4_weight (Placeholder, Gemm)                [b:64,c:128]    8,192/32,768                                               | +256(+0.8%)       +8,256(+100.0%)    Dense_[4]          
+       actor_4_bias (Placeholder, Gemm)                  [b:64]          64/256                                                     | -256(-100.0%)                        
+------ ------------------------------------------------- --------------- ---------------- -------- ------------------------------ --- ----------------- ------------------ ------------------ 
+7      actor_6_weight (Placeholder, Gemm)                [b:6,c:64]      384/1,536                                                  | +24(+1.6%)        +390(+100.0%)      Dense_[o][6]       
+       actor_6_bias (Placeholder, Gemm)                  [b:6]           6/24                                                       | -24(-100.0%)                         
+------ ------------------------------------------------- --------------- ---------------- -------- ------------------------------ --- ----------------- ------------------ ------------------ 
+0      history (Input, )                                 [b:1,c:110]                                                                |                                      
+------ ------------------------------------------------- --------------- ---------------- -------- ------------------------------ --- ----------------- ------------------ ------------------ 
+1      _actor_actor_0_Gemm_output_0 (Gemm, Gemm)         [b:1,c:256]                        28,416                        history   |                   -28,416(-100.0%)   
+                                                                                                                   actor_0_weight   | 
+                                                                                                                     actor_0_bias   | 
+------ ------------------------------------------------- --------------- ---------------- -------- ------------------------------ --- ----------------- ------------------ ------------------ 
+2      _actor_actor_1_Elu_output_0 (Nonlinearity, Elu)   [b:1,c:256]                         3,072   _actor_actor_0_Gemm_output_0   |                   -256(-8.3%)        Nonlinearity_[1]   
+------ ------------------------------------------------- --------------- ---------------- -------- ------------------------------ --- ----------------- ------------------ ------------------ 
+3      _actor_actor_2_Gemm_output_0 (Gemm, Gemm)         [b:1,c:128]                        32,896    _actor_actor_1_Elu_output_0   |                   -32,896(-100.0%)   
+                                                                                                                   actor_2_weight   | 
+                                                                                                                     actor_2_bias   | 
+------ ------------------------------------------------- --------------- ---------------- -------- ------------------------------ --- ----------------- ------------------ ------------------ 
+4      _actor_actor_3_Elu_output_0 (Nonlinearity, Elu)   [b:1,c:128]                         1,536   _actor_actor_2_Gemm_output_0   |                   -128(-8.3%)        Nonlinearity_[3]   
+------ ------------------------------------------------- --------------- ---------------- -------- ------------------------------ --- ----------------- ------------------ ------------------ 
+5      _actor_actor_4_Gemm_output_0 (Gemm, Gemm)         [b:1,c:64]                          8,256    _actor_actor_3_Elu_output_0   |                   -8,256(-100.0%)    
+                                                                                                                   actor_4_weight   | 
+                                                                                                                     actor_4_bias   | 
+------ ------------------------------------------------- --------------- ---------------- -------- ------------------------------ --- ----------------- ------------------ ------------------ 
+6      _actor_actor_5_Elu_output_0 (Nonlinearity, Elu)   [b:1,c:64]                            768   _actor_actor_4_Gemm_output_0   |                   -64(-8.3%)         Nonlinearity_[5]   
+------ ------------------------------------------------- --------------- ---------------- -------- ------------------------------ --- ----------------- ------------------ ------------------ 
+7      action (Gemm, Gemm)                               [b:1,c:6]                             390    _actor_actor_5_Elu_output_0   |                   -390(-100.0%)      
+                                                                                                                   actor_6_weight   | 
+                                                                                                                     actor_6_bias   | 
+       stai_output_0 (Output, None)                                                                                        action   |                                      
+------ ------------------------------------------------- --------------- ---------------- -------- ------------------------------ --- ----------------- ------------------ ------------------ 
+model/c-model: macc=75,334/74,886 -448(-0.6%) weights=279,832/279,832  activations=--/1,536 io=--/0
+
+
+
+Generated C-graph summary
+------------------------------------------------------------------------------------------------------------------------
+model name            : network
+c-name                : scut_recovery
+c-node #              : 7
+c-array #             : 16
+activations size      : 1536 (1 segment)
+weights size          : 279832 (1 segment)
+macc                  : 74886
+inputs                : ['history_output']
+outputs               : ['action_output']
+
+C-Arrays (16)
+------ -------------------------------------- -------------- ------------------------- ------------- --------- 
+c_id   name (*_array)                         item/size      domain/mem-pool           c-type        comment   
+------ -------------------------------------- -------------- ------------------------- ------------- --------- 
+0      _actor_actor_0_Gemm_output_0_bias      256/1024       weights/weights           const float             
+1      _actor_actor_0_Gemm_output_0_output    256/1024       activations/**default**   float                   
+2      _actor_actor_0_Gemm_output_0_weights   28160/112640   weights/weights           const float             
+3      _actor_actor_1_Elu_output_0_output     256/1024       activations/**default**   float                   
+4      _actor_actor_2_Gemm_output_0_bias      128/512        weights/weights           const float             
+5      _actor_actor_2_Gemm_output_0_output    128/512        activations/**default**   float                   
+6      _actor_actor_2_Gemm_output_0_weights   32768/131072   weights/weights           const float             
+7      _actor_actor_3_Elu_output_0_output     128/512        activations/**default**   float                   
+8      _actor_actor_4_Gemm_output_0_bias      64/256         weights/weights           const float             
+9      _actor_actor_4_Gemm_output_0_output    64/256         activations/**default**   float                   
+10     _actor_actor_4_Gemm_output_0_weights   8192/32768     weights/weights           const float             
+11     _actor_actor_5_Elu_output_0_output     64/256         activations/**default**   float                   
+12     action_bias                            6/24           weights/weights           const float             
+13     action_output                          6/24           activations/**default**   float         /output   
+14     action_weights                         384/1536       weights/weights           const float             
+15     history_output                         110/440        activations/**default**   float         /input    
+------ -------------------------------------- -------------- ------------------------- ------------- --------- 
+
+C-Layers (7)
+------ ------------------------------ ---- --------------- ------- -------- ----------------------------------------- -------------------- 
+c_id   name (*_layer)                 id   layer_type      macc    rom      tensors                                   shape (array id)     
+------ ------------------------------ ---- --------------- ------- -------- ----------------------------------------- -------------------- 
+0      _actor_actor_0_Gemm_output_0   1    Dense           28416   113664   I: history_output                         f32<1x1x110> (15)    
+                                                                            W: _actor_actor_0_Gemm_output_0_weights   f32<1x256x110> (2)   
+                                                                            W: _actor_actor_0_Gemm_output_0_bias      f32<1x256> (0)       
+                                                                            O: _actor_actor_0_Gemm_output_0_output    f32<1x1x256> (1)     
+------ ------------------------------ ---- --------------- ------- -------- ----------------------------------------- -------------------- 
+1      _actor_actor_1_Elu_output_0    2    Nonlinearity    2816    0        I: _actor_actor_0_Gemm_output_0_output    f32<1x1x256> (1)     
+                                                                            O: _actor_actor_1_Elu_output_0_output     f32<1x1x256> (3)     
+------ ------------------------------ ---- --------------- ------- -------- ----------------------------------------- -------------------- 
+2      _actor_actor_2_Gemm_output_0   3    Dense           32896   131584   I: _actor_actor_1_Elu_output_0_output     f32<1x1x256> (3)     
+                                                                            W: _actor_actor_2_Gemm_output_0_weights   f32<1x128x256> (6)   
+                                                                            W: _actor_actor_2_Gemm_output_0_bias      f32<1x128> (4)       
+                                                                            O: _actor_actor_2_Gemm_output_0_output    f32<1x1x128> (5)     
+------ ------------------------------ ---- --------------- ------- -------- ----------------------------------------- -------------------- 
+3      _actor_actor_3_Elu_output_0    4    Nonlinearity    1408    0        I: _actor_actor_2_Gemm_output_0_output    f32<1x1x128> (5)     
+                                                                            O: _actor_actor_3_Elu_output_0_output     f32<1x1x128> (7)     
+------ ------------------------------ ---- --------------- ------- -------- ----------------------------------------- -------------------- 
+4      _actor_actor_4_Gemm_output_0   5    Dense           8256    33024    I: _actor_actor_3_Elu_output_0_output     f32<1x1x128> (7)     
+                                                                            W: _actor_actor_4_Gemm_output_0_weights   f32<1x64x128> (10)   
+                                                                            W: _actor_actor_4_Gemm_output_0_bias      f32<1x64> (8)        
+                                                                            O: _actor_actor_4_Gemm_output_0_output    f32<1x1x64> (9)      
+------ ------------------------------ ---- --------------- ------- -------- ----------------------------------------- -------------------- 
+5      _actor_actor_5_Elu_output_0    6    Nonlinearity    704     0        I: _actor_actor_4_Gemm_output_0_output    f32<1x1x64> (9)      
+                                                                            O: _actor_actor_5_Elu_output_0_output     f32<1x1x64> (11)     
+------ ------------------------------ ---- --------------- ------- -------- ----------------------------------------- -------------------- 
+6      action                         7    Dense           390     1560     I: _actor_actor_5_Elu_output_0_output     f32<1x1x64> (11)     
+                                                                            W: action_weights                         f32<1x6x64> (14)     
+                                                                            W: action_bias                            f32<1x6> (12)        
+                                                                            O: action_output                          f32<1x1x6> (13)      
+------ ------------------------------ ---- --------------- ------- -------- ----------------------------------------- -------------------- 
+ 
+Setting validation data...
+ loading file: E:\wheel_leg_rl-main\sim2real_h723\models\export_20261127_d\scut\recovery\golden_history.npy
+   samples are reshaped: (64, 110) -> (64, 1, 1, 110)
+ loading file: E:\wheel_leg_rl-main\sim2real_h723\models\export_20261127_d\scut\recovery\golden_actions.npy
+   samples are reshaped: (64, 6) -> (64, 1, 1, 6)
+   I[1]: (64, 1, 1, 110)/float32, min/max=[-2.645548, 2.563464], mean/std=[-0.063785, 0.474482]
+   O[1]: (64, 1, 1, 6)/float32, min/max=[-2.553290, 1.975733], mean/std=[-0.050245, 0.801620]
+ 
+Running the ST.AI c-model (AI RUNNER)...(name=scut_recovery, mode=HOST)
+
+ DLL Driver v2.0 - Direct Python binding (E:\wheel_leg_rl-main\sim2real_h723\models\st_build_20261127_c\scut\recovery\validate_workspace\inspector_scut_recovery\workspace\lib\libai_scut_recovery.dll) ['scut_recovery']
+  
+  Summary 'scut_recovery' - ['scut_recovery']
+  ------------------------------------------------------------------------------------------------
+  I[1 / 1] 'input_1'    :   f32[1,1,1,110], 440 Bytes, in activations buffer                      
+  O[1 / 1] 'output_1'   :   f32[1,1,1,6], 24 Bytes, in activations buffer                         
+  n_nodes               :   7                                                                     
+  activations           :   1536                                                                  
+  weights               :   279832                                                                
+  macc                  :   74886                                                                 
+  hash                  :   0x1ae7ad19f6a56647867172de0625fee4                                    
+  compile_datetime      :   Nov 27 2026 11:36:20                                                  
+  ------------------------------------------------------------------------------------------------
+  protocol              :   DLL Driver v2.0 - Direct Python binding                               
+  tools                 :   ST.AI (legacy api) v4.1.0                                             
+  runtime lib           :   v12.1.0                                                               
+  capabilities          :   IO_ONLY, PER_LAYER, PER_LAYER_WITH_DATA                               
+  device.desc           :   AMD64, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, Windows   
+  ------------------------------------------------------------------------------------------------
+ 
+ NOTE: The duration and execution time per layer are just indications. They depend on the host machine's workload.
+
+  
+  ST.AI Profiling results v2.0 - "scut_recovery"
+  ------------------------------------------------------------
+  nb sample(s)   :   64                                       
+  duration       :   0.023 ms by sample (0.020/0.035/0.002)   
+  macc           :   74886                                    
+  ------------------------------------------------------------
+  
+  Statistic per tensor
+  ----------------------------------------------------------------------------------
+  tensor   #    type[shape]:size          min     max     mean      std  name       
+  ----------------------------------------------------------------------------------
+  I.0      64   f32[1,1,1,110]:440     -2.646   2.563   -0.064    0.474  input_1    
+  O.0      64   f32[1,1,1,6]:24        -2.553   1.976   -0.050    0.802  output_1   
+  ----------------------------------------------------------------------------------
+ 
+Saving validation data...
+ output directory: E:\wheel_leg_rl-main\sim2real_h723\models\st_build_20261127_c\scut\recovery\validate
+ creating E:\wheel_leg_rl-main\sim2real_h723\models\st_build_20261127_c\scut\recovery\validate\scut_recovery_val_io.npz
+ m_outputs_1: (64, 6)/float64, min/max=[-2.553289, 1.975733], mean/std=[-0.050245, 0.801620], action
+ c_outputs_1: (64, 1, 1, 6)/float32, min/max=[-2.553289, 1.975733], mean/std=[-0.050245, 0.801620], action
+
+ 
+Computing the metrics...
+
+ Accuracy report #1 for the generated HOST C-model
+ ----------------------------------------------------------------------------------------------------
+ notes: - ACC metric is not computed ("--classifier" option can be used to force it)
+        - computed against the provided ground truth values
+        - 64 samples (6 items per sample)
+
+  acc=n.a. rmse=0.000000214 mae=0.000000162 l2r=0.000000267 mean=-0.000000 std=0.000000 snr=131.477493 nse=1.000000 cos=1.000000 
+
+ Accuracy report #1 for the reference model
+ ----------------------------------------------------------------------------------------------------
+ notes: - data type is different: r/float32 instead p/float64
+        - p/float64 data are converted to np.float32
+        - ACC metric is not computed ("--classifier" option can be used to force it)
+        - computed against the provided ground truth values
+        - 64 samples (6 items per sample)
+
+  acc=n.a. rmse=0.000000211 mae=0.000000159 l2r=0.000000263 mean=-0.000000 std=0.000000 snr=131.598328 nse=1.000000 cos=1.000000 
+
+ Cross accuracy report #1 (reference vs C-model)
+ ----------------------------------------------------------------------------------------------------
+ notes: - data type is different: r/float64 instead p/float32
+        - ACC metric is not computed ("--classifier" option can be used to force it)
+        - the output of the reference model is used as ground truth/reference value
+        - 64 samples (6 items per sample)
+
+  acc=n.a. rmse=0.000000134 mae=0.000000100 l2r=0.000000167 mean=-0.000000 std=0.000000 snr=135.555389 nse=1.000000 cos=1.000000 
+
+
+Number of operations per c-layer
+------- ------ --------------------------------------------- -------- -------------- 
+c_id    m_id   name (type)                                        #op           type 
+------- ------ --------------------------------------------- -------- -------------- 
+0       1      _actor_actor_0_Gemm_output_0 (Dense)            28,416   smul_f32_f32 
+1       2      _actor_actor_1_Elu_output_0 (Nonlinearity)       2,816     op_f32_f32 
+2       3      _actor_actor_2_Gemm_output_0 (Dense)            32,896   smul_f32_f32 
+3       4      _actor_actor_3_Elu_output_0 (Nonlinearity)       1,408     op_f32_f32 
+4       5      _actor_actor_4_Gemm_output_0 (Dense)             8,256   smul_f32_f32 
+5       6      _actor_actor_5_Elu_output_0 (Nonlinearity)         704     op_f32_f32 
+6       7      action (Dense)                                     390   smul_f32_f32 
+------- ------ --------------------------------------------- -------- -------------- 
+total                                                          74,886 
+
+Number of operation types
+---------------- -------- ----------- 
+operation type          #           % 
+---------------- -------- ----------- 
+smul_f32_f32       69,958       93.4% 
+op_f32_f32          4,928        6.6% 
+
+Complexity report (model)
+------ ----------------------------- ------------------------- ------------------------- ------ -------- ------------------ 
+m_id   name                          c_macc                    c_rom                     c_id   c_dur    l2r (X-CROSS)      
+------ ----------------------------- ------------------------- ------------------------- ------ -------- ------------------ 
+1      actor_0_weight                |||||||||||||     37.9%   |||||||||||||     40.6%   [0]     28.9%                      
+3      actor_2_weight                ||||||||||||||||  43.9%   ||||||||||||||||  47.0%   [2]     38.7%                      
+5      actor_4_weight                ||||              11.0%   ||||              11.8%   [4]      9.2%                      
+7      actor_6_weight                |                  0.5%   |                  0.6%   [6]      0.7%   1.66813294e-07 *   
+2      _actor_actor_1_Elu_output_0   ||                 3.8%   |                  0.0%   [1]     12.4%                      
+4      _actor_actor_3_Elu_output_0   |                  1.9%   |                  0.0%   [3]      6.8%                      
+6      _actor_actor_5_Elu_output_0   |                  0.9%   |                  0.0%   [5]      3.3%                      
+------ ----------------------------- ------------------------- ------------------------- ------ -------- ------------------ 
+macc=74,886 weights=279,832 act=1,536 ram_io=0
+
+Evaluation report (summary)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Output              acc    rmse          mae           l2r           mean        std        snr          nse        cos        tensor                                
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+HOST c-model #1     n.a.   0.000000214   0.000000162   0.000000267   -0.000000   0.000000   131.477493   1.000000   1.000000   'action', 64 x f32<1x1x6>, m_id=[7]   
+original model #1   n.a.   0.000000211   0.000000159   0.000000263   -0.000000   0.000000   131.598328   1.000000   1.000000   'action', 64 x f32<1x1x6>, m_id=[7]   
+X-cross #1          n.a.   0.000000134   0.000000100   0.000000167   -0.000000   0.000000   135.555389   1.000000   1.000000   'action', 64 x f32<1x1x6>, m_id=[7]   
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+ acc  : Accuracy (class, axis=-1)
+ rmse : Root Mean Squared Error
+ mae  : Mean Absolute Error
+ l2r  : L2 relative error
+ mean : Mean error
+ std  : Standard deviation error
+ snr  : Signal-to-Noise Ratio (SNR), bigger is better
+ nse  : Nash-Sutcliffe efficiency criteria, bigger is better, best=1, range=(-inf, 1]
+ cos  : COsine Similarity, bigger is better, best=1, range=(0, 1]

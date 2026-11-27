@@ -1,0 +1,395 @@
+These are full license terms for
+
+ST Edge AI Core 4.1.0
+
+Copyright © 2024 STMicroelectronics
+
+All rights reserved
+
+
+OVERVIEW
+
+This Software Bill Of Material (SBOM) lists the software components of
+this software package, including the copyright owner and license terms
+for each component.
+
+The full text of these licenses are below the SBOM.
+
+SOFTWARE BILL OF MATERIALS
+
+  ---------------------------------------------------------------------------
+  Component                   Copyright                   License
+  --------------------------- --------------------------- -------------------
+  ST Edge AI Core             STMicroelectronics          SLA
+
+  STM32N6xx_HAL_Driver        STMicroelectronics          SLA
+
+  BSP STM32N6570-DK           STMicroelectronics          SLA
+
+  BSP components              STMicroelectronics          SLA
+
+  ai_runner                   STMicroelectronics          BSD 3
+
+  custom layer example        STMicroelectronics          BSD 3
+
+  quantization example        STMicroelectronics          BSD 3
+
+  CMSIS                       Arm Limited                 Apache-2.0
+
+  STM32N6xx CMSIS             Arm Limited -               Apache-2.0
+                              STMicroelectronics          
+
+  absl-py                     Copyright (c) 2019 The      Apache-2.0
+                              Abseil Authors.             
+
+  ai-edge-litert              Copyright (c) 2024 Google   Apache-2.0
+                              AI Edge Authors.            
+
+  astunparse                  Copyright (c) 2014 Simon    Python-2.0
+                              Percivall.                  
+
+  backports.strenum           Copyright (c) 1991          MIT
+                              Stichting Mathematisch      
+                              Centrum Amsterdam, The      
+                              Netherlands. All rights     
+                              reserved                    
+
+  colorama                    Copyright (c( 2010 Jonathan BSD-3-Clause
+                              Hartley.                    
+
+  flatbuffers                 Copyright (c) 2014 Google   Apache-2.0
+                              Inc. All rights reserved.   
+
+  gast                        Copyright (c) 2016 Serge    BSD-3-Clause
+                              Guelton.                    
+
+  google-pasta                Copyright (c) 2021 Google   Apache-2.0
+                              LLC.                        
+
+  grpcio                      Copyright (c) 2015 The gRPC Apache-2.0
+                              Authors.                    
+
+  h5py                        Copyright (c) 2008 Andrew   BSD-3-Clause
+                              Collette and contributors.  
+
+  idna                        Copyright (c) 2013 Kim      BSD-3-Clause
+                              Davies. All rights          
+                              reserved.                   
+
+  jinja2                      Copyright (c) 2007 Pallets. BSD-3-Clause
+
+  joblib                      Copyright (c) 2008 The      BSD-3-Clause
+                              joblib developers.          
+
+  jsonc-parser                Copyright (c) 2021          MIT
+                              NJickolai Beloguzov.        
+
+  jsonschema-specifications   Copyright (c) 2022 Julian   MIT
+                              Berman.                     
+
+  keras                       Copyright (c) 2015 The      Apache-2.0
+                              Keras Authors.              
+
+  libclang                    Copyright (c) 2007          Apache-2.0
+                              University of Illinois at   
+                              Urbana-Champaign. All       
+                              rights reserved.            
+
+  mako                        Copyright (c) 2006 the Mako MIT
+                              authors and contributors.   
+
+  markdown-it-py              Copyright (c) 2020          MIT
+                              ExecutableBookProject.      
+
+  markupSafe                  Copyright (c) 2010 Pallets. BSD-3-Clause
+
+  mdurl                       Copyright (c) 2021 Taneli   MIT
+                              Hukkinen.                   
+
+  ml-dtypes                   Copyright (c) 2022 The      Apache-2.0
+                              ml_dtypes Authors.          
+
+  mpmath                      Copyright (c) 2005 Fredrik  BSD-3-Clause
+                              Johansson and mpmath        
+                              contributors.               
+
+  namex                       Copyright (c) 2023 François Apache-2.0
+                              Chollet.                    
+
+  networkx                    Copyright (C) 2004 NetworkX BSD-3-Clause
+                              Developers Aric Hagberg     
+                              hagberg@lanl.gov Dan Schult 
+                              dschult@colgate.edu Pieter  
+                              Swart swart@lanl.gov All    
+                              rights reserved.            
+
+  numpy                       Copyright (c) 2005 NumPy    BSD-3-Clause
+                              Developers.                 
+
+  onnx                        Copyright (c) 2017 ONNX     MIT
+                              Project Contributors.       
+
+  onnx-graphsurgeon           Copyright (c) 2021 NVIDIA.  Apache-2.0
+
+  onnxruntime                 Copyright (c) 2018          MIT
+                              Microsoft Corporation. All  
+                              rights reserved.            
+
+  onnxsim                     Copyright (c) 2019 The ONNX Apache-2.0
+                              Simplifier Authors.         
+
+  opt_einsum                  Copyright (c) 2014 Daniel   MIT
+                              Smith.                      
+
+  optree                      Copyright (c) 2022 OpTree   Apache-2.0
+                              Contributors.               
+
+  packaging                   Copyright (c) 2014 Donald   Apache-2.0
+                              Stufft and individual       
+                              contributors.               
+
+  pip                         Copyright (c) 2008 The pip  MIT
+                              developers.                 
+
+  requests                    Copyright (c) 2011 Kenneth  Apache-2.0
+                              Reitz.                      
+
+  pycryptodome                Copyright (c) 2018 Helder   BSD-2-Clause
+                              Eijs helderijs@gmail.com.   
+
+  pyelftools                                              The Unlicense
+
+  pygments                    Copyright (c) 2006 by the   BSD-2-Clause
+                              respective authors.         
+
+  pyjwt                       Copyright (c) 2015 José     MIT
+                              Padilla.                    
+
+  pyleri                      Copyright (c) 2021 Jeroen   MIT
+                              van der Heijden             
+                              jeroen@cesbit.com.          
+
+  pyparsing                   Copyright (c) 2003 Paul T.  MIT
+                              McGuire.                    
+
+  setuptools                  Copyright (c) 2004 The      MIT
+                              setuptools developers.      
+
+  pyserial                    Copyright (c) 2001 Chris    BSD-3-Clause
+                              Liechti cliechti@gmx.net.   
+
+  charset_normalizer          Copyright (c) 2019 TAHRI    MIT
+                              Ahmed R.                    
+
+  attrs                       Copyright (c) 2015 Hynek    MIT
+                              Schlawack and the attrs     
+                              contributors.               
+
+  certifi                     Copyright (c) 2011 Kenneth  MPL-2.0
+                              Reitz, Certifi              
+                              Contributors, and Mozilla   
+                              Foundation                  
+
+  jsonschema                  Copyright (c) 2013 Julian   MIT
+                              Berman.                     
+
+  protobuf                    Copyright (c) 2008 Google   BSD-3-Clause
+                              Inc. All rights reserved.   
+
+  six                         Copyright (c) 2010 Benjamin MIT
+                              Peterson.                   
+
+  typing_extensions           Copyright (c) 2021 the      Python-2.0
+                              typing extensions authors.  
+
+  wheel                       Copyright (c) 2012 Daniel   MIT
+                              Holth and individual        
+                              contributors.               
+
+  pyYAML                      Copyright (c) 2006 Kirill   MIT
+                              Simonov.                    
+
+  referencing                 Copyright (c) 2022 Julian   MIT
+                              Berman.                     
+
+  rpds-py                     Copyright (c) 2023 Julian   MIT
+                              Berman.                     
+
+  scikit-learn                Copyright (c) 2007 The      BSD-3-Clause
+                              scikit-learn developers.    
+
+  scipy                       Copyright (c) 2001-2002     BSD-3-Clause
+                              Enthought Inc. 2003 SciPy   
+                              Developers.                 
+
+  sympy                       Copyright (c) 2005 SymPy    BSD-3-Clause
+                              Development Team.           
+
+  tabulate                    Copyright (c) 2011 Sergey   MIT
+                              Astanin and contributors.   
+
+  tensorflow                  Copyright (c) 2015 The      Apache-2.0
+                              TensorFlow Authors. All     
+                              Rights Reserved.            
+
+  termcolor                   Copyright (c) 2008 Volvox   MIT
+                              Development Team.           
+
+  rich                        Copyright (c) 2020 Will     MIT
+                              McGugan.                    
+
+  tf_keras                    Copyright (c) 2015 The      Apache-2.0
+                              TensorFlow Authors. All     
+                              Rights Reserved.            
+
+  threadpoolctl               Copyright (c) 2019          BSD-3-Clause
+                              Threadpoolctl contributors. 
+
+  tqdm                        Copyright (c) 2015 the tqdm MIT
+                              authors.                    
+
+  urllib3                     Copyright (c) 2008 Andrey   MIT
+                              Petrov and contributors.    
+
+  wrapt                       Copyright (c) 2013 Graham   BSD-2-Clause
+                              Dumpleton.                  
+
+  stm-qkeras                  Copyright (c) 2026          Apache-2.0
+                              STMicroelectronics.         
+
+  qkeras                      Copyright (c) 2019 The      Apache-2.0
+                              QKeras Authors. All rights  
+                              reserved.                   
+  ---------------------------------------------------------------------------
+
+SLA0044
+
+SLA0044 - Rev 7 - February 2026
+
+Software license agreement
+
+SOFTWARE PACKAGE LICENSE AGREEMENT
+
+Software license agreement
+
+ULTIMATE LIBERTY SOFTWARE LICENSE AGREEMENT BY CLICKING ON THE “I
+ACCEPT” BUTTON OR BY UNZIPPING, INSTALLING, COPYING, DOWNLOADING,
+ACCESSING OR OTHERWISE USING THIS SOFTWARE OR ANY PART THEREOF,
+INCLUDING ANY RELATED DOCUMENTATION (collectively the “SOFTWARE”) FROM
+STMICROELECTRONICS INTERNATIONAL N.V, SWISS BRANCH AND/OR ITS AFFILIATED
+COMPANIES (collectively “STMICROELECTRONICS”), YOU (hereinafter referred
+also to as “THE RECIPIENT”), ON BEHALF OF YOURSELF, OR ON BEHALF OF ANY
+ENTITY BY WHICH YOU ARE EMPLOYED AND/OR ENGAGED, AGREE TO BE BOUND BY
+THIS AGREEMENT.
+
+Under STMICROELECTRONICS’ intellectual property rights, the
+redistribution, reproduction and use in source and binary forms of the
+SOFTWARE or any part thereof, with or without modification, are
+permitted provided that the following conditions are met:
+
+1.  Redistribution of source code (modified or not) must retain any
+    copyright notice accompanying the SOFTWARE, this list of conditions
+    and the disclaimer below.
+
+2.  Redistributions in binary form, except as embedded into a processing
+    unit device manufactured by or for STMicroelectronics or a software
+    update for any such device, must reproduce the accompanying
+    copyright notice, this list of conditions, and the below disclaimer
+    in capital type, in the documentation and/or other materials
+    provided with the distribution.
+
+3.  Neither the name of STMicroelectronics nor the names of other
+    contributors to the SOFTWARE may be used to endorse or promote
+    products derived from the SOFTWARE or part thereof without specific
+    written permission.
+
+4.  The SOFTWARE or any part thereof, including modifications and/or
+    derivative works of the SOFTWARE, must be used and execute solely
+    and exclusively on or in combination with a processing unit device
+    manufactured by or for STMicroelectronics.
+
+5.  No use, reproduction or redistribution of the SOFTWARE partially or
+    totally may be done in any manner that would subject the SOFTWARE to
+    any Open Source Terms. “Open Source Terms” shall mean any open
+    source license which requires as part of distribution of software
+    that the source code of such software is distributed therewith or
+    otherwise made available, or open source license that substantially
+    complies with the Open Source definition specified at
+    www.opensource.org and any other comparable open source license such
+    as for example GNU General Public License (GPL), Eclipse Public
+    License (EPL), Apache Software License, BSD license or MIT license.
+
+6.  STMicroelectronics has no obligation to provide any maintenance,
+    support or updates for the SOFTWARE.
+
+7.  The SOFTWARE is and will remain the exclusive property of
+    STMicroelectronics and its licensors. The RECIPIENT will not take
+    any action that jeopardizes STMicroelectronics and its licensors’
+    proprietary rights or acquire any rights in the SOFTWARE, except the
+    limited rights specified hereunder.
+
+8.  The RECIPIENT shall comply with all applicable laws and regulations
+    affecting the use of the SOFTWARE or any part thereof including any
+    applicable export control law or regulation.
+
+9.  Redistribution and use of the SOFTWARE or any part thereof other
+    than as permitted under this AGREEMENT is void and will
+    automatically terminate RECIPIENT’s rights under this AGREEMENT.
+
+10. The RECIPIENT shall be solely liable to determine and verify that
+    the SOFTWARE is fit for the RECIPIENT intended use, environment or
+    application and comply with all regulatory, safety and security
+    related requirements concerning any use.
+
+DISCLAIMER
+
+THE SOFTWARE IS PROVIDED BY STMICROELECTRONICS AND CONTRIBUTORS “AS IS”
+AND ANY EXPRESS, IMPLIED OR STATUTORY WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NON-INFRINGEMENT OF THIRD PARTY INTELLECTUAL
+PROPERTY RIGHTS, ARE DISCLAIMED TO THE FULLEST EXTENT PERMITTED BY LAW.
+IN NO EVENT SHALL STMICROELECTRONICS OR CONTRIBUTORS BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
+STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN
+ANY WAY OUT OF THE USE OF THE SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+
+EXCEPT AS EXPRESSLY PERMITTED HEREUNDER, NO LICENSE OR OTHER RIGHTS,
+WHETHER EXPRESS OR IMPLIED, ARE GRANTED UNDER ANY PATENT OR OTHER
+INTELLECTUAL PROPERTY RIGHTS OF STMICROELECTRONICS OR ANY THIRD PARTY.
+
+ANNEX 1: open source HPND License
+
+The Python Imaging Library (PIL) is
+
+    Copyright © 1997-2011 by Secret Labs AB
+    Copyright © 1995-2011 by Fredrik Lundh
+
+Pillow is the friendly PIL fork. It is
+
+    Copyright © 2010-2023 by Jeffrey A. Clark (Alex) and contributors.
+
+Like PIL, Pillow is licensed under the open source HPND License:
+
+By obtaining, using, and/or copying this software and/or its associated
+documentation, you agree that you have read, understood, and will comply
+with the following terms and conditions:
+
+Permission to use, copy, modify and distribute this software and its
+documentation for any purpose and without fee is hereby granted,
+provided that the above copyright notice appears in all copies, and that
+both that copyright notice and this permission notice appear in
+supporting documentation, and that the name of Secret Labs AB or the
+author not be used in advertising or publicity pertaining to
+distribution of the software without specific, written prior permission.
+
+SECRET LABS AB AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO
+THIS SOFTWARE, INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL SECRET LABS AB OR THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER
+RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF
+CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
+CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.

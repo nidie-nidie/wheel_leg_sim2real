@@ -1,0 +1,41 @@
+ST Edge AI Core v4.1.0-20732 33a7f37f5
+PASS:   0%|          | 0/180 [00:00<?, ?it/s]PASS:  35%|███▌      | 63/180 [00:00<00:00, 623.74it/s]PASS:  79%|███████▉  | 143/180 [00:00<00:00, 725.48it/s]                                                        
+Creating c (debug) info json file E:\wheel_leg_rl-main\sim2real_h723\models\st_build_20261127_c\fudan\walking\generated\fudan_walking_c_info.json
+PASS:  79%|███████▉  | 143/180 [00:01<00:00, 725.48it/s]                                                         
+ Exec/report summary (generate)
+ ------------------------------------------------------------------------------------------------------------------------
+ model file         :   E:/wheel_leg_rl-main/sim2real_h723/models/export_20261127_d/fudan/walking/network.onnx           
+ type               :   onnx                                                                                             
+ c_name             :   fudan_walking                                                                                    
+ compression        :   none                                                                                             
+ options            :   allocate-inputs, allocate-outputs                                                                
+ optimization       :   balanced                                                                                         
+ target/series      :   stm32h7/stm32h7                                                                                  
+ workspace dir      :   E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/fudan/walking/generate_workspace   
+ output dir         :   E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/fudan/walking/generated            
+ model_fmt          :   float                                                                                            
+ model_name         :   network                                                                                          
+ model_hash         :   0x2c62a1a39c1788e141d7d112da425fbd                                                               
+ params #           :   79,721 items (311.41 KiB)                                                                        
+ ------------------------------------------------------------------------------------------------------------------------
+ input 1/1          :   'history', f32<1x1x125>, 500 Bytes, activations                                                  
+ output 1/1         :   'action', f32<1x1x6>, 24 Bytes, activations                                                      
+ macc               :   86,761                                                                                           
+ weights (ro)       :   318,884 B (311.41 KiB) (1 segment)                                                               
+ activations (rw)   :   1,536 B (1.50 KiB) (1 segment) *                                                                 
+ ram (total)        :   1,536 B (1.50 KiB) = 1,536 + 0 + 0                                                               
+ ------------------------------------------------------------------------------------------------------------------------
+ (*) 'input'/'output' buffers are allocated in the activations buffer
+PASS:  79%|███████▉  | 143/180 [00:01<00:00, 725.48it/s]                                                        
+PASS:  79%|███████▉  | 143/180 [00:01<00:00, 725.48it/s]                                                         Generated files (7)
+PASS:  79%|███████▉  | 143/180 [00:01<00:00, 725.48it/s]                                                         ------------------------------------------------------------------------------------------------------------------- ----------
+PASS:  79%|███████▉  | 143/180 [00:01<00:00, 725.48it/s]                                                         E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/fudan/walking/generated/fudan_walking_data_params.h       1.8 KB
+PASS:  79%|███████▉  | 143/180 [00:01<00:00, 725.48it/s]                                                         E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/fudan/walking/generated/fudan_walking_data_params.c     848.0 KB
+PASS:  79%|███████▉  | 143/180 [00:01<00:00, 725.48it/s]                                                         E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/fudan/walking/generated/fudan_walking_data.h              2.4 KB
+PASS:  79%|███████▉  | 143/180 [00:01<00:00, 725.48it/s]                                                         E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/fudan/walking/generated/fudan_walking_data.c              3.6 KB
+PASS:  79%|███████▉  | 143/180 [00:01<00:00, 725.48it/s]                                                         E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/fudan/walking/generated/fudan_walking_config.h            1.5 KB
+PASS:  79%|███████▉  | 143/180 [00:01<00:00, 725.48it/s]                                                         E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/fudan/walking/generated/fudan_walking.h                   9.4 KB
+PASS:  79%|███████▉  | 143/180 [00:01<00:00, 725.48it/s]                                                         E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/fudan/walking/generated/fudan_walking.c                  40.1 KB
+PASS:  79%|███████▉  | 143/180 [00:01<00:00, 725.48it/s]                                                        
+Creating txt report file E:/wheel_leg_rl-main/sim2real_h723/models/st_build_20261127_c/fudan/walking/generated/fudan_walking_generate_report.txt
+PASS:  79%|███████▉  | 143/180 [00:01<00:00, 725.48it/s]                                                        elapsed time (GENERATE): 13.383s

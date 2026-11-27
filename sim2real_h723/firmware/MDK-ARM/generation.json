@@ -1,0 +1,42 @@
+{
+  "schema": "H723KeilProjectGenerationV1",
+  "variants": [
+    "fudan_auto",
+    "fudan_manual",
+    "scut_auto",
+    "scut_manual"
+  ],
+  "ai_ready": true,
+  "missing_common_files": [],
+  "excluded_legacy_outputs": [
+    "Chassis*",
+    "bsp_mcu.c",
+    "Detect_Task.c",
+    "Remote_Task.c",
+    "h723_can_owner.c",
+    "h723_health.c"
+  ],
+  "control_runtime": "rm_test_dev_control_replacement",
+  "reference_commit": "55a063a0cbca567c79ca5727e6186cf9ab62a035",
+  "float_mode": "full",
+  "fp_contract": "off",
+  "fpu": "fpv5-sp-d16",
+  "float_abi": "hard",
+  "flash": {
+    "device": "STM32H723VGTx",
+    "pack": "Keil.STM32H7xx_DFP.4.1.3",
+    "algorithm": "Flash\\STM32H72x-73x_1024.FLM",
+    "sha256": "730ec3b500b32ec6b6c04d6c609301c6cc32743dba8313fffbe3862602537234",
+    "pdsc_sha256": "c11ccd9f7f28bd9a90b9e48007d9cb5a4b8d15a30498203e5f85c28288f1e24b",
+    "contract": {
+      "name": "CMSIS/Flash/STM32H72x-73x_1024.FLM",
+      "start": "0x08000000",
+      "size": "0x00100000",
+      "RAMstart": "0x20000000",
+      "RAMsize": "0x8000",
+      "default": "1"
+    },
+    "hardware_programming_tested": false,
+    "workspace_package_verified": true
+  }
+}

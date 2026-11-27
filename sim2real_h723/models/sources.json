@@ -1,0 +1,9 @@
+{
+  "schema": "H723ModelSourcesV1",
+  "models": [
+    {"family":"fudan","task":"walking","kind":"frozen_university_final","checkpoint_sha256":"8b54f4e0d0cc7d197ac9b94d2d72d3724b848f02679eab347fcc02c4a2b42687"},
+    {"family":"fudan","task":"recovery","kind":"frozen_university_final","checkpoint_sha256":"df574e28a337664070f3799395b4a6ade83c75ce9a57cc01b91369919d68339a"},
+    {"family":"scut","task":"walking","kind":"frozen_university_final","checkpoint_sha256":"bd3ebab72e0be737f33b256ecd90ad8f6f649f20aa8402ef484517efc9b209ea"},
+    {"family":"scut","task":"recovery","kind":"frozen_university_final","checkpoint_sha256":"0893242eecd989c5e8d5b44dad1ce58edcc1e37cc2200fdf59cf051f57edbbab"}
+  ]
+}

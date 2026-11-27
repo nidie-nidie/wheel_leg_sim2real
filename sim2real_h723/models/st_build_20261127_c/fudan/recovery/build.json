@@ -1,0 +1,167 @@
+{
+  "schema": "H723STModelBuildV1",
+  "network_name": "fudan_recovery",
+  "export": {
+    "path": "sim2real_h723/models/export_20261127_d/fudan/recovery/export.json",
+    "bytes": 488869,
+    "sha256": "721219cc2a6410791818385a2aea1e06a3c4145fac0463cd84271da7ce20a77e"
+  },
+  "commands": {
+    "analyze": {
+      "command": [
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\toolchain\\STEdgeAI\\4.1\\Utilities\\windows\\stedgeai.exe",
+        "analyze",
+        "-m",
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\export_20261127_d\\fudan\\recovery\\network.onnx",
+        "--target",
+        "stm32h7",
+        "--name",
+        "fudan_recovery",
+        "--c-api",
+        "legacy",
+        "--compression",
+        "none",
+        "--output",
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\st_build_20261127_c\\fudan\\recovery\\analyze",
+        "--workspace",
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\st_build_20261127_c\\fudan\\recovery\\analyze_workspace"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 11.905999999999949,
+      "stdout": {
+        "path": "sim2real_h723/models/st_build_20261127_c/fudan/recovery/analyze.stdout.log",
+        "bytes": 21351,
+        "sha256": "89688d12bac9ca946e626752bf0364ef5aaf4030023f131f1075fcf73fc39998"
+      },
+      "stderr": {
+        "path": "sim2real_h723/models/st_build_20261127_c/fudan/recovery/analyze.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "validate": {
+      "command": [
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\toolchain\\STEdgeAI\\4.1\\Utilities\\windows\\stedgeai.exe",
+        "validate",
+        "-m",
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\export_20261127_d\\fudan\\recovery\\network.onnx",
+        "--target",
+        "stm32h7",
+        "--name",
+        "fudan_recovery",
+        "--c-api",
+        "legacy",
+        "--compression",
+        "none",
+        "--output",
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\st_build_20261127_c\\fudan\\recovery\\validate",
+        "--workspace",
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\st_build_20261127_c\\fudan\\recovery\\validate_workspace",
+        "--mode",
+        "host",
+        "--valinput",
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\export_20261127_d\\fudan\\recovery\\golden_history.npy",
+        "--valoutput",
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\export_20261127_d\\fudan\\recovery\\golden_actions.npy",
+        "--save-csv"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 30.07800000000043,
+      "stdout": {
+        "path": "sim2real_h723/models/st_build_20261127_c/fudan/recovery/validate.stdout.log",
+        "bytes": 24758,
+        "sha256": "2b36914d0e8c8ffef6af22750210513eda4f6d6d901b16e73f123d968a45cdf1"
+      },
+      "stderr": {
+        "path": "sim2real_h723/models/st_build_20261127_c/fudan/recovery/validate.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "generate": {
+      "command": [
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\toolchain\\STEdgeAI\\4.1\\Utilities\\windows\\stedgeai.exe",
+        "generate",
+        "-m",
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\export_20261127_d\\fudan\\recovery\\network.onnx",
+        "--target",
+        "stm32h7",
+        "--name",
+        "fudan_recovery",
+        "--c-api",
+        "legacy",
+        "--compression",
+        "none",
+        "--output",
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\st_build_20261127_c\\fudan\\recovery\\generated",
+        "--workspace",
+        "E:\\wheel_leg_rl-main\\sim2real_h723\\models\\st_build_20261127_c\\fudan\\recovery\\generate_workspace"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 11.95299999999952,
+      "stdout": {
+        "path": "sim2real_h723/models/st_build_20261127_c/fudan/recovery/generate.stdout.log",
+        "bytes": 6203,
+        "sha256": "4ee72f1077e63444332ce8b88112797dab6e9f8b94a9b6b0eda452b43f8f415a"
+      },
+      "stderr": {
+        "path": "sim2real_h723/models/st_build_20261127_c/fudan/recovery/generate.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "target": "stm32h7",
+  "c_api": "legacy",
+  "dtype": "float32",
+  "compression": "none",
+  "activation_bytes": 1536,
+  "st_host_numeric_verified": true,
+  "st_host_max_absolute_error": 7.152557373046875e-07,
+  "validation_file": {
+    "path": "sim2real_h723/models/st_build_20261127_c/fudan/recovery/validate/fudan_recovery_val_io.npz",
+    "bytes": 61962,
+    "sha256": "d9b45fed1278df3f426a3e74194dad694ff9ea904c8c0caafc6339e207840983"
+  },
+  "sources": [
+    {
+      "path": "sim2real_h723/models/st_build_20261127_c/fudan/recovery/generated/fudan_recovery.c",
+      "bytes": 25371,
+      "sha256": "5cc5444927edf1f0146d2d23c1ad5247139b907db4f7ff3edce581b9ee927b89"
+    },
+    {
+      "path": "sim2real_h723/models/st_build_20261127_c/fudan/recovery/generated/fudan_recovery_data.c",
+      "bytes": 3700,
+      "sha256": "9e3b9078e3a79da76b2fb9ce237853944995aea7998f5c856de56a711e4d322f"
+    },
+    {
+      "path": "sim2real_h723/models/st_build_20261127_c/fudan/recovery/generated/fudan_recovery_data_params.c",
+      "bytes": 762183,
+      "sha256": "664d5b3c4952526c83d6e689cdb88bcc5f5458a5f97b796cb476879a63d4a7f6"
+    }
+  ],
+  "headers": [
+    {
+      "path": "sim2real_h723/models/st_build_20261127_c/fudan/recovery/generated/fudan_recovery.h",
+      "bytes": 9712,
+      "sha256": "a899f128b193a0df7c37d483a4c98bbdcf72befdc12f3abcb9e10bf615501170"
+    },
+    {
+      "path": "sim2real_h723/models/st_build_20261127_c/fudan/recovery/generated/fudan_recovery_config.h",
+      "bytes": 1581,
+      "sha256": "40d878ae49520cec6f2eaf4259d36d7ed921de3207957aee346804ddf3ee5d51"
+    },
+    {
+      "path": "sim2real_h723/models/st_build_20261127_c/fudan/recovery/generated/fudan_recovery_data.h",
+      "bytes": 2464,
+      "sha256": "4a76440959bd32de5a9759fa012b381424c0bf89d203b721df0e35681dc5c017"
+    },
+    {
+      "path": "sim2real_h723/models/st_build_20261127_c/fudan/recovery/generated/fudan_recovery_data_params.h",
+      "bytes": 1915,
+      "sha256": "be398aa582d46431572673bf087c1bf65a374ec7ca5fb2ed8be63c8b2983aedb"
+    }
+  ],
+  "keil_link_verified": false,
+  "hardware_verified": false
+}
