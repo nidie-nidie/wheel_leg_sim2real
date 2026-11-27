@@ -1,0 +1,96 @@
+{
+  "schema": "SCUTTaskFrameIndependentReviewV1",
+  "date": "2026-11-24",
+  "upstream_commit": "1a26356d6f591734d4f6f666f5cead1a6925da67",
+  "scope": "read_only_source_review_and_frozen_real_state_coordinate_calculation",
+  "isaac_started": false,
+  "training_started": false,
+  "hardware_started": false,
+  "production_sources_or_assets_modified": false,
+  "formal_training_ready": false,
+  "full_reproduction_accepted": false,
+  "reviewed_snapshot_sha256": {
+    "config.py": "6dcb61eeeb0e45c4bc3c0b38d9c720055d46b449af7d385fbd83e48ca01112a0",
+    "environment.py": "39d1de7ee7a549de683e27d914791b71246205bcf3b90e43f72340f3f4a4897f",
+    "SCUT_DESIGN.md": "2870d9073c99f4e184f05bd145a5bdcdb59c7bcd4fd2351676b034136716d6a0",
+    "run.py": "9c17137ce4bf3a83d5ba64b1c231c126cb18992b4df6c02a36b590a57df06df4",
+    "policy_switching/artifacts/isaac_all_8/initial_state.json": "3c4ca65fce176e79caaca6be5c5829484ff7462ed1c5f24f1283e29ed32fd9e2",
+    "policy_switching/artifacts/isaac_all_8/transitions.npz": "e1ab7828b0e10093b0ae2638957de14ff38f39eab72352c177ce79c5c4e93f99",
+    "upstream/wheelbipe25_v3/env.py": "9959c7fae6eff8591d655a18c29986f2c184c13f4905361b6c722efefbad12bc",
+    "upstream/wheelbipe_V14/env_cfg.py": "e287a0dda7124dda6526a9a6f351f00d2ac0e1774ad390b9e2eebf077b9efc93"
+  },
+  "static_checks": {
+    "executed": true,
+    "passed": true,
+    "initial_state_count": 8,
+    "actual_axis_order": ["jIO", "jIJ", "jAG", "jAB", "jwheel_left", "jwheel_right"],
+    "isaac_started": false,
+    "optimizer_created": false
+  },
+  "blocking_findings": [
+    {
+      "id": "SCUT_RESET_ROOT_Q_PAIRING",
+      "status_at_review": "confirmed_source_and_geometric_inconsistency",
+      "locations": ["config.py:43", "environment.py:88"],
+      "description": "All environments use record0 default root pose while q26 is sampled independently from all eight records.",
+      "source_root_z_m": [0.08654256165027618, 0.04379667341709137, 0.035440996289253235, 0.05429108440876007, 0.07742145657539368, 0.10598509013652802, 0.1061427965760231, 0.1026042178273201],
+      "coordinate_formula": "p_new=R_first*R_source.T*(p_source-root_source)+root_first",
+      "predicted_wheel_centers_z_if_first_root_m": [
+        [0.06235405016910682, 0.06397115406297088],
+        [0.036521985159921055, 0.08403289656031426],
+        [0.038808785691542204, 0.08375205318583154],
+        [0.04886316214399913, 0.076136636303319],
+        [0.05236055582139137, 0.07613876774251319],
+        [0.06409041525013666, 0.061715455490793346],
+        [0.06642273417221708, 0.061174941191464625],
+        [0.019420866936567915, 0.09935619088879297]
+      ],
+      "calculation_includes_new_random_rotation": false,
+      "new_physx_run_performed": false,
+      "needed": "Paired full-state reset, explicit rotation reference, cooked geometry clearance and true PhysX readback.",
+      "concurrent_fix": "Other implementer is fixing reset and training gate; this report does not accept that later revision."
+    },
+    {
+      "id": "SCUT_TASK_BODY_FRAME",
+      "status_at_review": "confirmed_coordinate_mismatch_unadapted_consumers",
+      "record_id": 0,
+      "evidence_coordinates_in_root_m": {
+        "jIO": [-0.15229939922006797, -1.2699999496841081, 0.06196906387610378],
+        "jIJ": [-0.1522991683647978, -1.269999704207397, 0.06196904501050432],
+        "jAG": [0.2365580763331615, -1.2699999974165788, 0.06196909056979051],
+        "jAB": [0.23655805775638852, -1.2699995153010342, 0.06196903970933375],
+        "jwheel_left": [-0.1958713527526075, -1.2763119949175459, -0.10399094900796899],
+        "jwheel_right": [0.2801297691130183, -1.3835403830698334, -0.15788836611756246]
+      },
+      "hip_midpoint_root_m": [0.042129391626171054, -1.2699997916522792, 0.06196905979143309],
+      "upstream_assumptions": {
+        "forward_velocity": "root_lin_vel_b[:,0]",
+        "absolute_height": "root_pos_w[:,2]",
+        "height_range_m": [0.2, 0.42],
+        "left_leg_axis_reference_root_m": [0.0, 0.20855, 0.0],
+        "right_leg_axis_reference_root_m": [0.0, -0.20855, 0.0],
+        "wheel_vector_origin": "root_link_origin",
+        "planar_projection": "set_root_frame_Y_to_zero"
+      },
+      "locations": ["config.py:76", "environment.py:121", "upstream/wheelbipe25_v3/env.py:529", "upstream/wheelbipe25_v3/env.py:551", "upstream/wheelbipe25_v3/env.py:1854", "upstream/wheelbipe25_v3/env.py:3711", "upstream/wheelbipe_V14/env_cfg.py:758"],
+      "needed": "Freeze unified task/body transform and apply consistently to observations, commands, rewards, reset, heading and export.",
+      "physical_forward_sign_verified": false
+    }
+  ],
+  "inherited_geometry_fields_requiring_active_consumer_audit": {
+    "links_length_m": [0.1134, 0.135, 0.21],
+    "alpha_offset_deg": [-6.61, 180.0, 29.7, 113.99, 29.7, 29.7],
+    "leg_length_range_m": [0.13, 0.32],
+    "rear2_rear1_limit_deg": [-1.0, 68.5],
+    "note": "Parent analytic-IK reset is overridden; residual constants alone do not prove an executed wrong IK. Active consumers need explicit our-robot adaptation."
+  },
+  "non_blocking_checks": {
+    "prepare_and_verify_do_not_call_learn": true,
+    "explicit_train_only": true,
+    "optional_absent_spring_guide_gimbal_explicitly_disabled": true,
+    "unknown_roles_rejected": true,
+    "left_front1_left_rear1_local_indices_none": "Original parent initializes these from names; no subsequent consumption found in frozen source.",
+    "real_observation_network_forward": "not_executed_by_this_review",
+    "real_reset_geometry": "not_executed_by_this_review"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "completed": true,
+  "arm": "scut",
+  "source_case": {
+    "path": "R:\\wheel_leg_rl_runs\\four_policy_evaluation_20261126_b\\scut_switch_tgs\\case.json",
+    "sha256": "6c64f0f74484aca6ebbcf2c384ee815ac0e6d484e5b3a265993860b87487bacf"
+  },
+  "maximum_bounds_difference_m": 0.0,
+  "geometry": {
+    "path": "E:\\wheel_leg_rl-main\\outputs\\mujoco_geometry_20261126\\scut\\geometry.npz",
+    "sha256": "00e30f59b8ac218b7e8c52ec4d495fb8c772cba9d646604cbed50bcdb24a6190"
+  },
+  "identity": {
+    "path": "E:\\wheel_leg_rl-main\\outputs\\mujoco_geometry_20261126\\scut\\geometry_identity.json",
+    "sha256": "7902285a1e2db1aa30b68b3fc25bdc476580508cf1f620eb31d74bf990b76cea"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "schema": "TrainingExportIndependentReviewV1",
+  "scope": "four_frozen_final_models_cpu_only",
+  "passed": true,
+  "models": [
+    {
+      "family": "fudan",
+      "task": "walking",
+      "updates": 1000,
+      "checkpoint": {
+        "path": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\checkpoints\\frozen_20261127\\fudan\\walking\\final.pt",
+        "bytes": 2290759,
+        "sha256": "8b54f4e0d0cc7d197ac9b94d2d72d3724b848f02679eab347fcc02c4a2b42687"
+      },
+      "real_history": {
+        "path": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\provenance\\export_inputs\\files\\b3394c762023ee4f437b33d6b2a8a607372e938d7fced9a4fb36b93b9b6cbfd3\\history.npy",
+        "bytes": 32128,
+        "sha256": "b3394c762023ee4f437b33d6b2a8a607372e938d7fced9a4fb36b93b9b6cbfd3"
+      },
+      "real_history_exact_original_deployment": true,
+      "checkpoint_actions_exact_original_deployment": true,
+      "pure_graph_exact": true,
+      "wrong_observation_axis_rejected": "评测来源观测轴不一致",
+      "history_same_checkpoint_confirmed": false,
+      "source_verification": "training_checkpoint_and_sealed_real_history",
+      "origin": {
+        "path": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\provenance\\export_inputs\\fudan\\walking\\source.json",
+        "bytes": 255917,
+        "sha256": "534152446d7aa8b5bbb4dc7f97536ce0893d41206d8c864af513ee620b768755"
+      }
+    },
+    {
+      "family": "fudan",
+      "task": "recovery",
+      "updates": 1000,
+      "checkpoint": {
+        "path": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\checkpoints\\frozen_20261127\\fudan\\recovery\\checkpoint_001000.pt",
+        "bytes": 10223923,
+        "sha256": "df574e28a337664070f3799395b4a6ade83c75ce9a57cc01b91369919d68339a"
+      },
+      "real_history": {
+        "path": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\provenance\\export_inputs\\files\\38bcf249c2a7add110c18f126f064c9cfc31259b8ee64cf5c7a0c6c64f03923b\\history.npy",
+        "bytes": 28288,
+        "sha256": "38bcf249c2a7add110c18f126f064c9cfc31259b8ee64cf5c7a0c6c64f03923b"
+      },
+      "real_history_exact_original_deployment": true,
+      "checkpoint_actions_exact_original_deployment": true,
+      "pure_graph_exact": true,
+      "wrong_observation_axis_rejected": "评测来源观测轴不一致",
+      "history_same_checkpoint_confirmed": false,
+      "source_verification": "training_checkpoint_and_sealed_real_history",
+      "origin": {
+        "path": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\provenance\\export_inputs\\fudan\\recovery\\source.json",
+        "bytes": 507676,
+        "sha256": "d82e879f8a547f8a825ec7f46ec9bbcc83ccf3451b658e8e5466b3b1dc5f45bf"
+      }
+    },
+    {
+      "family": "scut",
+      "task": "walking",
+      "updates": 1000,
+      "checkpoint": {
+        "path": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\checkpoints\\frozen_20261127\\scut\\walking\\final.pt",
+        "bytes": 2310791,
+        "sha256": "bd3ebab72e0be737f33b256ecd90ad8f6f649f20aa8402ef484517efc9b209ea"
+      },
+      "real_history": {
+        "path": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\provenance\\export_inputs\\files\\8055c89a357f6565e79f4e906220cff423448cf05171eb6fb68838e34d94f537\\history.npy",
+        "bytes": 32128,
+        "sha256": "8055c89a357f6565e79f4e906220cff423448cf05171eb6fb68838e34d94f537"
+      },
+      "real_history_exact_original_deployment": true,
+      "checkpoint_actions_exact_original_deployment": true,
+      "pure_graph_exact": true,
+      "wrong_observation_axis_rejected": "评测来源观测轴不一致",
+      "history_same_checkpoint_confirmed": false,
+      "source_verification": "training_checkpoint_and_sealed_real_history",
+      "origin": {
+        "path": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\provenance\\export_inputs\\scut\\walking\\source.json",
+        "bytes": 267113,
+        "sha256": "71ac3e1341722eee134c860d128f4c170d0e718c8f96338c7dd5979888665a44"
+      }
+    },
+    {
+      "family": "scut",
+      "task": "recovery",
+      "updates": 1000,
+      "checkpoint": {
+        "path": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\checkpoints\\frozen_20261127\\scut\\recovery\\checkpoint_001000.pt",
+        "bytes": 18352627,
+        "sha256": "0893242eecd989c5e8d5b44dad1ce58edcc1e37cc2200fdf59cf051f57edbbab"
+      },
+      "real_history": {
+        "path": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\provenance\\export_inputs\\files\\60a648c6590ad739df6cfa5626706fd09120ea10218a40e62480a9f9e8c364f3\\history.npy",
+        "bytes": 28288,
+        "sha256": "60a648c6590ad739df6cfa5626706fd09120ea10218a40e62480a9f9e8c364f3"
+      },
+      "real_history_exact_original_deployment": true,
+      "checkpoint_actions_exact_original_deployment": true,
+      "pure_graph_exact": true,
+      "wrong_observation_axis_rejected": "评测来源观测轴不一致",
+      "history_same_checkpoint_confirmed": true,
+      "source_verification": "training_checkpoint_and_sealed_real_history",
+      "origin": {
+        "path": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\provenance\\export_inputs\\scut\\recovery\\source.json",
+        "bytes": 522571,
+        "sha256": "3c482a51a892084958e5733a700fd9569f422bc12ab852b9938c68ac5e8e85cf"
+      }
+    }
+  ],
+  "mapping_rows_checked": 40,
+  "implementation": [
+    {
+      "path": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\tools\\export_firmware.py",
+      "bytes": 18850,
+      "sha256": "33790f7ca5fa7d701b541d80dafcf9d73cde5a70ed73b73eaf714c02ec73c5be"
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\tools\\export_bundle.py",
+      "bytes": 30606,
+      "sha256": "e5a0d3fa4baa4a49cb4af53025fdab6013fe656d87c424571bb4ccf8f9a274f0"
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\tools\\pack_export_inputs.py",
+      "bytes": 6945,
+      "sha256": "7bd3b6263ab867e49db447182ecc5d2dfa94c691e2a152ad00c88a0175a32931"
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\tools\\snapshot_manifest.py",
+      "bytes": 2062,
+      "sha256": "3639423283ee0a9f5825bbac1e406f124e5a465258f37b7a81c189c79d831199"
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\tools\\verify_publication.py",
+      "bytes": 3072,
+      "sha256": "04cfb35a64683c7980fa8eb22eb382167b380ecefea903cb61b86b764acce957"
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\tools\\EXPORT_DEPENDENCIES.md",
+      "bytes": 5832,
+      "sha256": "8c39a7595ba4d8ecda2e8b729a3eefea5628d1ad16264422f68ef1227de71f37"
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\README.md",
+      "bytes": 14850,
+      "sha256": "b719d195fa26af1ae002cb5042a7e06f1aadf536ec8bbdd20ddea6c9c14a9887"
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\university_reproduction\\evaluation\\sources.py",
+      "bytes": 32770,
+      "sha256": "83cec5f8c1c13b6e717fcaa5cf7000d5ec86829913997150ce3d864de392f22d"
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\university_reproduction\\evaluation\\report.py",
+      "bytes": 8513,
+      "sha256": "592cd8c983f90c271c95809733729b5ddb0541a651f705264805d2ea4d4e56f7"
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\.gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    }
+  ],
+  "implementation_self": {
+    "path": "E:\\wheel_leg_rl-main\\outputs\\training_publication_20261127\\review_export_tools.py",
+    "bytes": 5234,
+    "sha256": "bd5779bca17387ae19acd7ff069b3468ce41defa8c0befbee83d14979d1d9434"
+  },
+  "not_performed": [
+    "GPU_training",
+    "Isaac_or_MuJoCo_physics",
+    "ST_regeneration",
+    "firmware_rebuild",
+    "hardware"
+  ],
+  "custom_future_model_semantics_verified": false,
+  "source_manifest_status": "await_final_publication_freeze"
+}

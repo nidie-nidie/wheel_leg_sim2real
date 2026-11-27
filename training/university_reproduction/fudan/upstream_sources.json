@@ -1,0 +1,33 @@
+{
+  "schema": "fudan-readonly-source-v1",
+  "files": {
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/wheel_legged_gym/rsl_rl/__init__.py": "ce3071d98689821da23fb8893a12247a946f8d108778fc8faba92b89bca7dc3b",
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/wheel_legged_gym/rsl_rl/algorithms/__init__.py": "8169c018e42d0639626572eed1a8bc9a50f417037e134432959cbb55c8531bf9",
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/wheel_legged_gym/rsl_rl/algorithms/ppo.py": "981c042a9a1f86d8bcb58c596f509c89248bef1978268c9b58146e848e464429",
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/wheel_legged_gym/rsl_rl/env/__init__.py": "2a5078a0cf9920c0a2948ec994d246840aaa23868bdf0c1e985b86a690988f2d",
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/wheel_legged_gym/rsl_rl/env/vec_env.py": "2fac69dac721fc081710d65aa83cba45e25047185e1c39ac28a396c7646e739a",
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/wheel_legged_gym/rsl_rl/modules/__init__.py": "1e1f5f81080533a292898e7d99566e3a8dabf9dc292ddfbe504f7047b1e61e4c",
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/wheel_legged_gym/rsl_rl/modules/actor_critic.py": "92fe333bbd5ce0e74f5fb0569adbcfae13736585ac5ba07711dee635874d18e2",
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/wheel_legged_gym/rsl_rl/modules/actor_critic_recurrent.py": "e1a9a416315258e7b9f766997095b6bcad43f0a9f69308312270600abc02a012",
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/wheel_legged_gym/rsl_rl/modules/actor_critic_sequence.py": "4bf37d25b0949ca3a569692c2bffac23fff1e5007e84405801a15887714c998e",
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/wheel_legged_gym/rsl_rl/modules/normalizer.py": "bd4dd1cb61278c7b26eb7868b5dbf108ecdd3283c5cdf53d19b74712eb236a41",
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/wheel_legged_gym/rsl_rl/runners/__init__.py": "9d58855589a68dcef2479c56976ba7045b0e8fe69bfdbc2c6506b77086dc30dc",
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/wheel_legged_gym/rsl_rl/runners/on_policy_runner.py": "52f5c7905ebe467e80bd3491dad65a60e6d0dd61e78bc3b43b11b4c615a880cc",
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/wheel_legged_gym/rsl_rl/storage/__init__.py": "85d0b2f398ffe4f6a3257a5f0736e9c74ef37f518ddee5ecda658a8f6e1e0ce1",
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/wheel_legged_gym/rsl_rl/storage/rollout_storage.py": "24acb254d58ba82a44c839c21c8e36df437f92ee83b2fdf4f550755006375488",
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/wheel_legged_gym/rsl_rl/utils/__init__.py": "1985425c4da6beaadbf093f9bf83b4f1e2931ffc16474ae541404727fe2dbf6d",
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/wheel_legged_gym/rsl_rl/utils/neptune_utils.py": "e47f782dbe3a5e3f3579d7d657cbc3fe51cbacd692f0427576e085aeb8ee481d",
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/wheel_legged_gym/rsl_rl/utils/utils.py": "c58812eeb36fb48b287187cf6bbf15f51b3c3ec3f535b03547a5aa65c5d9d639",
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/wheel_legged_gym/rsl_rl/utils/wandb_utils.py": "e3b11b094f08c5916fdf343d1a8ee935b4d608cdc5955419eb3c2de736984461",
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/wheel_legged_gym/envs/base/base_config.py": "c2789af5409c82337862d78d99f82ef262d393af5dc810df6afe221d37ed2677",
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/wheel_legged_gym/envs/base/legged_robot_config.py": "29d5d05fb05029230374ed594d9f9b8762578bb8ec6125c7977887152c5dd8d1",
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/wheel_legged_gym/envs/base/legged_robot.py": "d0b9357873f10c7816dddb29b4ca7751857aaf1e9c394299ef341d9eccb0066c",
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/wheel_legged_gym/envs/wheel_legged/wheel_legged_config.py": "afc28463431c6a958337cc79f301e2b80a417d438bbceae9f33edb4866c54e4a",
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/wheel_legged_gym/scripts/train.py": "339ba318e8199fb767a6b94245d8dd876bfff4fabcde217efebc8ec57b045f0d",
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/export_onnx/export_onnx.py": "0df00c5ddbf67a5a9809b952160bb30ab1b97b17d95d52ba4b60e97a49fffbb6",
+    "fudan_rl_wheel_leg-main/fudan_rl_wheel_leg-main/plane/wheel_legged_gym/__init__.py": "5285b522c0fafef9af28e62d541a99b2f57388bead7e3e3c9a3c43f78a03ad05"
+  },
+  "aggregate_sha256": "e29ac5c3012471583dbe48ae6642e3be4fc088ecb23fa05bd931a1c4cbc7d6fb",
+  "source_modified": false,
+  "license": "BSD-3-Clause retained in original files"
+}

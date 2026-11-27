@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "version": "multi_pose.v2",
+  "quality_acceptance": false,
+  "unchanged_shared_randomization_streams": [
+    "software_stiffness",
+    "software_damping",
+    "software_effort_limits_nm",
+    "friction"
+  ],
+  "complete_checkpoint_size_sha_verified": true,
+  "inertial_parameters_exact_after_resume_and_update": true,
+  "independent_mass_com_rng_exact_after_resume_and_update": true,
+  "parameter_plan_sha256": "641027a9289045dd9ab2cca037e59bcc86c00cfd2ee270a78b4f5fa6ed16c3b4",
+  "real_physics_readback": {
+    "base_com_actual_offset_max_m": [
+      0.04971994832158089,
+      0.059764862060546875,
+      0.019197731278836727
+    ],
+    "base_com_actual_offset_min_m": [
+      -0.04973779246211052,
+      -0.059828877449035645,
+      -0.019185646437108517
+    ],
+    "base_com_offset_bound_m": [
+      0.049740000069141393,
+      0.05982999801635741,
+      0.019199100136756898
+    ],
+    "base_half_extent_m": [
+      0.24870000034570694,
+      0.29914999008178705,
+      0.09599550068378448
+    ],
+    "checked_environments": 4096,
+    "com_quaternion_order": "xyzw",
+    "dummy_body_count": 12,
+    "dummy_masses_unchanged": true,
+    "inertia_frame": "at_COM_expressed_in_link_column_major",
+    "inertia_max_abs_readback_error_kg_m2": 7.450580596923828e-09,
+    "inertia_positive_definite": true,
+    "inertia_triangle_inequality": true,
+    "inertial_randomization_sha256": "2a7b725d4756887bec6e8880280d50e9da0fe3a14779a95eb6465d1061a5bc94",
+    "local_com_max_abs_readback_error_m": 0.0,
+    "mass_max_abs_readback_error_kg": 4.76837158203125e-07,
+    "mass_scale_range": [
+      0.8000249266624451,
+      1.199997901916504
+    ],
+    "minimum_inertia_eigenvalue_kg_m2": 1.6622821765905597e-07,
+    "other_body_com_positions_unchanged": true,
+    "parameter_plan_sha256": "641027a9289045dd9ab2cca037e59bcc86c00cfd2ee270a78b4f5fa6ed16c3b4",
+    "parameter_resampling": "creation_only",
+    "passed": true,
+    "physical_body_count": 15,
+    "principal_axes_equivalence_basis": "complete_link_frame_inertia_tensor",
+    "principal_axes_max_orientation_error_deg": 177.79536924638234,
+    "total_mass_kg_range": [
+      8.91487979888916,
+      12.69472885131836
+    ],
+    "version": "multi_pose.v2",
+    "world_com_max_abs_reconstruction_error_m": 3.877175856814574e-06
+  }
+}

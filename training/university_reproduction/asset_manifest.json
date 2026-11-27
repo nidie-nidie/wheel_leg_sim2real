@@ -1,0 +1,4067 @@
+{
+  "schema": "university-reproduction-assets-v1",
+  "source": "E:\\wheel_leg_rl-main\\dreamwaq_supermimic_official\\assets\\limited_mass_robot.usda",
+  "source_layers": [
+    {
+      "path": "E:\\wheel_leg_rl-main\\dreamwaq_supermimic_official\\assets\\limited_mass_robot.usda",
+      "sha256": "cc2530a0b336fc9a02d5a66936114aaf1b8bace736b9fc34dd7100e433bdf28f"
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\wheel_leg_urdf4_usd_joint_limits_20261119\\wheel_leg_urdf4\\configuration\\wheel_leg_urdf4_base.usd",
+      "sha256": "d980be2205d0078aa7845aee7c22b5c7f04fd5a05e79d327fc7e3ed28066c28e"
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\wheel_leg_urdf4_usd_joint_limits_20261119\\wheel_leg_urdf4\\configuration\\wheel_leg_urdf4_physics.usd",
+      "sha256": "a8f67b6bdd1210d13ae4bd1254be8bb87662312bc713046e5cb9478a8c0a2ce5"
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\wheel_leg_urdf4_usd_joint_limits_20261119\\wheel_leg_urdf4\\configuration\\wheel_leg_urdf4_robot.usd",
+      "sha256": "81415c4fb375daec1a8ddfd0fe5ceab6a1904fb77f29050149ded24c1f3436a1"
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\wheel_leg_urdf4_usd_joint_limits_20261119\\wheel_leg_urdf4\\configuration\\wheel_leg_urdf4_sensor.usd",
+      "sha256": "d31e77e5c105470304de4f5d8caa9b3db2a4d70ecc245510ad96c53f185a8314"
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\wheel_leg_urdf4_usd_joint_limits_20261119\\wheel_leg_urdf4\\wheel_leg_urdf4.usd",
+      "sha256": "fe9d5e141081044b39eaaf7c2cef4b412c003c40f7ca8ecb8bd55aadc43022ba"
+    }
+  ],
+  "source_inventory": {
+    "enabled_rigid_body_count": 27,
+    "enabled_body_paths": [
+      "/wheel_leg_urdf4/base_link",
+      "/wheel_leg_urdf4/jAB",
+      "/wheel_leg_urdf4/jAG",
+      "/wheel_leg_urdf4/jAG_dummy_child_link1",
+      "/wheel_leg_urdf4/jAG_dummy_child_link2",
+      "/wheel_leg_urdf4/jBE",
+      "/wheel_leg_urdf4/jCF",
+      "/wheel_leg_urdf4/jCF_dummy_child_link1",
+      "/wheel_leg_urdf4/jCF_dummy_child_link2",
+      "/wheel_leg_urdf4/jEC",
+      "/wheel_leg_urdf4/jEC_dummy_child_link1",
+      "/wheel_leg_urdf4/jEC_dummy_child_link2",
+      "/wheel_leg_urdf4/jGH",
+      "/wheel_leg_urdf4/jIJ",
+      "/wheel_leg_urdf4/jIO",
+      "/wheel_leg_urdf4/jIO_dummy_child_link1",
+      "/wheel_leg_urdf4/jIO_dummy_child_link2",
+      "/wheel_leg_urdf4/jJM",
+      "/wheel_leg_urdf4/jKN",
+      "/wheel_leg_urdf4/jKN_dummy_child_link1",
+      "/wheel_leg_urdf4/jKN_dummy_child_link2",
+      "/wheel_leg_urdf4/jMK",
+      "/wheel_leg_urdf4/jMK_dummy_child1",
+      "/wheel_leg_urdf4/jMK_dummy_child2",
+      "/wheel_leg_urdf4/jOP",
+      "/wheel_leg_urdf4/jwheel_left",
+      "/wheel_leg_urdf4/jwheel_right"
+    ],
+    "enabled_tree_dof_count": 26,
+    "enabled_tree_joint_paths": [
+      "/wheel_leg_urdf4/joints/jAB",
+      "/wheel_leg_urdf4/joints/jAG",
+      "/wheel_leg_urdf4/joints/jAG_dummy_child_link1",
+      "/wheel_leg_urdf4/joints/jAG_dummy_child_link2",
+      "/wheel_leg_urdf4/joints/jBE",
+      "/wheel_leg_urdf4/joints/jCF",
+      "/wheel_leg_urdf4/joints/jCF_dummy_child_link1",
+      "/wheel_leg_urdf4/joints/jCF_dummy_child_link2",
+      "/wheel_leg_urdf4/joints/jEC",
+      "/wheel_leg_urdf4/joints/jEC_dummy_child_link1",
+      "/wheel_leg_urdf4/joints/jEC_dummy_child_link2",
+      "/wheel_leg_urdf4/joints/jGH",
+      "/wheel_leg_urdf4/joints/jIJ",
+      "/wheel_leg_urdf4/joints/jIO",
+      "/wheel_leg_urdf4/joints/jIO_dummy_child_link1",
+      "/wheel_leg_urdf4/joints/jIO_dummy_child_link2",
+      "/wheel_leg_urdf4/joints/jJM",
+      "/wheel_leg_urdf4/joints/jKN",
+      "/wheel_leg_urdf4/joints/jKN_dummy_child_link1",
+      "/wheel_leg_urdf4/joints/jKN_dummy_child_link2",
+      "/wheel_leg_urdf4/joints/jMK",
+      "/wheel_leg_urdf4/joints/jMK_dummy_child1",
+      "/wheel_leg_urdf4/joints/jMK_dummy_child2",
+      "/wheel_leg_urdf4/joints/jOP",
+      "/wheel_leg_urdf4/joints/jwheel_left",
+      "/wheel_leg_urdf4/joints/jwheel_right"
+    ],
+    "enabled_joint_types": {
+      "PhysicsRevoluteJoint": 30
+    },
+    "enabled_closure_count": 4,
+    "closures": {
+      "/wheel_leg_urdf4/jCF/jCF_revolute_joint": {
+        "type": "PhysicsRevoluteJoint",
+        "sides": [
+          {
+            "body": "/wheel_leg_urdf4/jCF",
+            "local_position_m": "(-0.117216, -0.002250075, 0.013581)",
+            "local_rotation_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "body": "/wheel_leg_urdf4/jGH",
+            "local_position_m": "(-0.037386008, 0.0099999765, 0.051698)",
+            "local_rotation_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "axis": "Y",
+        "joint_enabled": true,
+        "exclude_from_articulation": true,
+        "reference_anchor_distance_m": 1.72803092634503e-09
+      },
+      "/wheel_leg_urdf4/jEC/jAG_loop_closure": {
+        "type": "PhysicsRevoluteJoint",
+        "sides": [
+          {
+            "body": "/wheel_leg_urdf4/jAG",
+            "local_position_m": "(-0.09635494, 0.000027932389, 0.010941003)",
+            "local_rotation_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              -3.422843875000581e-08
+            ]
+          },
+          {
+            "body": "/wheel_leg_urdf4/jEC",
+            "local_position_m": "(-0.095196, 0.001999939, 0.064519)",
+            "local_rotation_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "axis": "Y",
+        "joint_enabled": true,
+        "exclude_from_articulation": true,
+        "reference_anchor_distance_m": 6.121834541487964e-08
+      },
+      "/wheel_leg_urdf4/jIO/jIO_loop_closure": {
+        "type": "PhysicsRevoluteJoint",
+        "sides": [
+          {
+            "body": "/wheel_leg_urdf4/jMK",
+            "local_position_m": "(-0.09519576, -0.37220106, 0.064519)",
+            "local_rotation_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "body": "/wheel_leg_urdf4/jIO",
+            "local_position_m": "(-0.09635476, -0.36972907, 0.010941)",
+            "local_rotation_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "axis": "Y",
+        "joint_enabled": true,
+        "exclude_from_articulation": true,
+        "reference_anchor_distance_m": 1.6695793599150863e-08
+      },
+      "/wheel_leg_urdf4/jKN/jKN_loop_closure": {
+        "type": "PhysicsRevoluteJoint",
+        "sides": [
+          {
+            "body": "/wheel_leg_urdf4/jKN",
+            "local_position_m": "(-0.117215, 0.002249925, 0.013581)",
+            "local_rotation_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "body": "/wheel_leg_urdf4/jOP",
+            "local_position_m": "(-0.037385993, -0.010000024, 0.051698)",
+            "local_rotation_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "axis": "Y",
+        "joint_enabled": true,
+        "exclude_from_articulation": true,
+        "reference_anchor_distance_m": 1.1255068610090053e-09
+      }
+    },
+    "enabled_collider_count": 14,
+    "enabled_collider_paths": [
+      "/wheel_leg_urdf4/base_link/collisions/collision_0/child_0",
+      "/wheel_leg_urdf4/jAB/collisions/collision_0/child_0",
+      "/wheel_leg_urdf4/jAG/collisions/collision_0/child_0",
+      "/wheel_leg_urdf4/jBE/collisions/collision_0/child_0",
+      "/wheel_leg_urdf4/jCF/collisions/collision_0/child_0",
+      "/wheel_leg_urdf4/jGH/collisions/collision_0/child_0",
+      "/wheel_leg_urdf4/jIJ/collisions/collision_0/child_0",
+      "/wheel_leg_urdf4/jIO/collisions/collision_0/child_0",
+      "/wheel_leg_urdf4/jJM/collisions/collision_0/child_0",
+      "/wheel_leg_urdf4/jKN/collisions/collision_0/child_0",
+      "/wheel_leg_urdf4/jMK/collisions/collision_0/child_0",
+      "/wheel_leg_urdf4/jOP/collisions/collision_0/child_0",
+      "/wheel_leg_urdf4/jwheel_left/collisions/collision_0/child_0",
+      "/wheel_leg_urdf4/jwheel_right/collisions/collision_0/child_0"
+    ],
+    "knee_limits_deg": {
+      "jOP": [
+        -92.5,
+        3.0
+      ],
+      "jGH": [
+        -3.0,
+        92.5
+      ]
+    },
+    "composition_errors": []
+  },
+  "source_body_mass_properties": {
+    "/wheel_leg_urdf4/base_link": {
+      "mass_kg": 6.6006622314453125,
+      "center_of_mass_m": [
+        0.04171000048518181,
+        -1.2738850116729736,
+        0.010447000153362751
+      ],
+      "diagonal_inertia_kg_m2": [
+        0.01259899977594614,
+        0.01126950141042471,
+        0.01689309999346733
+      ],
+      "principal_axes_wxyz": [
+        0.9999989867210388,
+        -0.0007999999797903001,
+        1.1000000085914508e-05,
+        -0.0007280000136233866
+      ],
+      "principal_axes_quaternion_norm": 0.9999995717739543,
+      "inertia_body_kg_m2": [
+        [
+          0.012598996959867855,
+          -1.935562270595581e-06,
+          1.0256902750842613e-07
+        ],
+        [
+          -1.9355622705955813e-06,
+          0.01126951862506243,
+          8.997694839843234e-06
+        ],
+        [
+          1.0256902750842606e-07,
+          8.997694839843229e-06,
+          0.016893085594907892
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        0.011269501410424702,
+        0.012598999775946137,
+        0.01689309999346733
+      ]
+    },
+    "/wheel_leg_urdf4/jAB": {
+      "mass_kg": 0.05250271409749985,
+      "center_of_mass_m": [
+        0.041016001254320145,
+        -0.002254999941214919,
+        0.0027310000732541084
+      ],
+      "diagonal_inertia_kg_m2": [
+        1.084991072275443e-05,
+        7.59493705118075e-05,
+        6.509946251753718e-05
+      ],
+      "principal_axes_wxyz": [
+        0.9993529915809631,
+        1.4000000192027073e-05,
+        -0.035950999706983566,
+        -0.0004349999944679439
+      ],
+      "principal_axes_quaternion_norm": 0.9999995327912645,
+      "inertia_body_kg_m2": [
+        [
+          1.1130062252157893e-05,
+          5.652153920702971e-08,
+          -3.88805195833373e-06
+        ],
+        [
+          5.652153920702972e-08,
+          7.594932118754209e-05,
+          4.036064160938231e-09
+        ],
+        [
+          -3.888051958333731e-06,
+          4.0360641609382306e-09,
+          6.481936031239913e-05
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        1.0849910722754428e-05,
+        6.509946251753714e-05,
+        7.59493705118075e-05
+      ]
+    },
+    "/wheel_leg_urdf4/jAG": {
+      "mass_kg": 0.2098027467727661,
+      "center_of_mass_m": [
+        -0.1054529994726181,
+        0.012300999835133553,
+        0.015938999131321907
+      ],
+      "diagonal_inertia_kg_m2": [
+        7.052739965729415e-05,
+        0.0012857688125222921,
+        0.0012206665705889463
+      ],
+      "principal_axes_wxyz": [
+        0.9977560043334961,
+        0.0017989999614655972,
+        0.06693500280380249,
+        0.0002530000056140125
+      ],
+      "principal_axes_quaternion_norm": 1.0000003195968252,
+      "inertia_body_kg_m2": [
+        [
+          9.104718508872131e-05,
+          -8.671582019450462e-07,
+          0.00015224585696050965
+        ],
+        [
+          -8.671582019450462e-07,
+          0.0012857673135197051,
+          3.5047118504991994e-07
+        ],
+        [
+          0.00015224585696050962,
+          3.504711850499205e-07,
+          0.001200148284160106
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        7.052739965729418e-05,
+        0.0012206665705889468,
+        0.0012857688125222926
+      ]
+    },
+    "/wheel_leg_urdf4/jAG_dummy_child_link1": {
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ],
+      "principal_axes_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "principal_axes_quaternion_norm": 1.0,
+      "inertia_body_kg_m2": [
+        [
+          9.999999747378752e-05,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          9.999999747378752e-05,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          9.999999747378752e-05
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ]
+    },
+    "/wheel_leg_urdf4/jAG_dummy_child_link2": {
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ],
+      "principal_axes_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "principal_axes_quaternion_norm": 1.0,
+      "inertia_body_kg_m2": [
+        [
+          9.999999747378752e-05,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          9.999999747378752e-05,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          9.999999747378752e-05
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ]
+    },
+    "/wheel_leg_urdf4/jBE": {
+      "mass_kg": 0.018255751579999924,
+      "center_of_mass_m": [
+        -0.053449999541044235,
+        0.004207000136375427,
+        -0.03446799889206886
+      ],
+      "diagonal_inertia_kg_m2": [
+        2.0775993903043855e-07,
+        2.1572526748059317e-05,
+        2.1572526748059317e-05
+      ],
+      "principal_axes_wxyz": [
+        0.9621239900588989,
+        0.0021720000077039003,
+        -0.27260300517082214,
+        0.0006140000186860561
+      ],
+      "principal_axes_quaternion_norm": 1.0000000326275373,
+      "inertia_body_kg_m2": [
+        [
+          6.086521879762416e-06,
+          4.909619598526658e-11,
+          -9.541411637243386e-06
+        ],
+        [
+          4.909619598527025e-11,
+          2.1572526747903663e-05,
+          3.024970092041502e-11
+        ],
+        [
+          -9.541411637243386e-06,
+          3.0249700920418964e-11,
+          1.5693764807482994e-05
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        2.0775993903044024e-07,
+        2.1572526748059314e-05,
+        2.157252674805933e-05
+      ]
+    },
+    "/wheel_leg_urdf4/jCF": {
+      "mass_kg": 0.02322721853852272,
+      "center_of_mass_m": [
+        -0.06206599995493889,
+        0.0003389999910723418,
+        0.007191000040620565
+      ],
+      "diagonal_inertia_kg_m2": [
+        2.952812394596549e-07,
+        2.9636865292559378e-05,
+        2.9636865292559378e-05
+      ],
+      "principal_axes_wxyz": [
+        0.9983350038528442,
+        -8.299999899463728e-05,
+        0.05764399841427803,
+        -0.0022319999989122152
+      ],
+      "principal_axes_quaternion_norm": 1.0000002995919746,
+      "inertia_body_kg_m2": [
+        [
+          6.845543991536321e-07,
+          1.301712614211995e-07,
+          3.3546107053752786e-06
+        ],
+        [
+          1.3017126142119947e-07,
+          2.9636280035052217e-05,
+          -1.5082523419407527e-08
+        ],
+        [
+          3.3546107053752786e-06,
+          -1.5082523419407527e-08,
+          2.9248177390372558e-05
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        2.9528123945965516e-07,
+        2.9636865292559378e-05,
+        2.9636865292559395e-05
+      ]
+    },
+    "/wheel_leg_urdf4/jCF_dummy_child_link1": {
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ],
+      "principal_axes_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "principal_axes_quaternion_norm": 1.0,
+      "inertia_body_kg_m2": [
+        [
+          9.999999747378752e-05,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          9.999999747378752e-05,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          9.999999747378752e-05
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ]
+    },
+    "/wheel_leg_urdf4/jCF_dummy_child_link2": {
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ],
+      "principal_axes_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "principal_axes_quaternion_norm": 1.0,
+      "inertia_body_kg_m2": [
+        [
+          9.999999747378752e-05,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          9.999999747378752e-05,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          9.999999747378752e-05
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ]
+    },
+    "/wheel_leg_urdf4/jEC": {
+      "mass_kg": 0.05356709286570549,
+      "center_of_mass_m": [
+        -0.07595500349998474,
+        0.002426000079140067,
+        0.05783500149846077
+      ],
+      "diagonal_inertia_kg_m2": [
+        5.40917835678556e-06,
+        0.00014063862909097224,
+        0.00013522946392185986
+      ],
+      "principal_axes_wxyz": [
+        0.9399610161781311,
+        0.0,
+        0.341280996799469,
+        0.0
+      ],
+      "principal_axes_quaternion_norm": 0.9999997153554915,
+      "inertia_body_kg_m2": [
+        [
+          5.884677817033016e-05,
+          0.0,
+          6.388824143669928e-05
+        ],
+        [
+          0.0,
+          0.00014063862909097224,
+          0.0
+        ],
+        [
+          6.388824143669928e-05,
+          0.0,
+          8.179186410831526e-05
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        5.409178356785557e-06,
+        0.00013522946392185986,
+        0.00014063862909097224
+      ]
+    },
+    "/wheel_leg_urdf4/jEC_dummy_child_link1": {
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ],
+      "principal_axes_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "principal_axes_quaternion_norm": 1.0,
+      "inertia_body_kg_m2": [
+        [
+          9.999999747378752e-05,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          9.999999747378752e-05,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          9.999999747378752e-05
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ]
+    },
+    "/wheel_leg_urdf4/jEC_dummy_child_link2": {
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ],
+      "principal_axes_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "principal_axes_quaternion_norm": 1.0,
+      "inertia_body_kg_m2": [
+        [
+          9.999999747378752e-05,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          9.999999747378752e-05,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          9.999999747378752e-05
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ]
+    },
+    "/wheel_leg_urdf4/jGH": {
+      "mass_kg": 0.3418484032154083,
+      "center_of_mass_m": [
+        0.08576600253582001,
+        0.005419999826699495,
+        -0.056977998465299606
+      ],
+      "diagonal_inertia_kg_m2": [
+        0.00013535226753447205,
+        0.0032349193934351206,
+        0.0031076883897185326
+      ],
+      "principal_axes_wxyz": [
+        0.9534379839897156,
+        0.0,
+        0.3015879988670349,
+        0.0
+      ],
+      "principal_axes_quaternion_norm": 0.9999996551874385,
+      "inertia_body_kg_m2": [
+        [
+          0.0011183930163624998,
+          0.0,
+          0.0013984128194006395
+        ],
+        [
+          0.0,
+          0.0032349193934351206,
+          0.0
+        ],
+        [
+          0.0013984128194006393,
+          0.0,
+          0.0021246476408905046
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        0.00013535226753447205,
+        0.0031076883897185317,
+        0.00323491939343512
+      ]
+    },
+    "/wheel_leg_urdf4/jIJ": {
+      "mass_kg": 0.05250270292162895,
+      "center_of_mass_m": [
+        0.041016001254320145,
+        0.002254999941214919,
+        0.0027310000732541084
+      ],
+      "diagonal_inertia_kg_m2": [
+        1.0849907994270325e-05,
+        7.594935595989227e-05,
+        6.509944796562195e-05
+      ],
+      "principal_axes_wxyz": [
+        0.9993529915809631,
+        -1.4000000192027073e-05,
+        -0.035950999706983566,
+        0.0004349999944679439
+      ],
+      "principal_axes_quaternion_norm": 0.9999995327912645,
+      "inertia_body_kg_m2": [
+        [
+          1.1130059462617883e-05,
+          -5.652152894199601e-08,
+          -3.888051110951224e-06
+        ],
+        [
+          -5.652152894199601e-08,
+          7.59493066356358e-05,
+          -4.036063421426881e-09
+        ],
+        [
+          -3.888051110951224e-06,
+          -4.036063421426881e-09,
+          6.481934582153085e-05
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        1.0849907994270325e-05,
+        6.509944796562195e-05,
+        7.594935595989225e-05
+      ]
+    },
+    "/wheel_leg_urdf4/jIO": {
+      "mass_kg": 0.20989185571670532,
+      "center_of_mass_m": [
+        -0.1054529994726181,
+        -0.012300999835133553,
+        0.015938999131321907
+      ],
+      "diagonal_inertia_kg_m2": [
+        7.055735477479175e-05,
+        0.0012863149167969823,
+        0.0012211849680170417
+      ],
+      "principal_axes_wxyz": [
+        0.9977560043334961,
+        -0.0017989999614655972,
+        0.06693500280380249,
+        -0.0002530000056140125
+      ],
+      "principal_axes_quaternion_norm": 1.0000003195968252,
+      "inertia_body_kg_m2": [
+        [
+          9.108585457024298e-05,
+          8.675264832201981e-07,
+          0.00015231051289082406
+        ],
+        [
+          8.675264832201981e-07,
+          0.0012863134171570165,
+          -3.5062023789616923e-07
+        ],
+        [
+          0.00015231051289082403,
+          -3.5062023789616976e-07,
+          0.0012006579678615562
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        7.055735477479177e-05,
+        0.001221184968017041,
+        0.0012863149167969823
+      ]
+    },
+    "/wheel_leg_urdf4/jIO_dummy_child_link1": {
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ],
+      "principal_axes_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "principal_axes_quaternion_norm": 1.0,
+      "inertia_body_kg_m2": [
+        [
+          9.999999747378752e-05,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          9.999999747378752e-05,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          9.999999747378752e-05
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ]
+    },
+    "/wheel_leg_urdf4/jIO_dummy_child_link2": {
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ],
+      "principal_axes_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "principal_axes_quaternion_norm": 1.0,
+      "inertia_body_kg_m2": [
+        [
+          9.999999747378752e-05,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          9.999999747378752e-05,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          9.999999747378752e-05
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ]
+    },
+    "/wheel_leg_urdf4/jJM": {
+      "mass_kg": 0.018255749717354774,
+      "center_of_mass_m": [
+        -0.053449999541044235,
+        -0.0037070000544190407,
+        -0.03446799889206886
+      ],
+      "diagonal_inertia_kg_m2": [
+        2.0775992481958383e-07,
+        2.1572526748059317e-05,
+        2.1572526748059317e-05
+      ],
+      "principal_axes_wxyz": [
+        0.9621239900588989,
+        -0.0021720000077039003,
+        -0.27260300517082214,
+        -0.0006140000186860561
+      ],
+      "principal_axes_quaternion_norm": 1.0000000326275373,
+      "inertia_body_kg_m2": [
+        [
+          6.086521869461842e-06,
+          -4.9096196017917054e-11,
+          -9.541411643589892e-06
+        ],
+        [
+          -4.909619601792734e-11,
+          2.1572526747903663e-05,
+          -3.0249700940532054e-11
+        ],
+        [
+          -9.541411643589892e-06,
+          -3.0249700940535996e-11,
+          1.5693764803572714e-05
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        2.0775992481958722e-07,
+        2.157252674805931e-05,
+        2.1572526748059334e-05
+      ]
+    },
+    "/wheel_leg_urdf4/jKN": {
+      "mass_kg": 0.023235637694597244,
+      "center_of_mass_m": [
+        -0.06206599995493889,
+        -0.0003389999910723418,
+        0.007191000040620565
+      ],
+      "diagonal_inertia_kg_m2": [
+        2.953882756173698e-07,
+        2.9647606424987316e-05,
+        2.9647606424987316e-05
+      ],
+      "principal_axes_wxyz": [
+        0.9983350038528442,
+        8.299999899463728e-05,
+        0.05764399841427803,
+        0.0022319999989122152
+      ],
+      "principal_axes_quaternion_norm": 1.0000002995919746,
+      "inertia_body_kg_m2": [
+        [
+          6.848025172736606e-07,
+          -1.3021843861937202e-07,
+          3.355826497035522e-06
+        ],
+        [
+          -1.3021843861937202e-07,
+          2.964702095536875e-05,
+          1.5087989688909186e-08
+        ],
+        [
+          3.355826497035522e-06,
+          1.5087989688909186e-08,
+          2.9258777652949593e-05
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        2.9538827561737017e-07,
+        2.9647606424987316e-05,
+        2.9647606424987357e-05
+      ]
+    },
+    "/wheel_leg_urdf4/jKN_dummy_child_link1": {
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ],
+      "principal_axes_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "principal_axes_quaternion_norm": 1.0,
+      "inertia_body_kg_m2": [
+        [
+          9.999999747378752e-05,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          9.999999747378752e-05,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          9.999999747378752e-05
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ]
+    },
+    "/wheel_leg_urdf4/jKN_dummy_child_link2": {
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ],
+      "principal_axes_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "principal_axes_quaternion_norm": 1.0,
+      "inertia_body_kg_m2": [
+        [
+          9.999999747378752e-05,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          9.999999747378752e-05,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          9.999999747378752e-05
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ]
+    },
+    "/wheel_leg_urdf4/jMK": {
+      "mass_kg": 0.05356715992093086,
+      "center_of_mass_m": [
+        -0.07595500349998474,
+        -0.00292599992826581,
+        0.05783500149846077
+      ],
+      "diagonal_inertia_kg_m2": [
+        5.409185177995823e-06,
+        0.00014063880371395499,
+        0.00013522962399292737
+      ],
+      "principal_axes_wxyz": [
+        0.9399610161781311,
+        0.0,
+        0.341280996799469,
+        0.0
+      ],
+      "principal_axes_quaternion_norm": 0.9999997153554915,
+      "inertia_body_kg_m2": [
+        [
+          5.884684807339629e-05,
+          0.0,
+          6.38883168552969e-05
+        ],
+        [
+          0.0,
+          0.00014063880371395499,
+          0.0
+        ],
+        [
+          6.38883168552969e-05,
+          0.0,
+          8.17919610975269e-05
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        5.40918517799582e-06,
+        0.00013522962399292737,
+        0.00014063880371395499
+      ]
+    },
+    "/wheel_leg_urdf4/jMK_dummy_child1": {
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ],
+      "principal_axes_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "principal_axes_quaternion_norm": 1.0,
+      "inertia_body_kg_m2": [
+        [
+          9.999999747378752e-05,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          9.999999747378752e-05,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          9.999999747378752e-05
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ]
+    },
+    "/wheel_leg_urdf4/jMK_dummy_child2": {
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ],
+      "principal_axes_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "principal_axes_quaternion_norm": 1.0,
+      "inertia_body_kg_m2": [
+        [
+          9.999999747378752e-05,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          9.999999747378752e-05,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          9.999999747378752e-05
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ]
+    },
+    "/wheel_leg_urdf4/jOP": {
+      "mass_kg": 0.3423396944999695,
+      "center_of_mass_m": [
+        0.08564099669456482,
+        -0.0054259998723864555,
+        -0.056894998997449875
+      ],
+      "diagonal_inertia_kg_m2": [
+        0.00013534958998207003,
+        0.0032348553650081158,
+        0.0031076266895979643
+      ],
+      "principal_axes_wxyz": [
+        0.9534379839897156,
+        0.0,
+        0.3015879988670349,
+        0.0
+      ],
+      "principal_axes_quaternion_norm": 0.9999996551874385,
+      "inertia_body_kg_m2": [
+        [
+          0.0011183708182756686,
+          0.0,
+          0.0013983850506986606
+        ],
+        [
+          0.0,
+          0.0032348553650081158,
+          0.0
+        ],
+        [
+          0.0013983850506986608,
+          0.0,
+          0.0021246054613043657
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        0.00013534958998207003,
+        0.0031076266895979647,
+        0.003234855365008116
+      ]
+    },
+    "/wheel_leg_urdf4/jwheel_left": {
+      "mass_kg": 1.3799999952316284,
+      "center_of_mass_m": [
+        0.00013600000238511711,
+        -0.021683000028133392,
+        -0.00031900001340545714
+      ],
+      "diagonal_inertia_kg_m2": [
+        0.0011995413806289434,
+        0.001988894771784544,
+        0.0012167762033641338
+      ],
+      "principal_axes_wxyz": [
+        0.9797499775886536,
+        -0.0024679999332875013,
+        -0.20021100342273712,
+        -0.000514000013936311
+      ],
+      "principal_axes_quaternion_norm": 1.0000004098480118,
+      "inertia_body_kg_m2": [
+        [
+          0.0012021970938419708,
+          1.5409837369305178e-06,
+          -6.2265604239666195e-06
+        ],
+        [
+          1.5409837369305178e-06,
+          0.001988875143986688,
+          -3.5749092204850118e-06
+        ],
+        [
+          -6.226560423966517e-06,
+          -3.574909220485012e-06,
+          0.0012141401179489623
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        0.0011995413806289437,
+        0.0012167762033641338,
+        0.001988894771784544
+      ]
+    },
+    "/wheel_leg_urdf4/jwheel_right": {
+      "mass_kg": 1.3799999952316284,
+      "center_of_mass_m": [
+        9.899999713525176e-05,
+        0.021683000028133392,
+        -0.0003330000035930425
+      ],
+      "diagonal_inertia_kg_m2": [
+        0.0011995413806289434,
+        0.001988894771784544,
+        0.0012167762033641338
+      ],
+      "principal_axes_wxyz": [
+        0.9895579814910889,
+        0.002495999913662672,
+        -0.14411099255084991,
+        0.0003539999888744205
+      ],
+      "principal_axes_quaternion_norm": 0.9999996661190794,
+      "inertia_body_kg_m2": [
+        [
+          0.0012009449423061626,
+          -1.0960916987531238e-06,
+          -4.7167463221931635e-06
+        ],
+        [
+          -1.0960916987531242e-06,
+          0.0019888751436120664,
+          3.735435578764474e-06
+        ],
+        [
+          -4.716746322193192e-06,
+          3.7354355787644734e-06,
+          0.0012153922698593925
+        ]
+      ],
+      "inertia_eigenvalues_kg_m2": [
+        0.001199541380628943,
+        0.0012167762033641336,
+        0.001988894771784545
+      ]
+    }
+  },
+  "source_system_mass_properties": {
+    "mass_kg": 10.87965894676745,
+    "center_of_mass_m": [
+      0.04185754692920536,
+      -1.2871219567305265,
+      -0.0006603666716732188
+    ],
+    "inertia_about_system_com_kg_m2": [
+      [
+        0.0623243328883915,
+        2.0228717515950907e-05,
+        4.993509193406201e-05
+      ],
+      [
+        2.0228717515950907e-05,
+        0.2172880101486429,
+        0.013013205415245331
+      ],
+      [
+        4.993509193406201e-05,
+        0.013013205415245331,
+        0.2298073919711729
+      ]
+    ],
+    "inertia_eigenvalues_kg_m2": [
+      0.06232431626409364,
+      0.20910722918707472,
+      0.23798818955703874
+    ],
+    "reference_frame": "USD world at Usd.TimeCode.Default()"
+  },
+  "flatten_active_composed_snapshot_preserved": true,
+  "flatten_pruned_inactive_prim_paths": [
+    "/wheel_leg_urdf4/GroundPlane"
+  ],
+  "variants": {
+    "fudan_training_serial": {
+      "asset_path": "E:\\wheel_leg_rl-main\\university_reproduction\\fudan\\assets\\training_serial.usdc",
+      "sha256": "9db437adb60478d81e9453e71be3cf3a246e5ef9a9295481ff05684cc616721b",
+      "byte_count": 35541256,
+      "enabled_rigid_body_count": 7,
+      "enabled_body_paths": [
+        "/wheel_leg_urdf4/base_link",
+        "/wheel_leg_urdf4/jAG",
+        "/wheel_leg_urdf4/jGH",
+        "/wheel_leg_urdf4/jIO",
+        "/wheel_leg_urdf4/jOP",
+        "/wheel_leg_urdf4/jwheel_left",
+        "/wheel_leg_urdf4/jwheel_right"
+      ],
+      "enabled_tree_dof_count": 6,
+      "enabled_tree_joint_paths": [
+        "/wheel_leg_urdf4/joints/jAG",
+        "/wheel_leg_urdf4/joints/jGH",
+        "/wheel_leg_urdf4/joints/jIO",
+        "/wheel_leg_urdf4/joints/jOP",
+        "/wheel_leg_urdf4/joints/jwheel_left",
+        "/wheel_leg_urdf4/joints/jwheel_right"
+      ],
+      "enabled_joint_types": {
+        "PhysicsRevoluteJoint": 6
+      },
+      "enabled_closure_count": 0,
+      "closures": {},
+      "enabled_collider_count": 7,
+      "enabled_collider_paths": [
+        "/wheel_leg_urdf4/base_link/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jAG/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jGH/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jIO/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jOP/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jwheel_left/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jwheel_right/collisions/collision_0/child_0"
+      ],
+      "knee_limits_deg": {
+        "jOP": [
+          -92.5,
+          3.0
+        ],
+        "jGH": [
+          -3.0,
+          92.5
+        ]
+      },
+      "composition_errors": [],
+      "independence": {
+        "physical_usd_layer_count": 1,
+        "authored_reference_count": 0,
+        "authored_payload_count": 0,
+        "sublayer_count": 0
+      },
+      "comparison": {
+        "specs_compared": 1861,
+        "allowed_differences": [
+          {
+            "path": "/wheel_leg_urdf4/base_link.physics:centerOfMass",
+            "field": "default",
+            "before": "(0.04171, -1.273885, 0.010447)",
+            "after": "(0.041731883, -1.2773122, 0.014143826)"
+          },
+          {
+            "path": "/wheel_leg_urdf4/base_link.physics:diagonalInertia",
+            "field": "default",
+            "before": "(0.012599, 0.011269501, 0.0168931)",
+            "after": "(0.021276135, 0.027396977, 0.038001515)"
+          },
+          {
+            "path": "/wheel_leg_urdf4/base_link.physics:mass",
+            "field": "default",
+            "before": 6.6006622314453125,
+            "after": 6.975776195526123
+          },
+          {
+            "path": "/wheel_leg_urdf4/base_link.physics:principalAxes",
+            "field": "default",
+            "before": [
+              0.9999989867210388,
+              -0.0007999999797903001,
+              1.1000000085914508e-05,
+              -0.0007280000136233866
+            ],
+            "after": [
+              0.9907627701759338,
+              -0.13560357689857483,
+              -0.0003411496290937066,
+              -0.0008327338146045804
+            ]
+          },
+          {
+            "path": "/wheel_leg_urdf4/jAB",
+            "field": "active",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jAG.physics:centerOfMass",
+            "field": "default",
+            "before": "(-0.105453, 0.012301, 0.015939)",
+            "after": "(-0.10466119, 0.012677578, 0.0155040175)"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jAG.physics:diagonalInertia",
+            "field": "default",
+            "before": "(0.0000705274, 0.0012857688, 0.0012206666)",
+            "after": "(0.00027124738, 0.0014228427, 0.0014877414)"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jAG.physics:mass",
+            "field": "default",
+            "before": 0.2098027467727661,
+            "after": 0.22980274260044098
+          },
+          {
+            "path": "/wheel_leg_urdf4/jAG.physics:principalAxes",
+            "field": "default",
+            "before": [
+              0.9977560043334961,
+              0.0017989999614655972,
+              0.06693500280380249,
+              0.0002530000056140125
+            ],
+            "after": [
+              0.7083924412727356,
+              -0.7026101350784302,
+              0.047241851687431335,
+              0.0478261299431324
+            ]
+          },
+          {
+            "path": "/wheel_leg_urdf4/jAG_dummy_child_link1",
+            "field": "active",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jAG_dummy_child_link2",
+            "field": "active",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jBE",
+            "field": "active",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF",
+            "field": "active",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:jointEnabled",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:jointEnabled",
+            "field": "default",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:jointEnabled",
+            "field": "typeName",
+            "before": null,
+            "after": "bool"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:jointEnabled",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF_dummy_child_link1",
+            "field": "active",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF_dummy_child_link2",
+            "field": "active",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC",
+            "field": "active",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:jointEnabled",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:jointEnabled",
+            "field": "default",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:jointEnabled",
+            "field": "typeName",
+            "before": null,
+            "after": "bool"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:jointEnabled",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC_dummy_child_link1",
+            "field": "active",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC_dummy_child_link2",
+            "field": "active",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIJ",
+            "field": "active",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO.physics:centerOfMass",
+            "field": "default",
+            "before": "(-0.105453, -0.012301, 0.015939)",
+            "after": "(-0.104661494, -0.012351203, 0.015504186)"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO.physics:diagonalInertia",
+            "field": "default",
+            "before": "(0.000070557355, 0.0012863149, 0.001221185)",
+            "after": "(0.0002708493, 0.0014229348, 0.0014882829)"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO.physics:mass",
+            "field": "default",
+            "before": 0.20989185571670532,
+            "after": 0.2298918515443802
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO.physics:principalAxes",
+            "field": "default",
+            "before": [
+              0.9977560043334961,
+              -0.0017989999614655972,
+              0.06693500280380249,
+              -0.0002530000056140125
+            ],
+            "after": [
+              0.7069852352142334,
+              0.7040263414382935,
+              0.04733874648809433,
+              -0.047726646065711975
+            ]
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:jointEnabled",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:jointEnabled",
+            "field": "default",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:jointEnabled",
+            "field": "typeName",
+            "before": null,
+            "after": "bool"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:jointEnabled",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO_dummy_child_link1",
+            "field": "active",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO_dummy_child_link2",
+            "field": "active",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jJM",
+            "field": "active",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN",
+            "field": "active",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:jointEnabled",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:jointEnabled",
+            "field": "default",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:jointEnabled",
+            "field": "typeName",
+            "before": null,
+            "after": "bool"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:jointEnabled",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN_dummy_child_link1",
+            "field": "active",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN_dummy_child_link2",
+            "field": "active",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jMK",
+            "field": "active",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jMK_dummy_child1",
+            "field": "active",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jMK_dummy_child2",
+            "field": "active",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jAB.physics:jointEnabled",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jAB.physics:jointEnabled",
+            "field": "default",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jAB.physics:jointEnabled",
+            "field": "typeName",
+            "before": null,
+            "after": "bool"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jAB.physics:jointEnabled",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jAG_dummy_child_link1.physics:jointEnabled",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jAG_dummy_child_link1.physics:jointEnabled",
+            "field": "default",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jAG_dummy_child_link1.physics:jointEnabled",
+            "field": "typeName",
+            "before": null,
+            "after": "bool"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jAG_dummy_child_link1.physics:jointEnabled",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jAG_dummy_child_link2.physics:jointEnabled",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jAG_dummy_child_link2.physics:jointEnabled",
+            "field": "default",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jAG_dummy_child_link2.physics:jointEnabled",
+            "field": "typeName",
+            "before": null,
+            "after": "bool"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jAG_dummy_child_link2.physics:jointEnabled",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jBE.physics:jointEnabled",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jBE.physics:jointEnabled",
+            "field": "default",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jBE.physics:jointEnabled",
+            "field": "typeName",
+            "before": null,
+            "after": "bool"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jBE.physics:jointEnabled",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jCF.physics:jointEnabled",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jCF.physics:jointEnabled",
+            "field": "default",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jCF.physics:jointEnabled",
+            "field": "typeName",
+            "before": null,
+            "after": "bool"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jCF.physics:jointEnabled",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jCF_dummy_child_link1.physics:jointEnabled",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jCF_dummy_child_link1.physics:jointEnabled",
+            "field": "default",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jCF_dummy_child_link1.physics:jointEnabled",
+            "field": "typeName",
+            "before": null,
+            "after": "bool"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jCF_dummy_child_link1.physics:jointEnabled",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jCF_dummy_child_link2.physics:jointEnabled",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jCF_dummy_child_link2.physics:jointEnabled",
+            "field": "default",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jCF_dummy_child_link2.physics:jointEnabled",
+            "field": "typeName",
+            "before": null,
+            "after": "bool"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jCF_dummy_child_link2.physics:jointEnabled",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jEC.physics:jointEnabled",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jEC.physics:jointEnabled",
+            "field": "default",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jEC.physics:jointEnabled",
+            "field": "typeName",
+            "before": null,
+            "after": "bool"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jEC.physics:jointEnabled",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jEC_dummy_child_link1.physics:jointEnabled",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jEC_dummy_child_link1.physics:jointEnabled",
+            "field": "default",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jEC_dummy_child_link1.physics:jointEnabled",
+            "field": "typeName",
+            "before": null,
+            "after": "bool"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jEC_dummy_child_link1.physics:jointEnabled",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jEC_dummy_child_link2.physics:jointEnabled",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jEC_dummy_child_link2.physics:jointEnabled",
+            "field": "default",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jEC_dummy_child_link2.physics:jointEnabled",
+            "field": "typeName",
+            "before": null,
+            "after": "bool"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jEC_dummy_child_link2.physics:jointEnabled",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jIJ.physics:jointEnabled",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jIJ.physics:jointEnabled",
+            "field": "default",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jIJ.physics:jointEnabled",
+            "field": "typeName",
+            "before": null,
+            "after": "bool"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jIJ.physics:jointEnabled",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jIO_dummy_child_link1.physics:jointEnabled",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jIO_dummy_child_link1.physics:jointEnabled",
+            "field": "default",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jIO_dummy_child_link1.physics:jointEnabled",
+            "field": "typeName",
+            "before": null,
+            "after": "bool"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jIO_dummy_child_link1.physics:jointEnabled",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jIO_dummy_child_link2.physics:jointEnabled",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jIO_dummy_child_link2.physics:jointEnabled",
+            "field": "default",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jIO_dummy_child_link2.physics:jointEnabled",
+            "field": "typeName",
+            "before": null,
+            "after": "bool"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jIO_dummy_child_link2.physics:jointEnabled",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jJM.physics:jointEnabled",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jJM.physics:jointEnabled",
+            "field": "default",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jJM.physics:jointEnabled",
+            "field": "typeName",
+            "before": null,
+            "after": "bool"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jJM.physics:jointEnabled",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jKN.physics:jointEnabled",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jKN.physics:jointEnabled",
+            "field": "default",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jKN.physics:jointEnabled",
+            "field": "typeName",
+            "before": null,
+            "after": "bool"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jKN.physics:jointEnabled",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jKN_dummy_child_link1.physics:jointEnabled",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jKN_dummy_child_link1.physics:jointEnabled",
+            "field": "default",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jKN_dummy_child_link1.physics:jointEnabled",
+            "field": "typeName",
+            "before": null,
+            "after": "bool"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jKN_dummy_child_link1.physics:jointEnabled",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jKN_dummy_child_link2.physics:jointEnabled",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jKN_dummy_child_link2.physics:jointEnabled",
+            "field": "default",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jKN_dummy_child_link2.physics:jointEnabled",
+            "field": "typeName",
+            "before": null,
+            "after": "bool"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jKN_dummy_child_link2.physics:jointEnabled",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jMK.physics:jointEnabled",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jMK.physics:jointEnabled",
+            "field": "default",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jMK.physics:jointEnabled",
+            "field": "typeName",
+            "before": null,
+            "after": "bool"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jMK.physics:jointEnabled",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jMK_dummy_child1.physics:jointEnabled",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jMK_dummy_child1.physics:jointEnabled",
+            "field": "default",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jMK_dummy_child1.physics:jointEnabled",
+            "field": "typeName",
+            "before": null,
+            "after": "bool"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jMK_dummy_child1.physics:jointEnabled",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jMK_dummy_child2.physics:jointEnabled",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jMK_dummy_child2.physics:jointEnabled",
+            "field": "default",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jMK_dummy_child2.physics:jointEnabled",
+            "field": "typeName",
+            "before": null,
+            "after": "bool"
+          },
+          {
+            "path": "/wheel_leg_urdf4/joints/jMK_dummy_child2.physics:jointEnabled",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          }
+        ],
+        "unexpected_difference_count": 0
+      },
+      "system_mass_properties": {
+        "mass_kg": 10.879658877849579,
+        "center_of_mass_m": [
+          0.04185754764286384,
+          -1.2871219884818081,
+          -0.0006603669549409509
+        ],
+        "inertia_about_system_com_kg_m2": [
+          [
+            0.06232432593251975,
+            2.0228588826554095e-05,
+            4.993497977032191e-05
+          ],
+          [
+            2.0228588826554095e-05,
+            0.2172880090465491,
+            0.013013210141576055
+          ],
+          [
+            4.993497977032191e-05,
+            0.013013210141576054,
+            0.22980738344494012
+          ]
+        ],
+        "inertia_eigenvalues_kg_m2": [
+          0.06232430930831447,
+          0.2091072217228451,
+          0.23798818739284927
+        ],
+        "reference_frame": "USD world at Usd.TimeCode.Default()"
+      },
+      "reference_mass_preservation": {
+        "mass_absolute_error_kg": 6.891787052154541e-08,
+        "com_distance_error_m": 3.176056410905803e-08,
+        "inertia_frobenius_error_kg_m2": 1.292401236048153e-08,
+        "inertia_relative_frobenius_error": 4.0027861695063634e-08,
+        "tolerances": {
+          "mass_absolute_kg": 2e-06,
+          "com_absolute_m": 2e-06,
+          "inertia_absolute_kg_m2": 2e-06,
+          "inertia_relative": 2e-05
+        },
+        "passed": true
+      },
+      "disabled_body_subtrees": [
+        "/wheel_leg_urdf4/jAB",
+        "/wheel_leg_urdf4/jAG_dummy_child_link1",
+        "/wheel_leg_urdf4/jAG_dummy_child_link2",
+        "/wheel_leg_urdf4/jBE",
+        "/wheel_leg_urdf4/jCF",
+        "/wheel_leg_urdf4/jCF_dummy_child_link1",
+        "/wheel_leg_urdf4/jCF_dummy_child_link2",
+        "/wheel_leg_urdf4/jEC",
+        "/wheel_leg_urdf4/jEC_dummy_child_link1",
+        "/wheel_leg_urdf4/jEC_dummy_child_link2",
+        "/wheel_leg_urdf4/jIJ",
+        "/wheel_leg_urdf4/jIO_dummy_child_link1",
+        "/wheel_leg_urdf4/jIO_dummy_child_link2",
+        "/wheel_leg_urdf4/jJM",
+        "/wheel_leg_urdf4/jKN",
+        "/wheel_leg_urdf4/jKN_dummy_child_link1",
+        "/wheel_leg_urdf4/jKN_dummy_child_link2",
+        "/wheel_leg_urdf4/jMK",
+        "/wheel_leg_urdf4/jMK_dummy_child1",
+        "/wheel_leg_urdf4/jMK_dummy_child2"
+      ],
+      "disabled_joint_paths": [
+        "/wheel_leg_urdf4/jCF/jCF_revolute_joint",
+        "/wheel_leg_urdf4/jEC/jAG_loop_closure",
+        "/wheel_leg_urdf4/jIO/jIO_loop_closure",
+        "/wheel_leg_urdf4/jKN/jKN_loop_closure",
+        "/wheel_leg_urdf4/joints/jAB",
+        "/wheel_leg_urdf4/joints/jAG_dummy_child_link1",
+        "/wheel_leg_urdf4/joints/jAG_dummy_child_link2",
+        "/wheel_leg_urdf4/joints/jBE",
+        "/wheel_leg_urdf4/joints/jCF",
+        "/wheel_leg_urdf4/joints/jCF_dummy_child_link1",
+        "/wheel_leg_urdf4/joints/jCF_dummy_child_link2",
+        "/wheel_leg_urdf4/joints/jEC",
+        "/wheel_leg_urdf4/joints/jEC_dummy_child_link1",
+        "/wheel_leg_urdf4/joints/jEC_dummy_child_link2",
+        "/wheel_leg_urdf4/joints/jIJ",
+        "/wheel_leg_urdf4/joints/jIO_dummy_child_link1",
+        "/wheel_leg_urdf4/joints/jIO_dummy_child_link2",
+        "/wheel_leg_urdf4/joints/jJM",
+        "/wheel_leg_urdf4/joints/jKN",
+        "/wheel_leg_urdf4/joints/jKN_dummy_child_link1",
+        "/wheel_leg_urdf4/joints/jKN_dummy_child_link2",
+        "/wheel_leg_urdf4/joints/jMK",
+        "/wheel_leg_urdf4/joints/jMK_dummy_child1",
+        "/wheel_leg_urdf4/joints/jMK_dummy_child2"
+      ],
+      "mass_merge_groups": {
+        "/wheel_leg_urdf4/base_link": {
+          "members": [
+            "/wheel_leg_urdf4/base_link",
+            "/wheel_leg_urdf4/jAB",
+            "/wheel_leg_urdf4/jBE",
+            "/wheel_leg_urdf4/jCF",
+            "/wheel_leg_urdf4/jCF_dummy_child_link1",
+            "/wheel_leg_urdf4/jCF_dummy_child_link2",
+            "/wheel_leg_urdf4/jEC",
+            "/wheel_leg_urdf4/jEC_dummy_child_link1",
+            "/wheel_leg_urdf4/jEC_dummy_child_link2",
+            "/wheel_leg_urdf4/jIJ",
+            "/wheel_leg_urdf4/jJM",
+            "/wheel_leg_urdf4/jKN",
+            "/wheel_leg_urdf4/jKN_dummy_child_link1",
+            "/wheel_leg_urdf4/jKN_dummy_child_link2",
+            "/wheel_leg_urdf4/jMK",
+            "/wheel_leg_urdf4/jMK_dummy_child1",
+            "/wheel_leg_urdf4/jMK_dummy_child2"
+          ],
+          "mass_kg": 6.975776256993413,
+          "center_of_mass_m": [
+            0.041731881731744525,
+            -1.2773121098901234,
+            0.014143826666875553
+          ],
+          "inertia_body_kg_m2": [
+            [
+              0.02127615677530151,
+              8.250874269609301e-06,
+              -1.0118120507313438e-05
+            ],
+            [
+              8.250874269609301e-06,
+              0.02816262155929816,
+              0.002744680466109766
+            ],
+            [
+              -1.0118120507313438e-05,
+              0.002744680466109766,
+              0.0372358503923267
+            ]
+          ],
+          "diagonal_inertia_kg_m2": [
+            0.021276134799098307,
+            0.02739697757786935,
+            0.0380015163499587
+          ],
+          "principal_axes_wxyz": [
+            0.9907627659812329,
+            -0.13560358297820924,
+            -0.0003411496434659333,
+            -0.0008327338166482264
+          ]
+        },
+        "/wheel_leg_urdf4/jAG": {
+          "members": [
+            "/wheel_leg_urdf4/jAG",
+            "/wheel_leg_urdf4/jAG_dummy_child_link1",
+            "/wheel_leg_urdf4/jAG_dummy_child_link2"
+          ],
+          "mass_kg": 0.22980274632573128,
+          "center_of_mass_m": [
+            -0.10466119095241427,
+            0.012677578310235253,
+            0.015504017469917081
+          ],
+          "inertia_body_kg_m2": [
+            [
+              0.00029197015845797586,
+              -1.5859647308318762e-06,
+              0.00015307614258128102
+            ],
+            [
+              -1.5859647308318762e-06,
+              0.0014877348182834387,
+              7.453490942803756e-07
+            ],
+            [
+              0.000153076142581281,
+              7.453490942803761e-07,
+              0.001402126529071875
+            ]
+          ],
+          "diagonal_inertia_kg_m2": [
+            0.0002712473864303316,
+            0.0014228427426225152,
+            0.0014877413767604426
+          ],
+          "principal_axes_wxyz": [
+            0.7083924421649652,
+            -0.702610145720049,
+            0.047241850788054846,
+            0.04782612830793511
+          ]
+        },
+        "/wheel_leg_urdf4/jGH": {
+          "members": [
+            "/wheel_leg_urdf4/jGH"
+          ],
+          "mass_kg": 0.3418484032154083,
+          "center_of_mass_m": [
+            0.08576600253582001,
+            0.005419999826699495,
+            -0.056977998465299606
+          ],
+          "inertia_body_kg_m2": [
+            [
+              0.0011183930163624998,
+              0.0,
+              0.0013984128194006395
+            ],
+            [
+              0.0,
+              0.0032349193934351206,
+              0.0
+            ],
+            [
+              0.0013984128194006393,
+              0.0,
+              0.0021246476408905046
+            ]
+          ],
+          "diagonal_inertia_kg_m2": [
+            0.00013535226753447227,
+            0.0031076883897185317,
+            0.00323491939343512
+          ],
+          "principal_axes_wxyz": [
+            0.21325499265636147,
+            0.21325499265636141,
+            -0.6741826963866212,
+            0.6741826963866215
+          ]
+        },
+        "/wheel_leg_urdf4/jIO": {
+          "members": [
+            "/wheel_leg_urdf4/jIO",
+            "/wheel_leg_urdf4/jIO_dummy_child_link1",
+            "/wheel_leg_urdf4/jIO_dummy_child_link2"
+          ],
+          "mass_kg": 0.2298918552696705,
+          "center_of_mass_m": [
+            -0.10466149622409378,
+            -0.012351202729895584,
+            0.015504186074222073
+          ],
+          "inertia_body_kg_m2": [
+            [
+              0.00029157931611141827,
+              9.633938367425794e-07,
+              0.00015314083091453207
+            ],
+            [
+              9.633938367425794e-07,
+              0.0014882810008961156,
+              -4.032850481050308e-07
+            ],
+            [
+              0.00015314083091453205,
+              -4.0328504810503133e-07,
+              0.0014022067462132455
+            ]
+          ],
+          "diagonal_inertia_kg_m2": [
+            0.00027084928348480446,
+            0.0014229348239437895,
+            0.001488282955792183
+          ],
+          "principal_axes_wxyz": [
+            0.7069852070654039,
+            0.7040263685124707,
+            0.04733874475017517,
+            -0.04772664533893781
+          ]
+        },
+        "/wheel_leg_urdf4/jOP": {
+          "members": [
+            "/wheel_leg_urdf4/jOP"
+          ],
+          "mass_kg": 0.3423396944999695,
+          "center_of_mass_m": [
+            0.08564099669456482,
+            -0.0054259998723864555,
+            -0.056894998997449875
+          ],
+          "inertia_body_kg_m2": [
+            [
+              0.0011183708182756686,
+              0.0,
+              0.0013983850506986606
+            ],
+            [
+              0.0,
+              0.0032348553650081158,
+              0.0
+            ],
+            [
+              0.0013983850506986608,
+              0.0,
+              0.0021246054613043657
+            ]
+          ],
+          "diagonal_inertia_kg_m2": [
+            0.00013534958998207003,
+            0.0031076266895979647,
+            0.003234855365008116
+          ],
+          "principal_axes_wxyz": [
+            0.6741826963866215,
+            -0.6741826963866213,
+            0.21325499265636141,
+            0.21325499265636147
+          ]
+        },
+        "/wheel_leg_urdf4/jwheel_left": {
+          "members": [
+            "/wheel_leg_urdf4/jwheel_left"
+          ],
+          "mass_kg": 1.3799999952316284,
+          "center_of_mass_m": [
+            0.00013600000238511711,
+            -0.021683000028133392,
+            -0.00031900001340545714
+          ],
+          "inertia_body_kg_m2": [
+            [
+              0.0012021970938419708,
+              1.5409837369305178e-06,
+              -6.2265604239666195e-06
+            ],
+            [
+              1.5409837369305178e-06,
+              0.001988875143986688,
+              -3.5749092204850118e-06
+            ],
+            [
+              -6.226560423966517e-06,
+              -3.574909220485012e-06,
+              0.0012141401179489623
+            ]
+          ],
+          "diagonal_inertia_kg_m2": [
+            0.0011995413806289437,
+            0.0012167762033641338,
+            0.001988894771784544
+          ],
+          "principal_axes_wxyz": [
+            0.6910424303091438,
+            -0.694532707856251,
+            -0.14120704741956763,
+            -0.1419339529124155
+          ]
+        },
+        "/wheel_leg_urdf4/jwheel_right": {
+          "members": [
+            "/wheel_leg_urdf4/jwheel_right"
+          ],
+          "mass_kg": 1.3799999952316284,
+          "center_of_mass_m": [
+            9.899999713525176e-05,
+            0.021683000028133392,
+            -0.0003330000035930425
+          ],
+          "inertia_body_kg_m2": [
+            [
+              0.0012009449423061626,
+              -1.0960916987531238e-06,
+              -4.7167463221931635e-06
+            ],
+            [
+              -1.0960916987531242e-06,
+              0.0019888751436120664,
+              3.735435578764474e-06
+            ],
+            [
+              -4.716746322193192e-06,
+              3.7354355787644734e-06,
+              0.0012153922698593925
+            ]
+          ],
+          "diagonal_inertia_kg_m2": [
+            0.001199541380628943,
+            0.0012167762033641336,
+            0.0019888947717845444
+          ],
+          "principal_axes_wxyz": [
+            0.6979584536598403,
+            0.7014883317679831,
+            -0.10165157822307841,
+            0.10215220997557597
+          ]
+        }
+      },
+      "all_configuration_inertial_equivalence": false,
+      "approximation": "仅在USD参考构型保持总质量、系统COM和完整惯量；运动辅助连杆的构型相关惯量使用固定合并近似。"
+    },
+    "fudan_replay_closed_chain": {
+      "asset_path": "E:\\wheel_leg_rl-main\\university_reproduction\\fudan\\assets\\replay_closed_chain.usdc",
+      "sha256": "fcf2e691235288433075686126184dd97700c159a7e08e534e4159b9ceeba255",
+      "byte_count": 35540993,
+      "enabled_rigid_body_count": 27,
+      "enabled_body_paths": [
+        "/wheel_leg_urdf4/base_link",
+        "/wheel_leg_urdf4/jAB",
+        "/wheel_leg_urdf4/jAG",
+        "/wheel_leg_urdf4/jAG_dummy_child_link1",
+        "/wheel_leg_urdf4/jAG_dummy_child_link2",
+        "/wheel_leg_urdf4/jBE",
+        "/wheel_leg_urdf4/jCF",
+        "/wheel_leg_urdf4/jCF_dummy_child_link1",
+        "/wheel_leg_urdf4/jCF_dummy_child_link2",
+        "/wheel_leg_urdf4/jEC",
+        "/wheel_leg_urdf4/jEC_dummy_child_link1",
+        "/wheel_leg_urdf4/jEC_dummy_child_link2",
+        "/wheel_leg_urdf4/jGH",
+        "/wheel_leg_urdf4/jIJ",
+        "/wheel_leg_urdf4/jIO",
+        "/wheel_leg_urdf4/jIO_dummy_child_link1",
+        "/wheel_leg_urdf4/jIO_dummy_child_link2",
+        "/wheel_leg_urdf4/jJM",
+        "/wheel_leg_urdf4/jKN",
+        "/wheel_leg_urdf4/jKN_dummy_child_link1",
+        "/wheel_leg_urdf4/jKN_dummy_child_link2",
+        "/wheel_leg_urdf4/jMK",
+        "/wheel_leg_urdf4/jMK_dummy_child1",
+        "/wheel_leg_urdf4/jMK_dummy_child2",
+        "/wheel_leg_urdf4/jOP",
+        "/wheel_leg_urdf4/jwheel_left",
+        "/wheel_leg_urdf4/jwheel_right"
+      ],
+      "enabled_tree_dof_count": 26,
+      "enabled_tree_joint_paths": [
+        "/wheel_leg_urdf4/joints/jAB",
+        "/wheel_leg_urdf4/joints/jAG",
+        "/wheel_leg_urdf4/joints/jAG_dummy_child_link1",
+        "/wheel_leg_urdf4/joints/jAG_dummy_child_link2",
+        "/wheel_leg_urdf4/joints/jBE",
+        "/wheel_leg_urdf4/joints/jCF",
+        "/wheel_leg_urdf4/joints/jCF_dummy_child_link1",
+        "/wheel_leg_urdf4/joints/jCF_dummy_child_link2",
+        "/wheel_leg_urdf4/joints/jEC",
+        "/wheel_leg_urdf4/joints/jEC_dummy_child_link1",
+        "/wheel_leg_urdf4/joints/jEC_dummy_child_link2",
+        "/wheel_leg_urdf4/joints/jGH",
+        "/wheel_leg_urdf4/joints/jIJ",
+        "/wheel_leg_urdf4/joints/jIO",
+        "/wheel_leg_urdf4/joints/jIO_dummy_child_link1",
+        "/wheel_leg_urdf4/joints/jIO_dummy_child_link2",
+        "/wheel_leg_urdf4/joints/jJM",
+        "/wheel_leg_urdf4/joints/jKN",
+        "/wheel_leg_urdf4/joints/jKN_dummy_child_link1",
+        "/wheel_leg_urdf4/joints/jKN_dummy_child_link2",
+        "/wheel_leg_urdf4/joints/jMK",
+        "/wheel_leg_urdf4/joints/jMK_dummy_child1",
+        "/wheel_leg_urdf4/joints/jMK_dummy_child2",
+        "/wheel_leg_urdf4/joints/jOP",
+        "/wheel_leg_urdf4/joints/jwheel_left",
+        "/wheel_leg_urdf4/joints/jwheel_right"
+      ],
+      "enabled_joint_types": {
+        "PhysicsSphericalJoint": 4,
+        "PhysicsRevoluteJoint": 26
+      },
+      "enabled_closure_count": 4,
+      "closures": {
+        "/wheel_leg_urdf4/jCF/jCF_revolute_joint": {
+          "type": "PhysicsSphericalJoint",
+          "sides": [
+            {
+              "body": "/wheel_leg_urdf4/jCF",
+              "local_position_m": "(-0.117216, -0.002250075, 0.013581)",
+              "local_rotation_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "body": "/wheel_leg_urdf4/jGH",
+              "local_position_m": "(-0.037386008, 0.0099999765, 0.051698)",
+              "local_rotation_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "axis": "Y",
+          "joint_enabled": true,
+          "exclude_from_articulation": true,
+          "reference_anchor_distance_m": 1.72803092634503e-09,
+          "cone_limits_deg": [
+            -1.0,
+            -1.0
+          ]
+        },
+        "/wheel_leg_urdf4/jEC/jAG_loop_closure": {
+          "type": "PhysicsSphericalJoint",
+          "sides": [
+            {
+              "body": "/wheel_leg_urdf4/jAG",
+              "local_position_m": "(-0.09635494, 0.000027932389, 0.010941003)",
+              "local_rotation_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                -3.422843875000581e-08
+              ]
+            },
+            {
+              "body": "/wheel_leg_urdf4/jEC",
+              "local_position_m": "(-0.095196, 0.001999939, 0.064519)",
+              "local_rotation_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "axis": "Y",
+          "joint_enabled": true,
+          "exclude_from_articulation": true,
+          "reference_anchor_distance_m": 6.121834541487964e-08,
+          "cone_limits_deg": [
+            -1.0,
+            -1.0
+          ]
+        },
+        "/wheel_leg_urdf4/jIO/jIO_loop_closure": {
+          "type": "PhysicsSphericalJoint",
+          "sides": [
+            {
+              "body": "/wheel_leg_urdf4/jMK",
+              "local_position_m": "(-0.09519576, -0.37220106, 0.064519)",
+              "local_rotation_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "body": "/wheel_leg_urdf4/jIO",
+              "local_position_m": "(-0.09635476, -0.36972907, 0.010941)",
+              "local_rotation_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "axis": "Y",
+          "joint_enabled": true,
+          "exclude_from_articulation": true,
+          "reference_anchor_distance_m": 1.6695793599150863e-08,
+          "cone_limits_deg": [
+            -1.0,
+            -1.0
+          ]
+        },
+        "/wheel_leg_urdf4/jKN/jKN_loop_closure": {
+          "type": "PhysicsSphericalJoint",
+          "sides": [
+            {
+              "body": "/wheel_leg_urdf4/jKN",
+              "local_position_m": "(-0.117215, 0.002249925, 0.013581)",
+              "local_rotation_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "body": "/wheel_leg_urdf4/jOP",
+              "local_position_m": "(-0.037385993, -0.010000024, 0.051698)",
+              "local_rotation_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "axis": "Y",
+          "joint_enabled": true,
+          "exclude_from_articulation": true,
+          "reference_anchor_distance_m": 1.1255068610090053e-09,
+          "cone_limits_deg": [
+            -1.0,
+            -1.0
+          ]
+        }
+      },
+      "enabled_collider_count": 14,
+      "enabled_collider_paths": [
+        "/wheel_leg_urdf4/base_link/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jAB/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jAG/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jBE/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jCF/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jGH/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jIJ/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jIO/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jJM/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jKN/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jMK/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jOP/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jwheel_left/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jwheel_right/collisions/collision_0/child_0"
+      ],
+      "knee_limits_deg": {
+        "jOP": [
+          -92.5,
+          3.0
+        ],
+        "jGH": [
+          -3.0,
+          92.5
+        ]
+      },
+      "composition_errors": [],
+      "independence": {
+        "physical_usd_layer_count": 1,
+        "authored_reference_count": 0,
+        "authored_payload_count": 0,
+        "sublayer_count": 0
+      },
+      "comparison": {
+        "specs_compared": 1853,
+        "allowed_differences": [
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint",
+            "field": "typeName",
+            "before": "PhysicsRevoluteJoint",
+            "after": "PhysicsSphericalJoint"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:coneAngle0Limit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:coneAngle0Limit",
+            "field": "default",
+            "before": null,
+            "after": -1.0
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:coneAngle0Limit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:coneAngle0Limit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:coneAngle1Limit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:coneAngle1Limit",
+            "field": "default",
+            "before": null,
+            "after": -1.0
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:coneAngle1Limit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:coneAngle1Limit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:lowerLimit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:lowerLimit",
+            "field": "default",
+            "before": null,
+            "after": "Sdf.ValueBlock"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:lowerLimit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:lowerLimit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:upperLimit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:upperLimit",
+            "field": "default",
+            "before": null,
+            "after": "Sdf.ValueBlock"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:upperLimit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:upperLimit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure",
+            "field": "typeName",
+            "before": "PhysicsRevoluteJoint",
+            "after": "PhysicsSphericalJoint"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:coneAngle0Limit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:coneAngle0Limit",
+            "field": "default",
+            "before": null,
+            "after": -1.0
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:coneAngle0Limit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:coneAngle0Limit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:coneAngle1Limit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:coneAngle1Limit",
+            "field": "default",
+            "before": null,
+            "after": -1.0
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:coneAngle1Limit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:coneAngle1Limit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:lowerLimit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:lowerLimit",
+            "field": "default",
+            "before": null,
+            "after": "Sdf.ValueBlock"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:lowerLimit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:lowerLimit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:upperLimit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:upperLimit",
+            "field": "default",
+            "before": null,
+            "after": "Sdf.ValueBlock"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:upperLimit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:upperLimit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure",
+            "field": "typeName",
+            "before": "PhysicsRevoluteJoint",
+            "after": "PhysicsSphericalJoint"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:coneAngle0Limit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:coneAngle0Limit",
+            "field": "default",
+            "before": null,
+            "after": -1.0
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:coneAngle0Limit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:coneAngle0Limit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:coneAngle1Limit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:coneAngle1Limit",
+            "field": "default",
+            "before": null,
+            "after": -1.0
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:coneAngle1Limit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:coneAngle1Limit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:lowerLimit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:lowerLimit",
+            "field": "default",
+            "before": null,
+            "after": "Sdf.ValueBlock"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:lowerLimit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:lowerLimit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:upperLimit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:upperLimit",
+            "field": "default",
+            "before": null,
+            "after": "Sdf.ValueBlock"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:upperLimit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:upperLimit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure",
+            "field": "typeName",
+            "before": "PhysicsRevoluteJoint",
+            "after": "PhysicsSphericalJoint"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:coneAngle0Limit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:coneAngle0Limit",
+            "field": "default",
+            "before": null,
+            "after": -1.0
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:coneAngle0Limit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:coneAngle0Limit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:coneAngle1Limit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:coneAngle1Limit",
+            "field": "default",
+            "before": null,
+            "after": -1.0
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:coneAngle1Limit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:coneAngle1Limit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:lowerLimit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:lowerLimit",
+            "field": "default",
+            "before": null,
+            "after": "Sdf.ValueBlock"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:lowerLimit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:lowerLimit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:upperLimit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:upperLimit",
+            "field": "default",
+            "before": null,
+            "after": "Sdf.ValueBlock"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:upperLimit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:upperLimit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          }
+        ],
+        "unexpected_difference_count": 0
+      },
+      "system_mass_properties": {
+        "mass_kg": 10.87965894676745,
+        "center_of_mass_m": [
+          0.04185754692920536,
+          -1.2871219567305265,
+          -0.0006603666716732188
+        ],
+        "inertia_about_system_com_kg_m2": [
+          [
+            0.0623243328883915,
+            2.0228717515950907e-05,
+            4.993509193406201e-05
+          ],
+          [
+            2.0228717515950907e-05,
+            0.2172880101486429,
+            0.013013205415245331
+          ],
+          [
+            4.993509193406201e-05,
+            0.013013205415245331,
+            0.2298073919711729
+          ]
+        ],
+        "inertia_eigenvalues_kg_m2": [
+          0.06232431626409364,
+          0.20910722918707472,
+          0.23798818955703874
+        ],
+        "reference_frame": "USD world at Usd.TimeCode.Default()"
+      },
+      "reference_mass_preservation": {
+        "mass_absolute_error_kg": 0.0,
+        "com_distance_error_m": 0.0,
+        "inertia_frobenius_error_kg_m2": 0.0,
+        "inertia_relative_frobenius_error": 0.0,
+        "tolerances": {
+          "mass_absolute_kg": 2e-06,
+          "com_absolute_m": 2e-06,
+          "inertia_absolute_kg_m2": 2e-06,
+          "inertia_relative": 2e-05
+        },
+        "passed": true
+      }
+    },
+    "scut_training_closed_chain": {
+      "asset_path": "E:\\wheel_leg_rl-main\\university_reproduction\\scut\\assets\\training_closed_chain.usdc",
+      "sha256": "fcf2e691235288433075686126184dd97700c159a7e08e534e4159b9ceeba255",
+      "byte_count": 35540993,
+      "enabled_rigid_body_count": 27,
+      "enabled_body_paths": [
+        "/wheel_leg_urdf4/base_link",
+        "/wheel_leg_urdf4/jAB",
+        "/wheel_leg_urdf4/jAG",
+        "/wheel_leg_urdf4/jAG_dummy_child_link1",
+        "/wheel_leg_urdf4/jAG_dummy_child_link2",
+        "/wheel_leg_urdf4/jBE",
+        "/wheel_leg_urdf4/jCF",
+        "/wheel_leg_urdf4/jCF_dummy_child_link1",
+        "/wheel_leg_urdf4/jCF_dummy_child_link2",
+        "/wheel_leg_urdf4/jEC",
+        "/wheel_leg_urdf4/jEC_dummy_child_link1",
+        "/wheel_leg_urdf4/jEC_dummy_child_link2",
+        "/wheel_leg_urdf4/jGH",
+        "/wheel_leg_urdf4/jIJ",
+        "/wheel_leg_urdf4/jIO",
+        "/wheel_leg_urdf4/jIO_dummy_child_link1",
+        "/wheel_leg_urdf4/jIO_dummy_child_link2",
+        "/wheel_leg_urdf4/jJM",
+        "/wheel_leg_urdf4/jKN",
+        "/wheel_leg_urdf4/jKN_dummy_child_link1",
+        "/wheel_leg_urdf4/jKN_dummy_child_link2",
+        "/wheel_leg_urdf4/jMK",
+        "/wheel_leg_urdf4/jMK_dummy_child1",
+        "/wheel_leg_urdf4/jMK_dummy_child2",
+        "/wheel_leg_urdf4/jOP",
+        "/wheel_leg_urdf4/jwheel_left",
+        "/wheel_leg_urdf4/jwheel_right"
+      ],
+      "enabled_tree_dof_count": 26,
+      "enabled_tree_joint_paths": [
+        "/wheel_leg_urdf4/joints/jAB",
+        "/wheel_leg_urdf4/joints/jAG",
+        "/wheel_leg_urdf4/joints/jAG_dummy_child_link1",
+        "/wheel_leg_urdf4/joints/jAG_dummy_child_link2",
+        "/wheel_leg_urdf4/joints/jBE",
+        "/wheel_leg_urdf4/joints/jCF",
+        "/wheel_leg_urdf4/joints/jCF_dummy_child_link1",
+        "/wheel_leg_urdf4/joints/jCF_dummy_child_link2",
+        "/wheel_leg_urdf4/joints/jEC",
+        "/wheel_leg_urdf4/joints/jEC_dummy_child_link1",
+        "/wheel_leg_urdf4/joints/jEC_dummy_child_link2",
+        "/wheel_leg_urdf4/joints/jGH",
+        "/wheel_leg_urdf4/joints/jIJ",
+        "/wheel_leg_urdf4/joints/jIO",
+        "/wheel_leg_urdf4/joints/jIO_dummy_child_link1",
+        "/wheel_leg_urdf4/joints/jIO_dummy_child_link2",
+        "/wheel_leg_urdf4/joints/jJM",
+        "/wheel_leg_urdf4/joints/jKN",
+        "/wheel_leg_urdf4/joints/jKN_dummy_child_link1",
+        "/wheel_leg_urdf4/joints/jKN_dummy_child_link2",
+        "/wheel_leg_urdf4/joints/jMK",
+        "/wheel_leg_urdf4/joints/jMK_dummy_child1",
+        "/wheel_leg_urdf4/joints/jMK_dummy_child2",
+        "/wheel_leg_urdf4/joints/jOP",
+        "/wheel_leg_urdf4/joints/jwheel_left",
+        "/wheel_leg_urdf4/joints/jwheel_right"
+      ],
+      "enabled_joint_types": {
+        "PhysicsSphericalJoint": 4,
+        "PhysicsRevoluteJoint": 26
+      },
+      "enabled_closure_count": 4,
+      "closures": {
+        "/wheel_leg_urdf4/jCF/jCF_revolute_joint": {
+          "type": "PhysicsSphericalJoint",
+          "sides": [
+            {
+              "body": "/wheel_leg_urdf4/jCF",
+              "local_position_m": "(-0.117216, -0.002250075, 0.013581)",
+              "local_rotation_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "body": "/wheel_leg_urdf4/jGH",
+              "local_position_m": "(-0.037386008, 0.0099999765, 0.051698)",
+              "local_rotation_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "axis": "Y",
+          "joint_enabled": true,
+          "exclude_from_articulation": true,
+          "reference_anchor_distance_m": 1.72803092634503e-09,
+          "cone_limits_deg": [
+            -1.0,
+            -1.0
+          ]
+        },
+        "/wheel_leg_urdf4/jEC/jAG_loop_closure": {
+          "type": "PhysicsSphericalJoint",
+          "sides": [
+            {
+              "body": "/wheel_leg_urdf4/jAG",
+              "local_position_m": "(-0.09635494, 0.000027932389, 0.010941003)",
+              "local_rotation_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                -3.422843875000581e-08
+              ]
+            },
+            {
+              "body": "/wheel_leg_urdf4/jEC",
+              "local_position_m": "(-0.095196, 0.001999939, 0.064519)",
+              "local_rotation_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "axis": "Y",
+          "joint_enabled": true,
+          "exclude_from_articulation": true,
+          "reference_anchor_distance_m": 6.121834541487964e-08,
+          "cone_limits_deg": [
+            -1.0,
+            -1.0
+          ]
+        },
+        "/wheel_leg_urdf4/jIO/jIO_loop_closure": {
+          "type": "PhysicsSphericalJoint",
+          "sides": [
+            {
+              "body": "/wheel_leg_urdf4/jMK",
+              "local_position_m": "(-0.09519576, -0.37220106, 0.064519)",
+              "local_rotation_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "body": "/wheel_leg_urdf4/jIO",
+              "local_position_m": "(-0.09635476, -0.36972907, 0.010941)",
+              "local_rotation_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "axis": "Y",
+          "joint_enabled": true,
+          "exclude_from_articulation": true,
+          "reference_anchor_distance_m": 1.6695793599150863e-08,
+          "cone_limits_deg": [
+            -1.0,
+            -1.0
+          ]
+        },
+        "/wheel_leg_urdf4/jKN/jKN_loop_closure": {
+          "type": "PhysicsSphericalJoint",
+          "sides": [
+            {
+              "body": "/wheel_leg_urdf4/jKN",
+              "local_position_m": "(-0.117215, 0.002249925, 0.013581)",
+              "local_rotation_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "body": "/wheel_leg_urdf4/jOP",
+              "local_position_m": "(-0.037385993, -0.010000024, 0.051698)",
+              "local_rotation_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "axis": "Y",
+          "joint_enabled": true,
+          "exclude_from_articulation": true,
+          "reference_anchor_distance_m": 1.1255068610090053e-09,
+          "cone_limits_deg": [
+            -1.0,
+            -1.0
+          ]
+        }
+      },
+      "enabled_collider_count": 14,
+      "enabled_collider_paths": [
+        "/wheel_leg_urdf4/base_link/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jAB/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jAG/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jBE/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jCF/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jGH/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jIJ/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jIO/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jJM/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jKN/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jMK/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jOP/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jwheel_left/collisions/collision_0/child_0",
+        "/wheel_leg_urdf4/jwheel_right/collisions/collision_0/child_0"
+      ],
+      "knee_limits_deg": {
+        "jOP": [
+          -92.5,
+          3.0
+        ],
+        "jGH": [
+          -3.0,
+          92.5
+        ]
+      },
+      "composition_errors": [],
+      "independence": {
+        "physical_usd_layer_count": 1,
+        "authored_reference_count": 0,
+        "authored_payload_count": 0,
+        "sublayer_count": 0
+      },
+      "comparison": {
+        "specs_compared": 1853,
+        "allowed_differences": [
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint",
+            "field": "typeName",
+            "before": "PhysicsRevoluteJoint",
+            "after": "PhysicsSphericalJoint"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:coneAngle0Limit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:coneAngle0Limit",
+            "field": "default",
+            "before": null,
+            "after": -1.0
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:coneAngle0Limit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:coneAngle0Limit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:coneAngle1Limit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:coneAngle1Limit",
+            "field": "default",
+            "before": null,
+            "after": -1.0
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:coneAngle1Limit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:coneAngle1Limit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:lowerLimit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:lowerLimit",
+            "field": "default",
+            "before": null,
+            "after": "Sdf.ValueBlock"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:lowerLimit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:lowerLimit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:upperLimit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:upperLimit",
+            "field": "default",
+            "before": null,
+            "after": "Sdf.ValueBlock"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:upperLimit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jCF/jCF_revolute_joint.physics:upperLimit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure",
+            "field": "typeName",
+            "before": "PhysicsRevoluteJoint",
+            "after": "PhysicsSphericalJoint"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:coneAngle0Limit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:coneAngle0Limit",
+            "field": "default",
+            "before": null,
+            "after": -1.0
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:coneAngle0Limit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:coneAngle0Limit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:coneAngle1Limit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:coneAngle1Limit",
+            "field": "default",
+            "before": null,
+            "after": -1.0
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:coneAngle1Limit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:coneAngle1Limit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:lowerLimit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:lowerLimit",
+            "field": "default",
+            "before": null,
+            "after": "Sdf.ValueBlock"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:lowerLimit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:lowerLimit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:upperLimit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:upperLimit",
+            "field": "default",
+            "before": null,
+            "after": "Sdf.ValueBlock"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:upperLimit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jEC/jAG_loop_closure.physics:upperLimit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure",
+            "field": "typeName",
+            "before": "PhysicsRevoluteJoint",
+            "after": "PhysicsSphericalJoint"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:coneAngle0Limit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:coneAngle0Limit",
+            "field": "default",
+            "before": null,
+            "after": -1.0
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:coneAngle0Limit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:coneAngle0Limit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:coneAngle1Limit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:coneAngle1Limit",
+            "field": "default",
+            "before": null,
+            "after": -1.0
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:coneAngle1Limit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:coneAngle1Limit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:lowerLimit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:lowerLimit",
+            "field": "default",
+            "before": null,
+            "after": "Sdf.ValueBlock"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:lowerLimit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:lowerLimit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:upperLimit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:upperLimit",
+            "field": "default",
+            "before": null,
+            "after": "Sdf.ValueBlock"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:upperLimit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jIO/jIO_loop_closure.physics:upperLimit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure",
+            "field": "typeName",
+            "before": "PhysicsRevoluteJoint",
+            "after": "PhysicsSphericalJoint"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:coneAngle0Limit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:coneAngle0Limit",
+            "field": "default",
+            "before": null,
+            "after": -1.0
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:coneAngle0Limit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:coneAngle0Limit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:coneAngle1Limit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:coneAngle1Limit",
+            "field": "default",
+            "before": null,
+            "after": -1.0
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:coneAngle1Limit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:coneAngle1Limit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:lowerLimit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:lowerLimit",
+            "field": "default",
+            "before": null,
+            "after": "Sdf.ValueBlock"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:lowerLimit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:lowerLimit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:upperLimit",
+            "field": "custom",
+            "before": null,
+            "after": false
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:upperLimit",
+            "field": "default",
+            "before": null,
+            "after": "Sdf.ValueBlock"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:upperLimit",
+            "field": "typeName",
+            "before": null,
+            "after": "float"
+          },
+          {
+            "path": "/wheel_leg_urdf4/jKN/jKN_loop_closure.physics:upperLimit",
+            "field": "variability",
+            "before": null,
+            "after": "Sdf.VariabilityVarying"
+          }
+        ],
+        "unexpected_difference_count": 0
+      },
+      "system_mass_properties": {
+        "mass_kg": 10.87965894676745,
+        "center_of_mass_m": [
+          0.04185754692920536,
+          -1.2871219567305265,
+          -0.0006603666716732188
+        ],
+        "inertia_about_system_com_kg_m2": [
+          [
+            0.0623243328883915,
+            2.0228717515950907e-05,
+            4.993509193406201e-05
+          ],
+          [
+            2.0228717515950907e-05,
+            0.2172880101486429,
+            0.013013205415245331
+          ],
+          [
+            4.993509193406201e-05,
+            0.013013205415245331,
+            0.2298073919711729
+          ]
+        ],
+        "inertia_eigenvalues_kg_m2": [
+          0.06232431626409364,
+          0.20910722918707472,
+          0.23798818955703874
+        ],
+        "reference_frame": "USD world at Usd.TimeCode.Default()"
+      },
+      "reference_mass_preservation": {
+        "mass_absolute_error_kg": 0.0,
+        "com_distance_error_m": 0.0,
+        "inertia_frobenius_error_kg_m2": 0.0,
+        "inertia_relative_frobenius_error": 0.0,
+        "tolerances": {
+          "mass_absolute_kg": 2e-06,
+          "com_absolute_m": 2e-06,
+          "inertia_absolute_kg_m2": 2e-06,
+          "inertia_relative": 2e-05
+        },
+        "passed": true
+      }
+    }
+  },
+  "source_layers_unchanged": true,
+  "static_verification_passed": true,
+  "dynamic_verification_performed": false,
+  "training_started": false,
+  "generator": {
+    "path": "E:\\wheel_leg_rl-main\\university_reproduction\\assets.py",
+    "sha256": "2789027496e87e623d082008e4effd5e2371e1386297e6b72a72040811184ce8",
+    "usd_version": [
+      0,
+      26,
+      11
+    ],
+    "numpy_version": "2.5.5"
+  }
+}

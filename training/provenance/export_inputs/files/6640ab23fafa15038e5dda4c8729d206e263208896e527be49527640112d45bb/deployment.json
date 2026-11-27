@@ -1,0 +1,183 @@
+{
+  "schema": "TrainingCheckpointDeterministicExportV1",
+  "arm": "scut",
+  "university_arm": "scut",
+  "completed_updates": 1000,
+  "identity_sha256": "e82d7f6c2be7a00dffff5fa5d2132bbd8d8088e72851e4de1b285791e670ff38",
+  "comparison_identity_sha256": "e82d7f6c2be7a00dffff5fa5d2132bbd8d8088e72851e4de1b285791e670ff38",
+  "checkpoint": {
+    "path": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\checkpoints\\frozen_20261127\\scut\\walking\\final.pt",
+    "bytes": 2310791,
+    "sha256": "bd3ebab72e0be737f33b256ecd90ad8f6f649f20aa8402ef484517efc9b209ea"
+  },
+  "actor_sha256": "ff2c623b2d60ce146007fe3f359b9863c89aedf44b36be814b70f01b1c0519c2",
+  "observation_reference": [
+    0.33367157,
+    -0.37150037,
+    0.33367112,
+    0.37148619
+  ],
+  "action_schema": {
+    "version": "CommonMechanismActionV1/scut",
+    "joint_names": [
+      "jIO",
+      "jIJ",
+      "jAG",
+      "jAB",
+      "jwheel_left",
+      "jwheel_right"
+    ],
+    "target_types": [
+      "position_rad",
+      "position_rad",
+      "position_rad",
+      "position_rad",
+      "velocity_rad_s",
+      "velocity_rad_s"
+    ],
+    "reference_rad": [
+      0.177762970328331,
+      -0.24035078287124634,
+      0.031998418271541595,
+      -0.9609647393226624
+    ],
+    "scales": [
+      0.35,
+      0.35,
+      0.35,
+      0.35,
+      25.0,
+      25.0
+    ]
+  },
+  "action_contract": {
+    "action_schema": {
+      "version": "CommonMechanismActionV1/scut",
+      "joint_names": [
+        "jIO",
+        "jIJ",
+        "jAG",
+        "jAB",
+        "jwheel_left",
+        "jwheel_right"
+      ],
+      "target_types": [
+        "position_rad",
+        "position_rad",
+        "position_rad",
+        "position_rad",
+        "velocity_rad_s",
+        "velocity_rad_s"
+      ],
+      "reference_rad": [
+        0.177762970328331,
+        -0.24035078287124634,
+        0.031998418271541595,
+        -0.9609647393226624
+      ],
+      "scales": [
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        25.0,
+        25.0
+      ]
+    },
+    "axis_names": [
+      "jIO",
+      "jIJ",
+      "jAG",
+      "jAB",
+      "jwheel_left",
+      "jwheel_right"
+    ],
+    "target_types": [
+      "position_rad",
+      "position_rad",
+      "position_rad",
+      "position_rad",
+      "velocity_rad_s",
+      "velocity_rad_s"
+    ],
+    "action_reference_rad": [
+      0.177762970328331,
+      -0.24035078287124634,
+      0.031998418271541595,
+      -0.9609647393226624
+    ],
+    "observation_axis_names": [
+      "jIO",
+      "jOP",
+      "jAG",
+      "jGH",
+      "jwheel_left",
+      "jwheel_right"
+    ],
+    "observation_reference_rad": [
+      0.33367157,
+      -0.37150037,
+      0.33367112,
+      0.37148619
+    ],
+    "leg_action_scale_rad": 0.35,
+    "wheel_action_scale_rad_s": 25.0,
+    "wheel_signs": [
+      1.0,
+      -1.0
+    ],
+    "raw_action_clipped": false,
+    "virtual_target_inverse": false,
+    "jacobian_transpose_actuation": false,
+    "pace_channel_roles": [
+      "jIO",
+      "jIJ",
+      "jAG",
+      "jAB",
+      "jwheel_left",
+      "jwheel_right"
+    ],
+    "pace_binding": {
+      "jIO": "jIO",
+      "jIJ": "jIJ",
+      "jAG": "jAG",
+      "jAB": "jAB",
+      "jwheel_left": "jwheel_left",
+      "jwheel_right": "jwheel_right"
+    },
+    "serial_actuator_equivalent_approximation": false,
+    "hardware_verified": false,
+    "asset_sha256": "fcf2e691235288433075686126184dd97700c159a7e08e534e4159b9ceeba255"
+  },
+  "observation_contract": {
+    "input_dim": 125,
+    "frame_dim": 25,
+    "history_length": 5,
+    "layout": "frame_major",
+    "cenet_velocity_source": "same_checkpoint"
+  },
+  "history_sha256": "8055c89a357f6565e79f4e906220cff423448cf05171eb6fb68838e34d94f537",
+  "validation_input": {
+    "file": "history.npy",
+    "sha256": "8055c89a357f6565e79f4e906220cff423448cf05171eb6fb68838e34d94f537",
+    "shape": [
+      64,
+      125
+    ],
+    "source": "sealed_real_history_from_explicit_run_export"
+  },
+  "history_origin": {
+    "history": {
+      "path": "R:\\wheel_leg_rl_runs\\university_comparison_20261124_4x1000\\training\\02_scut_walking\\learner\\export_final\\validation_history.npy",
+      "bytes": 32128,
+      "sha256": "8055c89a357f6565e79f4e906220cff423448cf05171eb6fb68838e34d94f537"
+    },
+    "deployment": {
+      "path": "R:\\wheel_leg_rl_runs\\university_comparison_20261124_4x1000\\training\\02_scut_walking\\learner\\export_final\\deployment.json",
+      "bytes": 237025,
+      "sha256": "5286a3a6715e532dc0d01f1d565d09054b57534817f2f7b921aa0c1a6d84a2bd"
+    }
+  },
+  "history_same_checkpoint_confirmed": false,
+  "hardware_verified": false
+}

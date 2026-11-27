@@ -1,0 +1,22 @@
+{
+  "command": [
+    "E:\\wheel_leg_rl-main\\wheelleg_dreamwaq\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "university_reproduction.recovery.worker",
+    "--headless",
+    "--config",
+    "E:\\wheel_leg_rl-main\\university_reproduction\\runs\\retrain_fudan_recovery_20261125_a\\fudan\\train_config.json",
+    "--output",
+    "R:\\wheel_leg_rl_runs\\university_comparison_20261125_fudan_recovery_retrain_a\\training\\fudan_recovery",
+    "--mode",
+    "train",
+    "--preflight-report",
+    "R:\\wheel_leg_rl_runs\\university_comparison_20261125_fudan_recovery_retrain_a\\verification\\preflight\\preflight.json",
+    "--capacity-report",
+    "R:\\wheel_leg_rl_runs\\university_comparison_20261125_fudan_recovery_retrain_a\\verification\\capacity\\capacity.json"
+  ],
+  "pid": 17084,
+  "mode": "train",
+  "arm": "fudan"
+}

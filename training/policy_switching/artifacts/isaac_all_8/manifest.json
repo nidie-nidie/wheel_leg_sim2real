@@ -1,0 +1,105 @@
+{
+  "schema_version": "RecoveryWalkingSwitchV1",
+  "policies": {
+    "recovery": {
+      "path": "E:\\wheel_leg_rl-main\\wheelleg_dreamwaq\\recovery\\artifacts\\multi-pose-randomized-5070ti-4096-5000-20261122\\training\\model_1400.pt",
+      "bytes": 24049191,
+      "sha256": "d17e5f55c4a4658acde1fd348d0d6c60b7ebb7683ab2b07bb512244f4dbb6e9d"
+    },
+    "walking_checkpoint": {
+      "path": "E:\\wheel_leg_rl-main\\dreamwaq_supermimic_official\\runs\\pace_serial_walking_8192_seed42_1000it_5070ti_20261120\\checkpoints\\final.pt",
+      "bytes": 39955814,
+      "sha256": "44d3a5d84c25e5b7f48c6b88945f8a56ec7394c6b7dd6ee0cf0e0ec55402a24f"
+    },
+    "walking": {
+      "path": "E:\\wheel_leg_rl-main\\dreamwaq_supermimic_official\\runs\\pace_serial_walking_8192_seed42_1000it_5070ti_20261120\\export_final\\actor.ts",
+      "bytes": 391187,
+      "sha256": "c061c3ddb0a0b83d72b1325a64f7f2fa2ddaea10671646d6c7af0b62b6f5bbc1"
+    },
+    "dependency_manifest": {
+      "path": "E:\\wheel_leg_rl-main\\wheelleg_dreamwaq\\recovery\\artifacts\\multi-pose-randomized-5070ti-4096-5000-20261122\\deployment_manifest.json",
+      "sha256": "d54786bd66e492440526a145ff10c739949816614fe0fda1faffa18198fe2a8a",
+      "verified_files": 186
+    }
+  },
+  "pose_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "source_environment_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "schedule": [
+    [
+      4.0,
+      [
+        0.35,
+        0.0,
+        0.2
+      ]
+    ],
+    [
+      6.0,
+      [
+        0.0,
+        0.0,
+        0.2
+      ]
+    ],
+    [
+      10.0,
+      [
+        -0.35,
+        0.0,
+        0.2
+      ]
+    ],
+    [
+      13.0,
+      [
+        0.0,
+        0.5,
+        0.2
+      ]
+    ],
+    [
+      16.0,
+      [
+        0.0,
+        -0.5,
+        0.2
+      ]
+    ],
+    [
+      18.0,
+      [
+        0.0,
+        0.0,
+        0.22
+      ]
+    ],
+    [
+      20.0,
+      [
+        0.0,
+        0.0,
+        0.18
+      ]
+    ]
+  ],
+  "control_dt_s": 0.02,
+  "initialize_only": false
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "PortableDependencyChecksV1",
+  "physics_or_training_started": false,
+  "four_cpu_sources_verified": 4,
+  "mujoco_prepared_cases": 8,
+  "closed_chain_prepared_cases": 16,
+  "mujoco_actual_initial_state_load_cases": 6,
+  "instances_each": 128,
+  "original_source_envelopes": [
+    {
+      "family": "fudan",
+      "task": "walking",
+      "unchanged_original_envelope_sha256": "347a3691abd0cc4ccf6e9becd38aeae3e030bce7e1b51e3ae791337ba2a62ef9"
+    },
+    {
+      "family": "fudan",
+      "task": "recovery",
+      "unchanged_original_envelope_sha256": "b2d61b5fbc5a3d1e3441de5d70005aa83ac575dfa7d9c6b984b5520d1cb1dd25"
+    },
+    {
+      "family": "scut",
+      "task": "walking",
+      "unchanged_original_envelope_sha256": "08a14676a13d3a664d7534477cd3b0fd98e967502f13c633404bbb5a7b92d637"
+    },
+    {
+      "family": "scut",
+      "task": "recovery",
+      "unchanged_original_envelope_sha256": "baa488fcdbe0fc2abdf068d094d423e012eaf006432b8f91e08fba358cd6b13e"
+    }
+  ],
+  "historical_intermediate_weights_unpublished": 39,
+  "required_evidence_locations_published": 84,
+  "copied_paired_files_and_geometry": 44,
+  "full_engine_retest_performed": false
+}

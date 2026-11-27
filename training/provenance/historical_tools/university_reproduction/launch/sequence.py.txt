@@ -1,0 +1,406 @@
+from __future__ import annotations
+
+import argparse
+from contextlib import contextmanager
+from copy import deepcopy
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import shutil
+import traceback
+
+import psutil
+
+from university_reproduction.common import prepare as walking_prepare
+from university_reproduction.common import run as walking_run
+from university_reproduction.recovery import prepare as recovery_prepare
+from university_reproduction.recovery import run as recovery_run
+from policy_switching.training.config import runtime_paths
+from policy_switching.training.train import check_physics_processes
+
+
+ROOT = walking_prepare.ROOT
+OUTPUT = Path("R:/wheel_leg_rl_runs/university_comparison_20261124_4x1000").resolve()
+CONFIGS = ROOT / "university_reproduction/runs/sequence_configs_20261124"
+JOBS = (("01_fudan_walking", "walking", "fudan"),
+        ("02_scut_walking", "walking", "scut"),
+        ("03_fudan_recovery", "recovery", "fudan"),
+        ("04_scut_recovery", "recovery", "scut"))
+MANIFEST = OUTPUT / "manifest.json"
+READINESS = OUTPUT / "readiness.json"
+STATUS = OUTPUT / "status.json"
+SCHEMA = "UniversityFourTrainingSequenceV1"
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def atomic_json(path, value):
+    path = Path(path)
+    partial = path.with_suffix(path.suffix + ".partial")
+    walking_prepare.write_json(partial, value)
+    partial.replace(path)
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def sealed(path):
+    path = Path(path).resolve()
+    if not path.is_file():
+        raise FileNotFoundError(path)
+    return {"path": str(path), "bytes": path.stat().st_size,
+            "sha256": walking_prepare.digest(path)}
+
+
+def verify_sealed(row):
+    if set(row) != {"path", "bytes", "sha256"} or not Path(row["path"]).is_absolute():
+        raise ValueError("队列文件清单必须包含绝对路径、大小和SHA256")
+    if sealed(row["path"]) != row:
+        raise ValueError(f"队列封存文件发生改变：{row['path']}")
+    return Path(row["path"]).resolve()
+
+
+def process_conflicts():
+    ignored = {os.getpid(), *(item.pid for item in psutil.Process().parents())}
+    modules = ("university_reproduction.common.service", "university_reproduction.common.verify_physics",
+               "university_reproduction.recovery.worker", "isaaclab", "isaacsim", "omni.kit")
+    result = []
+    for process in psutil.process_iter(("pid", "exe", "cmdline"), ad_value=None):
+        row = process.info
+        if row["pid"] in ignored:
+            continue
+        command = row.get("cmdline") or []
+        selected = [command[index + 1] for index, item in enumerate(command[:-1]) if item == "-m"]
+        if any(item == module or item.startswith(module + ".") for item in selected for module in modules):
+            result.append(row)
+    return result
+
+
+def require_idle():
+    check_physics_processes(runtime_paths()["physics"])
+    conflicts = process_conflicts()
+    if conflicts:
+        raise RuntimeError(f"已有实验Isaac进程或遗留子进程：{conflicts}")
+
+
+@contextmanager
+def execution_lock(mode):
+    path = OUTPUT / "execution.lock.json"
+    with path.open("x", encoding="utf-8") as stream:
+        json.dump({"pid": os.getpid(), "mode": mode, "started_at": now()}, stream)
+    try:
+        yield
+    finally:
+        path.unlink()
+
+
+def expected_job(name, kind, arm):
+    previous = ROOT / "university_reproduction/runs"
+    if kind == "walking":
+        preflight = previous / f"common_preflight_{arm}_20261124_launch/preflight.json"
+        capacity = previous / f"common_capacity_{arm}_20261124_launch/capacity_report.json"
+    else:
+        preflight = OUTPUT / f"verification/{arm}/preflight/preflight.json"
+        capacity = OUTPUT / f"verification/{arm}/capacity/capacity.json"
+    return {"name": name, "kind": kind, "arm": arm,
+            "config_path": str((CONFIGS / kind / arm / "train_config.json").resolve()),
+            "preflight_path": str(preflight.resolve()), "capacity_path": str(capacity.resolve()),
+            "output": str((OUTPUT / "training" / name).resolve())}
+
+
+def require_training_config(job):
+    loader = walking_prepare.load_config if job["kind"] == "walking" else recovery_prepare.load_config
+    config = loader(job["config_path"])
+    if any(config.get(key) != value for key, value in
+           {"arm": job["arm"], "num_envs": 8192, "updates": 1000, "seed": 42, "run_kind": "train"}.items()):
+        raise ValueError("正式队列必须使用指定组8192环境、1000次全新PPO更新和种子42")
+    if job["kind"] == "walking":
+        if config["checkpoint_interval_updates"] != 25 or config["train_world_model"] is not False:
+            raise ValueError("行走存档间隔或世界模型状态不符")
+    elif (config["legacy"]["ppo"]["save_interval"] != 25
+          or config["legacy"]["world_model"] is not False
+          or config["legacy"]["initialization"] != {"mode": "fresh", "source_updates": 0}):
+        raise ValueError("起身存档间隔、世界模型或全新初始化语义不符")
+    return config
+
+
+def prepare():
+    if not Path(OUTPUT.anchor).is_dir():
+        raise FileNotFoundError("R盘不可用")
+    if OUTPUT.exists() or CONFIGS.exists():
+        raise FileExistsError("队列输出或配置目录已经存在，拒绝覆盖")
+    require_idle()
+    OUTPUT.mkdir(parents=True)
+    with execution_lock("prepare"):
+        for arm in ("fudan", "scut"):
+            source = ROOT / f"university_reproduction/runs/common_launch_20261124/{arm}/train_config.json"
+            config = deepcopy(walking_prepare.load_config(source))
+            config["checkpoint_interval_updates"] = 25
+            walking_prepare.validate_config(config)
+            walking_prepare.write_json(CONFIGS / f"walking/{arm}/train_config.json", config)
+        recovery_prepare.prepare(CONFIGS / "recovery", save_interval=25)
+        jobs = []
+        for name, kind, arm in JOBS:
+            job = expected_job(name, kind, arm)
+            require_training_config(job)
+            job["config"] = sealed(job["config_path"])
+            if kind == "walking":
+                job["preflight"] = sealed(job["preflight_path"])
+                job["capacity"] = sealed(job["capacity_path"])
+            jobs.append(job)
+        manifest = {"schema": SCHEMA, "created_at": now(), "output_root": str(OUTPUT),
+                    "configuration_root": str(CONFIGS.resolve()), "source": sealed(__file__),
+                    "checkpoint_interval_updates": 25, "fresh_initialization": True,
+                    "world_model": False, "jobs": jobs,
+                    "verification_configs": [sealed(path) for path in sorted((CONFIGS / "recovery").glob("*/*_config.json"))],
+                    "disk_space": dict(zip(("total", "used", "free"), shutil.disk_usage(OUTPUT)))}
+        atomic_json(MANIFEST, manifest)
+        atomic_json(STATUS, {"schema": SCHEMA, "mode": "prepared", "pid": os.getpid(), "updated_at": now(),
+                            "jobs": [{"name": item[0], "state": "queued"} for item in JOBS]})
+    return manifest
+
+
+def load_manifest():
+    manifest = read(MANIFEST)
+    if (manifest.get("schema") != SCHEMA or manifest.get("output_root") != str(OUTPUT)
+            or manifest.get("configuration_root") != str(CONFIGS.resolve())
+            or manifest.get("checkpoint_interval_updates") != 25
+            or manifest.get("fresh_initialization") is not True or manifest.get("world_model") is not False
+            or len(manifest.get("jobs", [])) != len(JOBS)):
+        raise ValueError("四任务队列清单身份不符")
+    if verify_sealed(manifest["source"]) != Path(__file__).resolve():
+        raise ValueError("队列源码路径不符")
+    for job, definition in zip(manifest["jobs"], JOBS):
+        expected = expected_job(*definition)
+        if any(job.get(key) != value for key, value in expected.items()):
+            raise ValueError("队列顺序、来源或R盘输出路径改变")
+        if verify_sealed(job["config"]) != Path(job["config_path"]):
+            raise ValueError("队列配置清单与实际路径不同")
+        require_training_config(job)
+        if job["kind"] == "walking":
+            for key in ("preflight", "capacity"):
+                if verify_sealed(job[key]) != Path(job[key + "_path"]):
+                    raise ValueError("行走就绪报告路径不符")
+    expected_configs = set((CONFIGS / "recovery").glob("*/*_config.json"))
+    actual_configs = {verify_sealed(row) for row in manifest["verification_configs"]}
+    if actual_configs != {path.resolve() for path in expected_configs} or len(actual_configs) != 6:
+        raise ValueError("起身配置封存不完整")
+    return manifest
+
+
+def verify_relative_files(root, rows):
+    root = Path(root).resolve()
+    seen = set()
+    for row in rows:
+        relative = Path(row["path"])
+        target = (root / relative).resolve()
+        if relative.is_absolute() or not target.is_relative_to(root) or target in seen:
+            raise ValueError("容量封存包含重复或越界路径")
+        seen.add(target)
+        verify_sealed({"path": str(target), "bytes": row["bytes"], "sha256": row["sha256"]})
+
+
+def verify_walking_capacity(path, config):
+    path = Path(path)
+    report = read(path)
+    expected = {"schema": "UniversityMechanism8192CapacityV1", "arm": config["arm"],
+                "comparison_identity_sha256": config["comparison_identity_sha256"],
+                "num_envs": 8192, "completed_updates": 1, "control_steps": 24,
+                "physics_steps": 96, "real_transitions": 196608, "optimization_steps": 40,
+                "capacity_passed": True, "formal_training_started": False, "reuse_parameters": False,
+                "parameters_unchanged": True}
+    if any(report.get(key) != value for key, value in expected.items()):
+        raise ValueError("行走容量报告不覆盖本次真实8192环境任务")
+    verify_relative_files(path.parent, report["files"])
+    actual = walking_prepare.load_config(path.parent / "capacity_config.json")
+    if any(actual[key] != value for key, value in
+           {"arm": config["arm"], "seed": 42, "num_envs": 8192, "updates": 1, "run_kind": "preflight"}.items()):
+        raise ValueError("行走容量实际配置不同")
+    strict = report["strict_checkpoint"]
+    if any(strict.get(key) is not True for key in
+           ("strict_identity_passed", "strict_state_dict_passed", "model_and_optimizer_finite")):
+        raise ValueError("行走容量检查点严格检查未通过")
+    completion = read(path.parent / "execution/learner/learner_completion.json")
+    if any(completion.get(key) != value for key, value in
+           {"completed_updates": 1, "new_completed_updates": 1, "control_steps": 24,
+            "real_transitions": 196608, "world_model": False}.items()):
+        raise ValueError("行走容量实际完成计数不符")
+    metadata = read(path.parent / "execution/physics/ready.json")["metadata"]
+    if any(metadata.get(key) != value for key, value in
+           {"num_envs": 8192, "university_arm": config["arm"],
+            "comparison_identity_sha256": config["comparison_identity_sha256"]}.items()):
+        raise ValueError("行走容量真实物理环境身份不符")
+    return report
+
+
+def verify_recovery_checkpoint(root, update, arm, identity):
+    path = Path(root) / f"checkpoint_{update:06d}.pt"
+    row = read(path.with_suffix(".json"))
+    if (row.get("file") != path.name or row.get("updates") != update
+            or row.get("arm") != arm or row.get("identity_sha256") != identity):
+        raise ValueError("起身检查点更新或身份不符")
+    verify_sealed({"path": str(path.resolve()), "bytes": row["bytes"], "sha256": row["sha256"]})
+    return sealed(path)
+
+
+def verify_job(job):
+    config = require_training_config(job)
+    if job["kind"] == "walking":
+        walking_run.validate_preflight(job["preflight_path"], config)
+        verify_walking_capacity(job["capacity_path"], config)
+    else:
+        recovery_run.validate_readiness(config, job["preflight_path"], job["capacity_path"])
+        preflight = read(job["preflight_path"])
+        if preflight["fresh_updates"] != 26 or preflight["resume_updates"] != 1:
+            raise ValueError("起身预检未覆盖25次周期存档")
+        root = Path(job["preflight_path"]).parent
+        for part, update in (("fresh", 25), ("fresh", 26), ("resumed", 27)):
+            verify_recovery_checkpoint(root / part, update, job["arm"], config["identity_sha256"])
+    return {"name": job["name"], "preflight": sealed(job["preflight_path"]),
+            "capacity": sealed(job["capacity_path"]), "config": sealed(job["config_path"])}
+
+
+def verify():
+    with execution_lock("verify"):
+        manifest = load_manifest()
+        if (OUTPUT / "training_started.json").exists():
+            raise FileExistsError("正式训练已启动，拒绝重新运行训练前验证")
+        require_idle()
+        state = {"schema": SCHEMA, "mode": "verifying", "pid": os.getpid(), "updated_at": now(), "stages": []}
+        atomic_json(STATUS, state)
+        try:
+            for arm in ("fudan", "scut"):
+                for kind in ("preflight", "capacity"):
+                    config = CONFIGS / f"recovery/{arm}/{kind}_config.json"
+                    output = OUTPUT / f"verification/{arm}/{kind}"
+                    report = output / ("preflight.json" if kind == "preflight" else "capacity.json")
+                    require_idle()
+                    if not report.exists():
+                        if output.exists():
+                            raise FileExistsError(f"验证目录存在但缺少完整报告：{output}")
+                        function = recovery_run.preflight if kind == "preflight" else recovery_run.capacity
+                        function(config, output)
+                    require_idle()
+                    state["stages"].append({"arm": arm, "kind": kind, "report": sealed(report)})
+                    state["updated_at"] = now()
+                    atomic_json(STATUS, state)
+            checked = [verify_job(job) for job in manifest["jobs"]]
+            result = {"schema": SCHEMA, "ready": True, "manifest": sealed(MANIFEST),
+                      "verified_at": now(), "jobs": checked, "formal_training_started": False}
+            atomic_json(READINESS, result)
+            state.update(mode="ready", updated_at=now(), readiness=sealed(READINESS))
+            atomic_json(STATUS, state)
+            return result
+        except BaseException as error:
+            state.update(mode="verification_failed", updated_at=now(), error=type(error).__name__,
+                         message=str(error), traceback=traceback.format_exc(), remaining_processes=process_conflicts())
+            atomic_json(STATUS, state)
+            raise
+
+
+def load_readiness(manifest):
+    result = read(READINESS)
+    if (result.get("schema") != SCHEMA or result.get("ready") is not True
+            or result.get("formal_training_started") is not False
+            or result.get("manifest") != sealed(MANIFEST) or len(result.get("jobs", [])) != 4):
+        raise ValueError("四任务队列尚未全部通过真实训练前验证")
+    for job, row in zip(manifest["jobs"], result["jobs"]):
+        if row != verify_job(job):
+            raise ValueError("正式启动前配置或就绪报告发生变化")
+    return result
+
+
+def check_completion(job, result):
+    output = Path(job["output"])
+    if job["kind"] == "walking":
+        expected = {"completed_updates": 1000, "new_completed_updates": 1000,
+                    "control_steps": 24000, "real_transitions": 196608000, "world_model": False}
+        for update in range(25, 1001, 25):
+            path = output / f"learner/checkpoints/update_{update:06d}.pt"
+            row = read(path.with_suffix(".sha256.json"))
+            if row.get("file") != path.name:
+                raise ValueError("行走检查点名称与摘要不同")
+            verify_sealed({"path": str(path), "bytes": row["bytes"], "sha256": row["sha256"]})
+        final = output / "learner/checkpoints/final.pt"
+        if Path(result["checkpoint"]).resolve() != final or walking_prepare.digest(final) != result["checkpoint_sha256"]:
+            raise ValueError("行走最终检查点路径或SHA256不符")
+    else:
+        expected = {"completed": True, "completed_updates": 1000, "start_updates": 0,
+                    "new_updates": 1000, "real_transitions": 196608000,
+                    "formal_training_started": True, "finite_losses": True}
+        identity = require_training_config(job)["identity_sha256"]
+        for update in range(25, 1001, 25):
+            verify_recovery_checkpoint(output, update, job["arm"], identity)
+        if result["optimization"]["steps"] != 40000:
+            raise ValueError("起身正式PPO优化计数不符")
+    if any(result.get(key) != value for key, value in expected.items()):
+        raise ValueError("正式训练最终计数与1000次更新预算不符")
+
+
+def train():
+    with execution_lock("train"):
+        manifest = load_manifest()
+        load_readiness(manifest)
+        require_idle()
+        marker = OUTPUT / "training_started.json"
+        with marker.open("x", encoding="utf-8") as stream:
+            json.dump({"pid": os.getpid(), "started_at": now(), "manifest": sealed(MANIFEST)}, stream)
+        state = {"schema": SCHEMA, "mode": "training", "pid": os.getpid(), "updated_at": now(),
+                 "jobs": [{"name": row["name"], "state": "queued", "output": row["output"]}
+                          for row in manifest["jobs"]]}
+        atomic_json(STATUS, state)
+        try:
+            for index, job in enumerate(manifest["jobs"]):
+                load_manifest()
+                verify_job(job)
+                require_idle()
+                output = Path(job["output"])
+                if output.exists():
+                    raise FileExistsError(output)
+                current = state["jobs"][index]
+                process_record = output / "processes.json" if job["kind"] == "walking" else output.with_suffix(".process.json")
+                current.update(state="running", started_at=now(), process_record=str(process_record))
+                state["updated_at"] = now()
+                atomic_json(STATUS, state)
+                if job["kind"] == "walking":
+                    result = walking_run.execute(job["config_path"], output)
+                else:
+                    result = recovery_run.execute(job["config_path"], output, "train",
+                              readiness=(job["preflight_path"], job["capacity_path"]))
+                require_idle()
+                check_completion(job, result)
+                current.update(state="completed", completed_at=now(), processes=read(process_record))
+                state["updated_at"] = now()
+                atomic_json(STATUS, state)
+            state.update(mode="completed", updated_at=now(), quality_acceptance=False)
+            atomic_json(STATUS, state)
+            return state
+        except BaseException as error:
+            for job in state["jobs"]:
+                if job["state"] == "running":
+                    job["state"] = "failed"
+            state.update(mode="failed", updated_at=now(), error=type(error).__name__, message=str(error),
+                         traceback=traceback.format_exc(), remaining_processes=process_conflicts())
+            atomic_json(STATUS, state)
+            raise
+
+
+def main():
+    parser = argparse.ArgumentParser(description="5070Ti四组8192环境纯真实PPO顺序训练")
+    modes = parser.add_mutually_exclusive_group(required=True)
+    modes.add_argument("--prepare", action="store_true")
+    modes.add_argument("--verify", action="store_true")
+    modes.add_argument("--train", action="store_true")
+    args = parser.parse_args()
+    result = prepare() if args.prepare else verify() if args.verify else train()
+    print(json.dumps({"schema": result["schema"], "output_root": str(OUTPUT),
+                      "mode": "prepare" if args.prepare else "verify" if args.verify else "train"},
+                     ensure_ascii=False), flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,958 @@
+{
+  "schema_version": "MultiPoseRecoveryDeploymentV2",
+  "version": "multi_pose.v2",
+  "files": [
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/assets/limited_mass_robot.usda",
+      "bytes": 321,
+      "sha256": "cc2530a0b336fc9a02d5a66936114aaf1b8bace736b9fc34dd7100e433bdf28f"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/__init__.py",
+      "bytes": 39,
+      "sha256": "114b4f200ef9fed080d0ae021286e2d513e1d17b4ae89309b219793dd8a3ed2b"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/artifacts.py",
+      "bytes": 12007,
+      "sha256": "a230ccbcd628a9d3bbe6d292c86e1cae2b7f467f8f8b99fdf179351298fdbc06"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/asset_profile.py",
+      "bytes": 13511,
+      "sha256": "30b0f3dd3eaa5f8e264016b776fe6577605864e2416a5a90f2f41f84e5ec491f"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/baseline701.py",
+      "bytes": 6799,
+      "sha256": "63b4001134b35b2df54504c3e0716e9d7f9ecb60b10cfc490a2318d51c4fda67"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/bridge.py",
+      "bytes": 13751,
+      "sha256": "1a88cbef05474408afe62060d4faae1cfdecb6218f6f352556911c56eeeafa24"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/closed_chain_reset.py",
+      "bytes": 9662,
+      "sha256": "b67504c8cb17c99d3de9b563d5fce29dbf2c3c75f3abeec882754078de92973a"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/command_profile.py",
+      "bytes": 2074,
+      "sha256": "716ccc28d68d23af0e91314a6d21c4f3e75624bfb9738fc138d8851e1f15752b"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/contracts.py",
+      "bytes": 12752,
+      "sha256": "d0b0ac0afd3d0a483f9f549f29803c83e4e6eaa5e70c574fca1349cfab806bb3"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/control_profile.py",
+      "bytes": 12521,
+      "sha256": "6ddb4178470647c26d3ac06c493003ac9343b93d50ec48e140a0aa7bcfee222f"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/dreamwaq_reward.py",
+      "bytes": 6590,
+      "sha256": "0f01ef92805ccbf83d0b0051f2ec3f1decb043fdde033d296418b5d1c26a5d8e"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/heading.py",
+      "bytes": 2871,
+      "sha256": "299483af26c203c5921b0e0eb832c18749abb2f7d8eba08772201f2f5792ea8e"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/isaac_env.py",
+      "bytes": 36432,
+      "sha256": "a2a007b9b211a1154135820d0a1536c15810d9627c33a02c69dce16bb1ad0a03"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/joint_model.py",
+      "bytes": 19207,
+      "sha256": "b4ad0015f49f9fc93b06effd4ec10f8931ba15693dec44a00f2dbdbe63f2e38c"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/joint_runner.py",
+      "bytes": 24102,
+      "sha256": "5b822cce8d786ec07a1181ef89d3b31ff916293e088c8acfa6f18206d7390b77"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/joint_seed.py",
+      "bytes": 1804,
+      "sha256": "ebb582da43bf20f25c1552dcc8e12976c587f67f2861cd6256f633df7470be5f"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/model_env.py",
+      "bytes": 4683,
+      "sha256": "d81c3aa717a5a1d859d12d86af16aaee01e779472c377d688a21614aa36a2914"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/pace_actuator.py",
+      "bytes": 2586,
+      "sha256": "385e7e05e214615fbed741333dea10bc62d4abe092025396fc1bc24e8f7a1ddb"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/pace_response.py",
+      "bytes": 16527,
+      "sha256": "c8fe62c6e15eac4c667942341dc3a171fda76a8b3873fed9917565e0bbd23864"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/physics_audit.py",
+      "bytes": 11599,
+      "sha256": "94c56272c2c720552e26476d5510897c95d5411fcd350697fefbe0d8b626de0f"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/policy.py",
+      "bytes": 4668,
+      "sha256": "31c3a23be31c189d55f1d62885b92f92a57a0fef7533e98724d37fbd9986c13f"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/real_ppo.py",
+      "bytes": 12469,
+      "sha256": "40dd676c8bfdd503cd4df485ea0c99e0c03850a02ca5ce12d46115eaa1d56b5a"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/real_runner.py",
+      "bytes": 16815,
+      "sha256": "cdf6503a5380198f8636144ccb6636ecf33f161716668fee756f18a7d1857dbb"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/representation.py",
+      "bytes": 2900,
+      "sha256": "40594a0c67e3a5976610fc4de444d449031be0a35063a4b1410148fa416cf2ad"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/reward_physics.py",
+      "bytes": 3814,
+      "sha256": "995c6dd5a1deac70e243c6177ce9f5398780c6cedc0a47b45fedf65cd3ea1fb6"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/runner.py",
+      "bytes": 17400,
+      "sha256": "2bba7b3f3e58b99100ccd12d0e21ec428c90b95c3e78cf41369246d637c16cc3"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/scene_contract.py",
+      "bytes": 4716,
+      "sha256": "2908b537d2a8970008a13ea76aa85d352eccf1e2978021653599e03954ab686a"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/serial_randomization.py",
+      "bytes": 5704,
+      "sha256": "1633fde44e781976e2d30a369a5fb29ff77191822dc4f05af387800b5e64a8e9"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/task.py",
+      "bytes": 16608,
+      "sha256": "4ed8ff158653b91e9952cade7ed2b0f713b8ccb421b70204f71fc07b17173486"
+    },
+    {
+      "path": "runtime/workspace/dreamwaq_supermimic_official/src/supermimic_isaac/verification.py",
+      "bytes": 16323,
+      "sha256": "e7abbf18698226ae76e2bf3a2e69bcbd6efa51ad47d7209fb8663eed7880f6f5"
+    },
+    {
+      "path": "runtime/workspace/outputs/pace_audit_20261119/fitted_model/provisional_pace_model.json",
+      "bytes": 11682,
+      "sha256": "8986a40e163c120dfdbc1c1b3ea8d672ab91613a132f774e71e96bcb94367231"
+    },
+    {
+      "path": "runtime/workspace/wheel_leg_urdf4_usd_joint_limits_20261119/wheel_leg_urdf4/configuration/wheel_leg_urdf4_base.usd",
+      "bytes": 35535228,
+      "sha256": "d980be2205d0078aa7845aee7c22b5c7f04fd5a05e79d327fc7e3ed28066c28e"
+    },
+    {
+      "path": "runtime/workspace/wheel_leg_urdf4_usd_joint_limits_20261119/wheel_leg_urdf4/configuration/wheel_leg_urdf4_physics.usd",
+      "bytes": 5371,
+      "sha256": "a8f67b6bdd1210d13ae4bd1254be8bb87662312bc713046e5cb9478a8c0a2ce5"
+    },
+    {
+      "path": "runtime/workspace/wheel_leg_urdf4_usd_joint_limits_20261119/wheel_leg_urdf4/configuration/wheel_leg_urdf4_robot.usd",
+      "bytes": 2452,
+      "sha256": "81415c4fb375daec1a8ddfd0fe5ceab6a1904fb77f29050149ded24c1f3436a1"
+    },
+    {
+      "path": "runtime/workspace/wheel_leg_urdf4_usd_joint_limits_20261119/wheel_leg_urdf4/configuration/wheel_leg_urdf4_sensor.usd",
+      "bytes": 655,
+      "sha256": "d31e77e5c105470304de4f5d8caa9b3db2a4d70ecc245510ad96c53f185a8314"
+    },
+    {
+      "path": "runtime/workspace/wheel_leg_urdf4_usd_joint_limits_20261119/wheel_leg_urdf4/wheel_leg_urdf4.usd",
+      "bytes": 23051,
+      "sha256": "fe9d5e141081044b39eaaf7c2cef4b412c003c40f7ca8ecb8bd55aadc43022ba"
+    },
+    {
+      "path": "runtime/workspace/wheel_leg_urdf4_usd_v2/wheel_leg_urdf4/configuration/wheel_leg_urdf4_base.usd",
+      "bytes": 35535228,
+      "sha256": "d980be2205d0078aa7845aee7c22b5c7f04fd5a05e79d327fc7e3ed28066c28e"
+    },
+    {
+      "path": "runtime/workspace/wheel_leg_urdf4_usd_v2/wheel_leg_urdf4/configuration/wheel_leg_urdf4_physics.usd",
+      "bytes": 5371,
+      "sha256": "a8f67b6bdd1210d13ae4bd1254be8bb87662312bc713046e5cb9478a8c0a2ce5"
+    },
+    {
+      "path": "runtime/workspace/wheel_leg_urdf4_usd_v2/wheel_leg_urdf4/configuration/wheel_leg_urdf4_robot.usd",
+      "bytes": 2452,
+      "sha256": "81415c4fb375daec1a8ddfd0fe5ceab6a1904fb77f29050149ded24c1f3436a1"
+    },
+    {
+      "path": "runtime/workspace/wheel_leg_urdf4_usd_v2/wheel_leg_urdf4/configuration/wheel_leg_urdf4_sensor.usd",
+      "bytes": 655,
+      "sha256": "d31e77e5c105470304de4f5d8caa9b3db2a4d70ecc245510ad96c53f185a8314"
+    },
+    {
+      "path": "runtime/workspace/wheel_leg_urdf4_usd_v2/wheel_leg_urdf4/wheel_leg_urdf4.usd",
+      "bytes": 19268,
+      "sha256": "efca384a92b06cece5ed2c5c0ec0a9077ee16d32d940473d3ffefa8c378d4b0f"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/__init__.py",
+      "bytes": 76,
+      "sha256": "67647848ee3c0fa07106f422945a83a1d61e6b92dd823ff660f116c619407492"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/batched_supervisor.py",
+      "bytes": 27148,
+      "sha256": "b59f8d61af943680ddf4b0b5c14abb23c98e0170f588de354255448fd307bdd7"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/bounded_actor_critic.py",
+      "bytes": 4573,
+      "sha256": "3792a856de70c0c99d82d8f165d12c5bbc34a76aad535edfd690ce1a69a09cd7"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/calibrate.py",
+      "bytes": 19859,
+      "sha256": "6a306dea87e9954cb6523880c98c62eae81c18019e6026d07e5873207328a8ef"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/checkpoint.py",
+      "bytes": 25183,
+      "sha256": "9bb3c953fcd07972d62af6f817144e6dcf917660edb6040f7504761a9249d5aa"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/collect_bootstrap_pose_bank.py",
+      "bytes": 12021,
+      "sha256": "e683201223b370f68ecd46a0c789e3508f8692071e43f8685bbde902afaaf80d"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/collect_pose_bank.py",
+      "bytes": 10030,
+      "sha256": "0025c1a18cc2f10f782613974736017c60035169ce0dcb69e6626715e556113f"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/compact_metrics.py",
+      "bytes": 7259,
+      "sha256": "6ff72150474dcf59ba9b8e698b628b32e7426c60618cb5e567b846f7036aaf39"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/config.py",
+      "bytes": 1056,
+      "sha256": "bae218d2d1f2e0a051e277d35be018190d8517eff1ab8938e67ed344bcb6d987"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/contact_model.py",
+      "bytes": 11509,
+      "sha256": "bf01f8b11750a35742ee24b1dec7749dd0368a0a1f26a4461333ef13b56c40f2"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/contracts.py",
+      "bytes": 26100,
+      "sha256": "46f994f407eaf72bbb365ab1abd1e013418166275f3004d34c6b99943628e2bf"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/control.py",
+      "bytes": 4341,
+      "sha256": "e0460743eaab35c2a3836ac0d91cd91518a9790a8bf780a58587caafea3a3640"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/env.py",
+      "bytes": 39726,
+      "sha256": "27ec1902441bc6033d85649ed803c8823e93911c0bb557074602de659a90a54d"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/env_cfg.py",
+      "bytes": 3018,
+      "sha256": "9b226f60f8937332d98a1d2dc8197cc68d7165171051073a4b4e20533ac8bf7b"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/evaluate.py",
+      "bytes": 19182,
+      "sha256": "03848e0adfbf956670790d7ff5ddbdc26ce89b0f80c75c6cf785040e65719ac9"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/export.py",
+      "bytes": 19555,
+      "sha256": "972a6782fdcea63599ace26b5549d8f363e62ca36d1110c6620fade0c963274d"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/geometry_archive.py",
+      "bytes": 1174,
+      "sha256": "578a4a618031ea4d322d8616510ee341cc1159a8625e0ab8875be1d5b873f203"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/geometry_binary.py",
+      "bytes": 8754,
+      "sha256": "1682b566827e094f79fc071fd1218493da9625bfa67536bebeee654ebf8c2569"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/geometry_constants.py",
+      "bytes": 3575,
+      "sha256": "5c7ad111e58819d27b88a8a492ae8d693b42e5c34b41b20997de7d2dd244a6c6"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/geometry_gpu.py",
+      "bytes": 20521,
+      "sha256": "a479510ce102a238018b56d28a8664f02ca3cdce4830d3b562f4278eb85772c7"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/geometry_guard.py",
+      "bytes": 14063,
+      "sha256": "80707b5353b597a41207b9261c51409a3be7a8b0621769210ebfa60c7b2a23bd"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/guidance.py",
+      "bytes": 8751,
+      "sha256": "81b3b989dbac325fd8fad824bd65336f5aead4b53bb042f3825dcdd6dc9971c1"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/guidance_networks.py",
+      "bytes": 959,
+      "sha256": "b29ad9c2a5190f50575fa9c9dd414057338e0f197191caf2412c3841209c80df"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/guidance_ppo.py",
+      "bytes": 14468,
+      "sha256": "c46a7a87ea277c1af0866e35a27fd664df2ce540e249a2578725699bebf79999"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/guidance_storage.py",
+      "bytes": 4494,
+      "sha256": "28f92b7aeeec87fce7cc94347840d3bf5930f0647bad11099e1e2d02448aa803"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/independent_checkpoint.py",
+      "bytes": 4890,
+      "sha256": "63dae695fa04af67c937a3e1bbd01912e65afcb2cd0811cc721a9db48a9b3093"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/independent_config.py",
+      "bytes": 9033,
+      "sha256": "392c0e7eee3603ba8f76e40028108edfa872e4388754e60a2e166215f859e77a"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/independent_curriculum.py",
+      "bytes": 3950,
+      "sha256": "170b548d8d9bd3c98c7805ceb4e3c85ed5086bf2c16788f93526d1c9e1576e87"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/independent_env.py",
+      "bytes": 23674,
+      "sha256": "c8120e1a077cd28b606f9219a3853ab47f19160e4726575b77dca880ad3037e2"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/independent_env_cfg.py",
+      "bytes": 2099,
+      "sha256": "511fcb926280a3d422211fb53c6a8f04dbece1c898b63b411b60a13e81890916"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/independent_evaluate.py",
+      "bytes": 26911,
+      "sha256": "1eb02b633c47ad3809c0fd452e540189c4820aed471c846e340b33f3ff7dfc30"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/independent_poses.py",
+      "bytes": 9907,
+      "sha256": "00f5cab5c7464a350184e88f99f6c88d2acae37ed85bc08b2c8bf4da79e89eb7"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/independent_ppo.py",
+      "bytes": 6530,
+      "sha256": "f100402cf433659c0166c0d15213002f4717bed5c45c6946221a2c5cff2da093"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/independent_preflight.py",
+      "bytes": 7930,
+      "sha256": "466d94c09683df8fd061fd6ba03132ebea9a91f60e6166dcecf6d7076390b1c0"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/independent_rewards.py",
+      "bytes": 4191,
+      "sha256": "88937c3d2d160cabedd93522b62710ecfdf6081d1ef5a4b673622a9ab78cb0be"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/independent_runner.py",
+      "bytes": 27269,
+      "sha256": "cb6e6153fcd70634ae3670290e1707a3db3a9520a08681ac0631c61b521190ce"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/independent_state.py",
+      "bytes": 14749,
+      "sha256": "3be59142db6f62039cbf006aaa1b1a1418949146553ff66a2ff98660d7bc349c"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/independent_train.py",
+      "bytes": 11627,
+      "sha256": "2ac1efc6535a528f590a5a7b40dc071db44c23e66f8810ccc9f58285fdedaf84"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/metrics.py",
+      "bytes": 35334,
+      "sha256": "148f668d6f35d88932be45ff0acaaad954cb227d11c7c38669eb5b7b0347a1e8"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/metrics_archive.py",
+      "bytes": 8556,
+      "sha256": "bd0558924ce6662f5c589fc5d8919b5e69e85b3dce203db0b0d27a343625e7c8"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/metrics_protocol.py",
+      "bytes": 3604,
+      "sha256": "b36f3bed3d2be56e46a2d6405b1356a36383f45ac77458cb81c726136ac98895"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/metrics_stream.py",
+      "bytes": 14368,
+      "sha256": "295422196a75c4c31908a55e133cd0fb8a2a2ce0772c478f4b0116d0620cfdc4"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/metrics_worker.py",
+      "bytes": 14905,
+      "sha256": "a18d411d55551d3ff170389ab99ec546217739153651b7127d77685ff2a58eb2"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/mujoco_runtime.py",
+      "bytes": 23656,
+      "sha256": "e4715fdb26c682b1c6e0860cfede0874014d48ddfad6a2046a3d17e42362bf2e"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/observations.py",
+      "bytes": 6632,
+      "sha256": "4367f351b918c9f3b0c09b3b862fd4aaee5e7a925132ba7d0407846d817ba2cd"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/performance.py",
+      "bytes": 4926,
+      "sha256": "8dc45d9d07eddf7429dbed0349436d119773c129fef760da6f1bded00b395cb8"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/pose_bank.py",
+      "bytes": 9361,
+      "sha256": "2de7b41601fb393f9a7078a436b27e3ad3890024563b6c405b4610b55691cc21"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/pose_pool.py",
+      "bytes": 1880,
+      "sha256": "fa1d6005e8abec547d6ab8ad7839ef44d0bc1b1004c4fb11767d9e9ac60355a1"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/ppo_runner.py",
+      "bytes": 14457,
+      "sha256": "bb90eca0460208a5f0958d2e7c872e86045e3887f419470b2f64d1aaacc14f5b"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/preflight.py",
+      "bytes": 9733,
+      "sha256": "da93b579fc5c640bf79f9f86a3ecf8e919cc442a31e295b3bef54227f87f9350"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/prepare_guidance_run.py",
+      "bytes": 2371,
+      "sha256": "543716f858d606a051946f4a74099e7dc3c4be6886ae2aed2c379132b2634043"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/randomization.py",
+      "bytes": 10262,
+      "sha256": "a7a6130ad05503b7464b15f9042d7f3e4cc02a3c86c6bc80146cf78a1de7ff04"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/rewards.py",
+      "bytes": 3669,
+      "sha256": "de3e6c06a940528a0270791f975a8bc0541989837d6e95a9cb02cbe37d4dbae2"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/single_pose_config.py",
+      "bytes": 9241,
+      "sha256": "74669080f9d4e78132488b70758b0da1880aff0caed6f8057eba63dd13f3b09e"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/single_pose_env.py",
+      "bytes": 42419,
+      "sha256": "e060b5e91f14e2cfddc06859d1ee31606caa456123619511b1747e27621b1f70"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/single_pose_geometry.py",
+      "bytes": 12510,
+      "sha256": "8b765fc9b7d548bb3111b751f0551ab3ec22daf957eb3e7b57bcb89e26a43b54"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/single_pose_rewards.py",
+      "bytes": 3107,
+      "sha256": "d07ba30f22e3186bf866bfc14d23cb5afae03a9436225c2ea6bbb922f6cd11cc"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/single_pose_train.py",
+      "bytes": 10455,
+      "sha256": "7cfd60d1539c61768e8c50d00033b1e4669fdfb1600a1b3bf5b0b4e733a9f6f8"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/standing_calibration.py",
+      "bytes": 18951,
+      "sha256": "ddf7e74d4de385afee91c80e43dfa430aa7d641c8f37e83e4d2e7efb95e880b9"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/standing_reference.py",
+      "bytes": 4614,
+      "sha256": "4e24da43069dd7625db3af81648daad4543810bb868e75462dfe8eccd561d73f"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/supervisor.py",
+      "bytes": 17264,
+      "sha256": "0335a4345853b683d6a5ffd492e3373dc89b7f9c9909f230d24a3b5f8c51149f"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/train.py",
+      "bytes": 33686,
+      "sha256": "8fdeb7007a3bc3d5c2e51f9adb5b509cd8377a0a98659f32fbb254f06a8bfa2f"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/validation.py",
+      "bytes": 267,
+      "sha256": "2d7504d1d467a74da1ec2c70b8f21f1e751ccf5748cf56ed728d701cac2a6bc2"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/verify_mujoco.py",
+      "bytes": 6536,
+      "sha256": "16c29a70b1858a40c471af7e55e6186a4e687fa85198db3a50c34001aec9242a"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/worker_lifecycle.py",
+      "bytes": 1760,
+      "sha256": "1f98b510d234516eebbc0763135b755be64a1dddaf166316e831ae91182cf320"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/__init__.py",
+      "bytes": 66,
+      "sha256": "8eedab5f4183265730266059483f6945da14992912ac60fd2d4671771634e731"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/algorithms/__init__.py",
+      "bytes": 42,
+      "sha256": "5694bf3fccd72c1200e7e28d5b01737481881c30e3d2a2bb70232c6269a41a70"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/algorithms/dreamwaq/__init__.py",
+      "bytes": 475,
+      "sha256": "03376e5902ea80f26a397f645ba2cb50bca437d979c3cdbb9de47475245c2fa5"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/algorithms/dreamwaq/actor_critic.py",
+      "bytes": 12732,
+      "sha256": "217b746298a2902fe4a810eea0cadb4c324e3516e82b87cb30377e9d38c822be"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/algorithms/dreamwaq/cenet.py",
+      "bytes": 5225,
+      "sha256": "bead25cb6dbaa29079a062538e7167c7a4b1461d16d8e63520b66eea278b7a17"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/algorithms/dreamwaq/history_wrapper.py",
+      "bytes": 3488,
+      "sha256": "605c727614e1c4fef3b5f7a1bab0492f9011b757f99fe6340b57d0bfe7008062"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/algorithms/dreamwaq/ppo.py",
+      "bytes": 17365,
+      "sha256": "564f19f606687ff519d2627cfde83c0787151ba8857e3d33b11b63e1405ed2fc"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/algorithms/dreamwaq/registration.py",
+      "bytes": 708,
+      "sha256": "4ae22f53ab482b8d0b976afac0fa3a5330429408b6c0edf61ac1e7a72a722832"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/algorithms/dreamwaq/storage.py",
+      "bytes": 4969,
+      "sha256": "513b338fa0ea3408be09a3c137269035700e3a2dedb1751aca8d72e4d7881b91"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/assets/__init__.py",
+      "bytes": 366,
+      "sha256": "a0ab008f22631116c785b22c0f19aab018712e165a8f3818e5a2eb6ff6e478b7"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/assets/asset_contract.py",
+      "bytes": 6390,
+      "sha256": "0919582a7c61f214f01a697407fa99dda857efa378b5cd2fdb13855be78a1d9a"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/assets/asset_overrides.py",
+      "bytes": 2785,
+      "sha256": "627b840f78d9df8e36e53f76206aaf269cd11a277a5950ac651d13f04542686f"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/assets/paths.py",
+      "bytes": 803,
+      "sha256": "6c79107b42ec0a753f6a7c3af5f21c4b5e8d8408ae6d9666cc98535b0b2998cd"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/assets/wheelleg.py",
+      "bytes": 4183,
+      "sha256": "e2ab44229ca8ce6d7ca62a7f84df82ccc3f9fcdeaac4051286c610fd18f82a9c"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/deployment/__init__.py",
+      "bytes": 266,
+      "sha256": "98dfb5f7020c6efb23d8401fee9ce2af57a4b537b44ca62ed560dc1f8f05dc2f"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/deployment/dreamwaq_inference.py",
+      "bytes": 1536,
+      "sha256": "8bfe188ddfac49ced58bb4ee84c7e277d2bd773480d3d73266a6f41b425e09a8"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/deployment/manifest.py",
+      "bytes": 5609,
+      "sha256": "92db34214490090345045f3d7ab5cb880b2a406adff145b6309c3d77fa5dc1b8"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/deployment/observation_adapter.py",
+      "bytes": 2773,
+      "sha256": "2dfc47bc34220781145ebb7768a9a1a712f80d774ac9684b0aaa42663f62fb5e"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/kinematics/__init__.py",
+      "bytes": 970,
+      "sha256": "9df0f335d130d5ddcf232605c8b6f0f353d98f024eea79dcb6c9916245c712fb"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/kinematics/virtual_leg.py",
+      "bytes": 9330,
+      "sha256": "911538c75d68538cf02677e5db5497a37d2ad18eb7d7fc49df7c4715a912b7b3"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/schemas/__init__.py",
+      "bytes": 1056,
+      "sha256": "9bbdf795be0d613f12471895283df387a3a3991bf07edc0f07d9e43b4a12e071"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/schemas/action.py",
+      "bytes": 2185,
+      "sha256": "edf75616bdeeb78024ad6a971599dbc5b46c73e0c59e0de47af8075eda6b404e"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/schemas/command.py",
+      "bytes": 162,
+      "sha256": "bbd8b4294779e610f7b1184456bebb8acecd7028c64d9cb2d285d4f1b8142ff3"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/schemas/dreamwaq_manifest.py",
+      "bytes": 31007,
+      "sha256": "d64adf4438cb51a8ebd5e9f206dc074920cfc86f073949ea1fc1ae2af5e0af78"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/schemas/frames.py",
+      "bytes": 3169,
+      "sha256": "3eeaa49092c766a26d8d54b1cd5df40c737e2a661eb405109269f349b7bf1d63"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/schemas/heading_control.py",
+      "bytes": 6452,
+      "sha256": "6edfa392be6526a5f135378285929bd6a4c51888f300cd361fb8c0ff01248765"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/schemas/isaac_evaluation.py",
+      "bytes": 19035,
+      "sha256": "03543ad71c9a2ec3e00bc16f8b7ac7db98d8944259f648ea9b6e3ec659a38d84"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/schemas/manifest.py",
+      "bytes": 17137,
+      "sha256": "a73ba319e7ee3e62b54fd980ab8ad896b3ec3f9500f846eabde285ffa01b6af6"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/schemas/normalization.py",
+      "bytes": 3753,
+      "sha256": "91e014d7a8fb0d56ff02a0cad6d876932e47ad260941b3a4ca41f53c1e84fe14"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/schemas/observation.py",
+      "bytes": 6000,
+      "sha256": "e9053e20c4e736137632dd7a52e4ae9655d8dc31ed6e9a2f5ef84b74a9131f67"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/schemas/physics.py",
+      "bytes": 1595,
+      "sha256": "5a8d49a9adddeb9239c15f4aec5d60123f1e44e992c15d50d1d4c1f9b3424dad"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/schemas/randomization.py",
+      "bytes": 19503,
+      "sha256": "b5c30f9d02d301131fd38f5a0daeb6cfc44a1d7bdf79cd0ffdcf1e2f912e469f"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/tasks/__init__.py",
+      "bytes": 45,
+      "sha256": "f1ad7fd2b01e375671768afd038d3bda3d2e9292d13428490f7fd24d5effab91"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/tasks/direct/__init__.py",
+      "bytes": 29,
+      "sha256": "d196ac27eabfc6a0937f71b02f1592ad1d9fcf7b775a5288a24cf2c10c559399"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/tasks/direct/wheelleg_flat/__init__.py",
+      "bytes": 254,
+      "sha256": "a93c8e1ef5148ab2a9051111873b0f16d6f6384f0df86fa3fdfde654ce40e2f2"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/tasks/direct/wheelleg_flat/agents/__init__.py",
+      "bytes": 296,
+      "sha256": "31588361d24630afb960bcb40e69c9ceaa269a2a22cc48f79146aa25e54e9b40"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/tasks/direct/wheelleg_flat/agents/dreamwaq_cfg.py",
+      "bytes": 2345,
+      "sha256": "e9955e0367fe9320d44ef8b0ae67b692e823c95b2aad09488f39ab5166739f34"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/tasks/direct/wheelleg_flat/agents/ppo_cfg.py",
+      "bytes": 1280,
+      "sha256": "ef53cd1960fe05c2197546731ac4032d037e290164c7f7a6ae70696790486be0"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/tasks/direct/wheelleg_flat/commands.py",
+      "bytes": 5344,
+      "sha256": "1e9cc9909fbd2f7d262e4db79221342cca092e523f140c30de56cf2a60be32a8"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/tasks/direct/wheelleg_flat/control.py",
+      "bytes": 1601,
+      "sha256": "0c1bd5e97eda7732d0cc08e46c531db8d8c5205127bc67ce6b430ca8c36da09f"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/tasks/direct/wheelleg_flat/env.py",
+      "bytes": 56841,
+      "sha256": "c5bc64e4b64bbee5b117fbdf51492674513d6e2242be25aa8420b0690d133e20"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/tasks/direct/wheelleg_flat/env_cfg.py",
+      "bytes": 2704,
+      "sha256": "a79d3b92e8ec48c1b33fc4683b24fb87960e90ca249af56fad92898a5bd6800b"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/tasks/direct/wheelleg_flat/leg_acceleration.py",
+      "bytes": 10222,
+      "sha256": "760b271a9e46c2fa7c684d36db1f77e8b4d42cc1568901594b882fce70ab4205"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/tasks/direct/wheelleg_flat/leg_reversal.py",
+      "bytes": 12276,
+      "sha256": "3f1b85b1e8e59e09d7306fb4ea8db4bfa7b708e78b5baffa99bbad659d69f84a"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/tasks/direct/wheelleg_flat/observations.py",
+      "bytes": 5135,
+      "sha256": "d5be6ab9ad02edfcf3787f8adc8715fd58a009c19792969443f9b376745de22d"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/tasks/direct/wheelleg_flat/randomization.py",
+      "bytes": 19156,
+      "sha256": "92a1a41a0e225856ebfcd2998287d781aeb65685558873d42969fbb2e2ff1ce6"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/tasks/direct/wheelleg_flat/rewards.py",
+      "bytes": 6182,
+      "sha256": "6893cb691b06f77d3d8e8ae1869b9039487e175cff0b1764a6c5e7c49fc96194"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/tasks/direct/wheelleg_flat/state.py",
+      "bytes": 1632,
+      "sha256": "092ed41bcf1489292aaa6d33709bce2ff30b5013079d94a9d7895043f60e439e"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/tasks/direct/wheelleg_flat/terminations.py",
+      "bytes": 2842,
+      "sha256": "a490d26293ea3d56f41a0742e122ecb4b281daa7bec1e993e5eb58b637490c84"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/tasks/direct/wheelleg_flat/training_profiles.py",
+      "bytes": 10700,
+      "sha256": "9963269882422034c0275a14d5b253f184cc0b2a353d24fb60d50f02fae85061"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/training/__init__.py",
+      "bytes": 61,
+      "sha256": "83c4f7e5932d4b2d2f1f731f7324c6c72daeb1b2d46d646ed2a2ab803e61cc9c"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/training/checkpoint.py",
+      "bytes": 22128,
+      "sha256": "f36c061d3c0845ec8ccb349093fd70cdfd0951476a36ad9d24ca61f33111a218"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/training/dreamwaq_checkpoint.py",
+      "bytes": 32258,
+      "sha256": "38a124bedf816d3717d390c3b4db17e015552e0dbb922e2caf6d7c6c1cdb29ee"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/training/runtime.py",
+      "bytes": 2987,
+      "sha256": "d6f8392d5b2244903326a735298db76aca8a050d59a38c2d776abe0f13190392"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/wheelleg_dreamwaq/training/weights_initialization.py",
+      "bytes": 5114,
+      "sha256": "49a5c8f55f1ae7d40a9f89c5fca43cb410e2f029f0accd02a67436d8db44f1bb"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/multi_pose_bank.py",
+      "bytes": 10756,
+      "sha256": "81690a3d5cb3b053594e29316dac3325c4ce590e786a409ad8d9357787181e74"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/multi_pose_env.py",
+      "bytes": 18786,
+      "sha256": "52f02df121135b325a039cc5780eca80fef3c3be9aacabc27d4babee91203521"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/multi_pose_train.py",
+      "bytes": 16425,
+      "sha256": "c1da16c6832e77d4cbcd8537b9c82d1461690bb5dc068f36806a275065107174"
+    },
+    {
+      "path": "runtime/workspace/wheelleg_dreamwaq/training/recovery/randomized_multi_pose_env.py",
+      "bytes": 20651,
+      "sha256": "99c110bc93838696cf3e9af7601a9c09c699215e6347843a78e52730dd68dbf4"
+    },
+    {
+      "path": "poses/original.json",
+      "bytes": 9463,
+      "sha256": "c351292b09e974051e0e66f05eb9c79d418e2a0f5de88098ef2fa3096b6b6568"
+    },
+    {
+      "path": "poses/candidate_02.json",
+      "bytes": 18280,
+      "sha256": "2b4f5cca3d409311322ab6ad5e4f7431e3ca98cdfc58412de7ac641d17a9bcbc"
+    },
+    {
+      "path": "poses/candidate_03.json",
+      "bytes": 18275,
+      "sha256": "e578d34e2ce505a03b92c03e4d1d3c460cd10989bd933a8c251f16b8caa564a4"
+    },
+    {
+      "path": "poses/candidate_05.json",
+      "bytes": 18299,
+      "sha256": "a6728ff5fb25e5a283b9f9095b4b89f2720f38e2e5bc7cab0b231e03673e11c4"
+    },
+    {
+      "path": "poses/candidate_06.json",
+      "bytes": 18259,
+      "sha256": "afc344bedf01f2210398cf1defea607ea46d1c1beebeed30f0bf606f83a3fe77"
+    },
+    {
+      "path": "poses/candidate_10.json",
+      "bytes": 18265,
+      "sha256": "bfeadda8aabcd35050f3cc6aad2e8305d7c91d7609f582df100e5081c0e1ea4b"
+    },
+    {
+      "path": "poses/candidate_14.json",
+      "bytes": 18336,
+      "sha256": "e9e0a34b7885d9a0efbc62fdcb5462229641d3159824a4fb90f82f61c9b16e29"
+    },
+    {
+      "path": "poses/candidate_17.json",
+      "bytes": 18266,
+      "sha256": "ea1d5f63fd25db404b5b5763dd1437fe9b7e91887a57387928d5915251b22b36"
+    },
+    {
+      "path": "pose_evidence/summary.json",
+      "bytes": 88091,
+      "sha256": "41002515fb9c8968ce719693bac597e1f4d0fcb7d8cdbfb88d73d0b86984265c"
+    },
+    {
+      "path": "pose_evidence/verification.json",
+      "bytes": 1421,
+      "sha256": "a87e61e985c1cab9a58ae0b91877219be27528c3fbf50ff3b6b480c1fe1e9ab7"
+    },
+    {
+      "path": "pose_evidence/candidate_audit.json",
+      "bytes": 202724,
+      "sha256": "3f770d3618d586f26bbccfaeab2f99fa76212fcf965a2510caedba5a36b549cd"
+    },
+    {
+      "path": "source/model_1200.pt",
+      "bytes": 8348961,
+      "sha256": "957d43701d4cd85054655abb65b8e267a34af65cff07350239d7d8ed9314257e"
+    },
+    {
+      "path": "source/model_1200.json",
+      "bytes": 277,
+      "sha256": "67464b3d88025def15b9c0c2c5a696c9a538f20a95ebe3258abebe37ac6fd7d2"
+    },
+    {
+      "path": "pose_bank.json",
+      "bytes": 1739,
+      "sha256": "6f4df4cd9c07c435d3cd4c57bd49d2bb7b74c98f02faeda7a3efa6dd69cce5da"
+    },
+    {
+      "path": "training_config.json",
+      "bytes": 5861,
+      "sha256": "58815cae68114c3ded112a0431b1ec99280effb938ccee18a746099830140d34"
+    },
+    {
+      "path": "PLAN.md",
+      "bytes": 1150,
+      "sha256": "d0413460773d97bf6792ecbea67093bab87b79e0549585d54987a564091ef7bc"
+    },
+    {
+      "path": "prepare.py",
+      "bytes": 5915,
+      "sha256": "e14f2f9e356b5c8be2d5d6caae930789c5b377580c4e5a29649883f831c4caa4"
+    },
+    {
+      "path": "verify_inputs.py",
+      "bytes": 2797,
+      "sha256": "a95846b9801721f10103bf94c52202ee0e82fa0ab221bc654c01cba1d355ae88"
+    },
+    {
+      "path": "docs/2026-11-22-multi-pose-recovery.md",
+      "bytes": 4441,
+      "sha256": "0bc88bf4d95f84b9141a2a91b2ef8a502b8399dd65bf573902344c8f84d715f4"
+    },
+    {
+      "path": "docs/2026-11-22-same-direction-leg-poses.md",
+      "bytes": 3442,
+      "sha256": "98d3665e56a03ef0fabc391a1f6b1d6460d382132d664145c7a6463cf0edde2e"
+    },
+    {
+      "path": "docs/2026-11-22-multi-pose-inertial-randomization.md",
+      "bytes": 4514,
+      "sha256": "90bf7432208275739418f416148d68c4d6532cc385b2761431cbd5bd6125c47a"
+    }
+  ],
+  "num_envs": 4096,
+  "new_ppo_updates": 5000,
+  "world_model": false,
+  "initialization": {
+    "mode": "single_pose_warm_start",
+    "checkpoint_path": "E:\\wheel_leg_rl-main\\wheelleg_dreamwaq\\recovery\\artifacts\\multi-pose-randomized-5070ti-4096-5000-20261122\\source\\model_1200.pt",
+    "checkpoint_sha256": "957d43701d4cd85054655abb65b8e267a34af65cff07350239d7d8ed9314257e",
+    "source_updates": 1200
+  },
+  "pose_bank_sha256": "6f4df4cd9c07c435d3cd4c57bd49d2bb7b74c98f02faeda7a3efa6dd69cce5da",
+  "inertial_randomization": {
+    "schema_version": "MultiPoseInertialRandomizationV1",
+    "mass_scale_range": [
+      0.8,
+      1.2
+    ],
+    "mass_body_selection": "physical_bodies_exclude_dummy",
+    "base_com_offset_half_extent_fraction": 0.2,
+    "resample": "creation"
+  },
+  "single_pose_checkpoints_preserved": true,
+  "source_single_pose_updates": 1200
+}

@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "id": "original",
+      "success": true,
+      "frames": 77,
+      "orientation_error_deg": 0.0
+    },
+    {
+      "id": "candidate_02",
+      "success": false,
+      "frames": 200,
+      "orientation_error_deg": 3.078406428656184e-08
+    },
+    {
+      "id": "candidate_03",
+      "success": true,
+      "frames": 90,
+      "orientation_error_deg": 3.078406428656184e-08
+    },
+    {
+      "id": "candidate_05",
+      "success": true,
+      "frames": 56,
+      "orientation_error_deg": 3.078406428656184e-08
+    },
+    {
+      "id": "candidate_06",
+      "success": true,
+      "frames": 113,
+      "orientation_error_deg": 3.078406428656184e-08
+    },
+    {
+      "id": "candidate_10",
+      "success": false,
+      "frames": 200,
+      "orientation_error_deg": 3.078406428656184e-08
+    },
+    {
+      "id": "candidate_14",
+      "success": true,
+      "frames": 74,
+      "orientation_error_deg": 3.078406428656184e-08
+    },
+    {
+      "id": "candidate_17",
+      "success": true,
+      "frames": 88,
+      "orientation_error_deg": 3.078406428656184e-08
+    }
+  ],
+  "all_videos_fully_decoded": true,
+  "terminal_autoreset_frame_excluded": true,
+  "last_terminal_action_frame_included": false,
+  "video_last_frame_lead_upper_bound_s": 0.04,
+  "all_successful_episodes_hold_all_conditions_for_50_steps": true
+}

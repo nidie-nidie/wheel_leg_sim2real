@@ -1,0 +1,9 @@
+{
+  "file": "checkpoint_001000.pt",
+  "bytes": 10223923,
+  "sha256": "df574e28a337664070f3799395b4a6ade83c75ce9a57cc01b91369919d68339a",
+  "updates": 1000,
+  "arm": "fudan",
+  "identity_sha256": "a99653acd3e62519de377157b61044ec5139421d25b33e500fa0a88045c8a6bd",
+  "model_sha256": "663280eccc54e057e1d02d95b4e73f5c56e2c37221be81aa79ea219cbad6fb0f"
+}

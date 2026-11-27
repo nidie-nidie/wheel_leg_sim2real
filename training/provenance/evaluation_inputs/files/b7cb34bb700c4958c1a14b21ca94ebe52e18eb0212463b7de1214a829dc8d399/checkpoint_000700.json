@@ -1,0 +1,24 @@
+{
+  "schema": "UniversityRecoveryCheckpointRecordV2",
+  "task_version": "university_recovery.v2",
+  "physics_contract": {
+    "schema": "UniversityMechanismPhysicsContractV2",
+    "scope": "scut_recovery",
+    "solver_type": 1,
+    "solver": "TGS",
+    "physics_dt": 0.005,
+    "control_dt": 0.02,
+    "position_iterations": 96,
+    "velocity_iterations": 4,
+    "loop_threshold_m": 0.005,
+    "loop_failure": "isolate_environment_and_fail_episode",
+    "learning_invalid_on_loop": true
+  },
+  "file": "checkpoint_000700.pt",
+  "bytes": 18352627,
+  "sha256": "e0da4f23753f3a8e6dfae87ed15a242affeed8d1f14e9a034d4c872030f0214b",
+  "updates": 700,
+  "arm": "scut",
+  "identity_sha256": "9e27dd78e0d75bed8b9fc1abc491ba39c8e493ff637636fb427c78a5f259ade2",
+  "model_sha256": "57dcf9c24eaea325ad312bc3a3cbcb9a856931d7533d70206e7d5aceae7fef13"
+}

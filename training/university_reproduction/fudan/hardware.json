@@ -1,0 +1,74 @@
+{
+  "schema": "fudan-own-serial-hardware-v1",
+  "joint_names": [
+    "jIO",
+    "jOP",
+    "jwheel_left",
+    "jAG",
+    "jGH",
+    "jwheel_right"
+  ],
+  "default_q_rad": [
+    0.177762970328331,
+    -0.2137187272310257,
+    4.211763381958008,
+    0.031998418271541595,
+    0.6061705350875854,
+    5.105642318725586
+  ],
+  "stiffness_nm_rad": [
+    19.902319902319903,
+    19.902319902319903,
+    0.0,
+    19.902319902319903,
+    19.902319902319903,
+    0.0
+  ],
+  "damping_nm_s_rad": [
+    0.5995115995115995,
+    0.5995115995115995,
+    0.5995115995115995,
+    0.5995115995115995,
+    0.5995115995115995,
+    0.5995115995115995
+  ],
+  "effort_limit_nm": [
+    18.0,
+    18.0,
+    2.42,
+    18.0,
+    18.0,
+    2.42
+  ],
+  "lower_limit_rad": [
+    null,
+    -1.6144295580947547,
+    null,
+    null,
+    -0.05235987755982989,
+    null
+  ],
+  "upper_limit_rad": [
+    null,
+    0.05235987755982989,
+    null,
+    null,
+    1.6144295580947547,
+    null
+  ],
+  "initial_root_position_m": [
+    0.02288818359375,
+    -0.3232234716415405,
+    0.08654256165027618
+  ],
+  "initial_root_quaternion_wxyz": [
+    0.9979648058060174,
+    -0.039168922958632904,
+    -0.04882016728365311,
+    -0.012191518084912813
+  ],
+  "serial_asset_sha256": "9db437adb60478d81e9453e71be3cf3a246e5ef9a9295481ff05684cc616721b",
+  "geometry_identity": "cc2530a0b336fc9a02d5a66936114aaf1b8bace736b9fc34dd7100e433bdf28f",
+  "coordinate_verified_in_simulation": false,
+  "hardware_calibration_verified": false
+}

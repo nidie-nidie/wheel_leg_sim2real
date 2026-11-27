@@ -1,0 +1,243 @@
+[
+  {
+    "name": "help_walking",
+    "command": [
+      "E:\\wheel_leg_rl-main\\dreamwaq_supermimic_official\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "university_reproduction.common.run",
+      "--help"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "help_recovery",
+    "command": [
+      "E:\\wheel_leg_rl-main\\wheelleg_dreamwaq\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "university_reproduction.recovery.run",
+      "--help"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "help_evaluation",
+    "command": [
+      "E:\\wheel_leg_rl-main\\wheelleg_dreamwaq\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "university_reproduction.evaluation.run",
+      "--help"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "help_sources",
+    "command": [
+      "E:\\wheel_leg_rl-main\\wheelleg_dreamwaq\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "university_reproduction.evaluation.sources",
+      "--help"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "help_mujoco",
+    "command": [
+      "E:\\wheel_leg_rl-main\\wheelleg_dreamwaq\\sim2sim\\mujoco\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "mujoco_sim2sim.run",
+      "--help"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "help_closed_replay",
+    "command": [
+      "E:\\wheel_leg_rl-main\\wheelleg_dreamwaq\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "fudan_closed_chain_replay.run",
+      "--help"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "help_export",
+    "command": [
+      "E:\\wheel_leg_rl-main\\sim2real_h723\\.venv\\Scripts\\python.exe",
+      "-B",
+      "tools/export_firmware.py",
+      "--help"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "prepare_walking",
+    "command": [
+      "E:\\wheel_leg_rl-main\\dreamwaq_supermimic_official\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "university_reproduction.common.run",
+      "--prepare",
+      "--output",
+      "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\results\\release_checks_final_d\\walking_configs",
+      "--num-envs",
+      "8192",
+      "--updates",
+      "1000",
+      "--seed",
+      "42",
+      "--save-interval",
+      "25"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "prepare_recovery",
+    "command": [
+      "E:\\wheel_leg_rl-main\\wheelleg_dreamwaq\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "university_reproduction.recovery.run",
+      "--prepare",
+      "--output",
+      "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\results\\release_checks_final_d\\recovery_configs",
+      "--num-envs",
+      "8192",
+      "--updates",
+      "1000",
+      "--seed",
+      "42",
+      "--save-interval",
+      "25"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "inspect_four_configs",
+    "command": [
+      "E:\\wheel_leg_rl-main\\dreamwaq_supermimic_official\\.venv\\Scripts\\python.exe",
+      "-B",
+      "tools/inspect_configs.py",
+      "--walking",
+      "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\results\\release_checks_final_d\\walking_configs",
+      "--recovery",
+      "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\results\\release_checks_final_d\\recovery_configs"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "verify_four_sources",
+    "command": [
+      "E:\\wheel_leg_rl-main\\wheelleg_dreamwaq\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "university_reproduction.evaluation.sources",
+      "--output",
+      "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\results\\release_checks_final_d\\sources.json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "prepare_eval_fudan_walking",
+    "command": [
+      "E:\\wheel_leg_rl-main\\wheelleg_dreamwaq\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "university_reproduction.evaluation.run",
+      "--prepare-only",
+      "--case",
+      "fudan_walking",
+      "--num-envs",
+      "8",
+      "--no-video",
+      "--output",
+      "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\results\\release_checks_final_d\\eval_fudan_walking"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "prepare_eval_scut_walking_pgs",
+    "command": [
+      "E:\\wheel_leg_rl-main\\wheelleg_dreamwaq\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "university_reproduction.evaluation.run",
+      "--prepare-only",
+      "--case",
+      "scut_walking_pgs",
+      "--num-envs",
+      "8",
+      "--no-video",
+      "--output",
+      "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\results\\release_checks_final_d\\eval_scut_walking_pgs"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "prepare_eval_fudan_recovery",
+    "command": [
+      "E:\\wheel_leg_rl-main\\wheelleg_dreamwaq\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "university_reproduction.evaluation.run",
+      "--prepare-only",
+      "--case",
+      "fudan_recovery",
+      "--num-envs",
+      "8",
+      "--no-video",
+      "--output",
+      "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\results\\release_checks_final_d\\eval_fudan_recovery"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "prepare_eval_scut_recovery_tgs",
+    "command": [
+      "E:\\wheel_leg_rl-main\\wheelleg_dreamwaq\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "university_reproduction.evaluation.run",
+      "--prepare-only",
+      "--case",
+      "scut_recovery_tgs",
+      "--num-envs",
+      "8",
+      "--no-video",
+      "--output",
+      "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\results\\release_checks_final_d\\eval_scut_recovery_tgs"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "prepare_mujoco",
+    "command": [
+      "E:\\wheel_leg_rl-main\\wheelleg_dreamwaq\\sim2sim\\mujoco\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "mujoco_sim2sim.run",
+      "--prepare-only",
+      "--output",
+      "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\results\\release_checks_final_d\\mujoco_plan"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "prepare_closed_replay",
+    "command": [
+      "E:\\wheel_leg_rl-main\\wheelleg_dreamwaq\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "fudan_closed_chain_replay.run",
+      "--prepare-only",
+      "--output",
+      "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\results\\release_checks_final_d\\closed_plan"
+    ],
+    "exit_code": 0
+  }
+]

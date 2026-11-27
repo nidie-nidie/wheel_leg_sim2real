@@ -1,0 +1,35 @@
+{
+  "schema": "UniversityRecoveryPreparationV2",
+  "task_version": "university_recovery.v2",
+  "formal_training_started": false,
+  "arms": {
+    "fudan": {
+      "train": {
+        "path": "configs/published_recovery/fudan/train_config.json",
+        "sha256": "6054a6748d5267ff16e96058d9023f0c3ae6ad83515550f23310e459a7980208"
+      },
+      "preflight": {
+        "path": "configs/published_recovery/fudan/preflight_config.json",
+        "sha256": "622639bc370ed0bf823101b43a1f060fcdbfcfc308998b5fbd6b6ef85282bd04"
+      },
+      "capacity": {
+        "path": "configs/published_recovery/fudan/capacity_config.json",
+        "sha256": "18693eef194b6aa337ced5f90138a6d88bd061982e3631861e9a9d21157d02e4"
+      }
+    },
+    "scut": {
+      "train": {
+        "path": "configs/published_recovery/scut/train_config.json",
+        "sha256": "ce527e46285e187350cae7773822263c0f0958e14030c6a55a0f70a0d0dfbb43"
+      },
+      "preflight": {
+        "path": "configs/published_recovery/scut/preflight_config.json",
+        "sha256": "34e79c1b10d16f3f3164d60943e87c9d32b6cdcd84fe915cc614628476241306"
+      },
+      "capacity": {
+        "path": "configs/published_recovery/scut/capacity_config.json",
+        "sha256": "942778c38711b99f68595228b3a8ea8f60453a8c7a94e1794a6e1cf1e4ca2868"
+      }
+    }
+  }
+}

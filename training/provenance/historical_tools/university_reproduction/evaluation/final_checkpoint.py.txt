@@ -1,0 +1,135 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import shutil
+
+import numpy as np
+import psutil
+import torch
+
+from policy_switching.contracts import write_json
+from .sources import IDENTITIES, RECOVERY, _FrozenPolicy, _equal, _finite, _load_checkpoint, _read, _record
+
+
+DESTINATION = Path("R:/wheel_leg_rl_runs/scut_recovery_final_source_20261126_a")
+
+
+def package():
+    root = RECOVERY["scut"]
+    if DESTINATION.exists():
+        raise FileExistsError(DESTINATION)
+    if psutil.pid_exists(21308) or psutil.pid_exists(43268):
+        raise RuntimeError("独立最终来源验证须等待训练进程退出")
+    if (root / "completion.json").exists():
+        raise ValueError("此入口仅处理明确的导出跨设备比较失败")
+    failure_path = root / "failure.json"
+    failure = _read(failure_path)
+    _equal((failure["error"], failure["message"]),
+           ("ValueError", "起身Actor导出回读误差超过1e-6"), "原导出失败类型")
+    manifest_path = root / "manifest.json"
+    manifest = _read(manifest_path)
+    config = manifest["config"]
+    _equal((config["identity_sha256"], config["arm"], config["num_envs"], config["seed"], config["updates"]),
+           (IDENTITIES["scut", "recovery"], "scut", 8192, 42, 1000), "本次最终来源身份")
+    metrics_path = root / "learner/updates.jsonl"
+    rows = [json.loads(line) for line in metrics_path.read_text(encoding="utf-8").splitlines()]
+    _equal([row["completed_updates"] for row in rows], list(range(1, 1001)), "完整更新记录")
+    _finite(rows)
+    checkpoint_records = []
+    for update in range(25, 1001, 25):
+        path = root / f"checkpoint_{update:06d}.pt"
+        actual, sidecar = _record(path), _read(path.with_suffix(".json"))
+        _equal((actual["bytes"], actual["sha256"], sidecar["updates"], sidecar["identity_sha256"]),
+               (sidecar["bytes"], sidecar["sha256"], update, config["identity_sha256"]), "周期检查点")
+        checkpoint_records.append(sidecar)
+    checkpoint = root / "checkpoint_001000.pt"
+    payload = _load_checkpoint(checkpoint)
+    _equal((payload["schema"], payload["identity_sha256"], payload["runner"]["completed_updates"]),
+           ("UniversityRecoveryCheckpointV2", config["identity_sha256"], 1000), "最终payload")
+    runner, state = payload["runner"], payload["runner"]["environment_state"]
+    totals = runner["guarded_learning"]["totals"]
+    _equal((totals["learning_total_count"],
+            totals["learning_valid_count"] + totals["learning_excluded_count"],
+            totals["learning_excluded_count"]),
+           (196608000, 196608000, state["physics_statistics"]["learning_invalid_transitions"]), "学习转移总量")
+    _equal(rows[-1]["losses"]["learning_cumulative_total_count"], 196608000, "指标转移总量")
+    _equal(state["common_step_counter"], 24000, "控制步计数")
+    history_all = state["history"].contiguous()
+    if history_all.shape != (8192, 110) or history_all.dtype != torch.float32:
+        raise ValueError("最终检查点真实历史形状不同")
+    model = _FrozenPolicy("recovery").eval().requires_grad_(False)
+    model.load_state_dict(runner["model_state_dict"], strict=True)
+    original_actor = root / "export/actor.pt"
+    script = torch.jit.load(str(original_actor), map_location="cpu").eval()
+    _equal(set(model.actor.state_dict()), set(script.state_dict()), "原导出参数键")
+    if any(not torch.equal(value, script.state_dict()[key]) for key, value in model.actor.state_dict().items()):
+        raise ValueError("原导出Actor与最终检查点权重不完全相同")
+    # 同设备回读验收与跨设备浮点差异分别记录。
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    comparisons = {}
+    for count in (64, 8192):
+        inputs = history_all[:count]
+        with torch.inference_mode():
+            cpu_expected = model.actor(inputs)
+            cpu_actual = script(inputs)
+            gpu_model = model.actor.to("cuda:0")
+            gpu_script = torch.jit.load(str(original_actor), map_location="cuda:0").eval()
+            gpu_expected = gpu_model(inputs.cuda()).cpu()
+            gpu_actual = gpu_script(inputs.cuda()).cpu()
+            model.actor.cpu()
+        checks = {"cpu_reload_max_abs": float((cpu_expected - cpu_actual).abs().max()),
+                  "cuda_reload_max_abs": float((gpu_expected - gpu_actual).abs().max()),
+                  "cpu_cuda_max_abs": float((cpu_expected - gpu_expected).abs().max())}
+        _finite(checks)
+        if max(checks["cpu_reload_max_abs"], checks["cuda_reload_max_abs"]) > 1e-6:
+            raise ValueError("同设备最终检查点与原Actor回读差异超过1e-6")
+        comparisons[str(count)] = checks
+    DESTINATION.mkdir(parents=True)
+    export = DESTINATION / "export"
+    export.mkdir()
+    shutil.copy2(original_actor, export / "actor.pt")
+    _equal(_record(original_actor)["sha256"], _record(export / "actor.pt")["sha256"], "原Actor副本")
+    np.save(export / "history.npy", history_all[:64].numpy(), allow_pickle=False)
+    metadata_path = root / "environment/service_metadata.json"
+    metadata = _read(metadata_path)
+    deployment = {"schema": "UniversityRecoveryIndependentExportV1", "arm": "scut",
+        "identity_sha256": config["identity_sha256"], "physics_contract": config["physics_contract"],
+        "input_dim": 110, "output_dim": 6, "critic_required": False, "world_model_required": False,
+        "action_contract": metadata["action_contract"], "observation_contract": config["legacy"]["contract"],
+        "history_source": "final_checkpoint_environment_state_real_PhysX_history_first64",
+        "checkpoint": _record(checkpoint), "actor_sha256": _record(export / "actor.pt")["sha256"],
+        "history_sha256": _record(export / "history.npy")["sha256"],
+        "validation_samples": 64, "full_validation_samples": 8192,
+        "parameters_exact_equal": True, "same_device_limit": 1e-6,
+        "comparisons": comparisons, "cross_device_gate_passed": False, "hardware_verified": False}
+    write_json(export / "deployment.json", deployment)
+    files = [manifest_path, metadata_path, checkpoint, checkpoint.with_suffix(".json"),
+             failure_path, metrics_path, original_actor,
+             export / "actor.pt", export / "history.npy", export / "deployment.json"]
+    files.extend(path for update in range(25, 1001, 25)
+                 for path in (root / f"checkpoint_{update:06d}.pt", root / f"checkpoint_{update:06d}.json"))
+    sealed = []
+    for path in sorted(set(files)):
+        record = _record(path)
+        sealed.append({**record, "path": str(path.resolve())})
+    evidence = {"schema": "UniversityRecoveryFinalSourceEvidenceV1", "completed": True,
+        "training_updates_complete": True, "training_completion_present": False,
+        "original_export_gate_passed": False, "same_device_export_verified": True,
+        "task_version": "university_recovery.v2", "physics_contract": config["physics_contract"],
+        "arm": "scut", "identity_sha256": config["identity_sha256"], "num_envs": 8192,
+        "mode": "train", "start_updates": 0, "new_updates": 1000, "completed_updates": 1000,
+        "real_transitions": 196608000, "finite_losses": True, "formal_training_started": True,
+        "checkpoints": checkpoint_records, "learning_statistics": totals,
+        "physics_statistics": state["physics_statistics"], "logging": rows[-1]["logging"],
+        "original_failure": failure, "export_directory": str(export), "export": deployment,
+        "action_contract": metadata["action_contract"], "files": sealed,
+        "quality_acceptance": False, "training_modified": False, "new_Isaac_started": False}
+    write_json(DESTINATION / "source_evidence.json", evidence)
+    print(json.dumps({"completed": True, "training_updates_complete": True,
+                      "original_export_gate_passed": False, "comparisons": comparisons}))
+
+
+if __name__ == "__main__":
+    package()

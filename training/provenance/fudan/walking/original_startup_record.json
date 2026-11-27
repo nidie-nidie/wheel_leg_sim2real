@@ -1,0 +1,28 @@
+{
+  "commands": {
+    "physics": [
+      "E:\\wheel_leg_rl-main\\wheelleg_dreamwaq\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "university_reproduction.common.service",
+      "--config",
+      "E:\\wheel_leg_rl-main\\university_reproduction\\runs\\sequence_configs_20261124\\walking\\fudan\\train_config.json",
+      "--run-dir",
+      "R:\\wheel_leg_rl_runs\\university_comparison_20261124_4x1000\\training\\01_fudan_walking\\physics",
+      "--headless"
+    ],
+    "learner": [
+      "E:\\wheel_leg_rl-main\\dreamwaq_supermimic_official\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "university_reproduction.common.learner",
+      "--config",
+      "E:\\wheel_leg_rl-main\\university_reproduction\\runs\\sequence_configs_20261124\\walking\\fudan\\train_config.json",
+      "--run-dir",
+      "R:\\wheel_leg_rl_runs\\university_comparison_20261124_4x1000\\training\\01_fudan_walking\\learner"
+    ]
+  },
+  "physics_pid": 18648,
+  "learner_pid": 36204,
+  "run_kind": "train"
+}

@@ -1,0 +1,5 @@
+{
+  "physics_python": "wheelleg_dreamwaq/.venv/Scripts/python.exe",
+  "learner_python": "dreamwaq_supermimic_official/.venv/Scripts/python.exe",
+  "mujoco_python": "wheelleg_dreamwaq/sim2sim/mujoco/.venv/Scripts/python.exe"
+}

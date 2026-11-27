@@ -1,0 +1,17 @@
+{
+  "completed": true,
+  "arm": "fudan",
+  "source_case": {
+    "path": "R:\\wheel_leg_rl_runs\\four_policy_evaluation_20261126_b\\fudan_switch\\case.json",
+    "sha256": "367e31b163eabf946f75726e8bfb1ab8db74c1db5a3eb87e5bc28f61d454cced"
+  },
+  "maximum_bounds_difference_m": 0.0,
+  "geometry": {
+    "path": "E:\\wheel_leg_rl-main\\outputs\\mujoco_geometry_20261126\\fudan\\geometry.npz",
+    "sha256": "d431feb50a3def6b0d5fff725e2b037e0f67d22252fcfea824f730b3b0ab288a"
+  },
+  "identity": {
+    "path": "E:\\wheel_leg_rl-main\\outputs\\mujoco_geometry_20261126\\fudan\\geometry_identity.json",
+    "sha256": "d29401d9326d45b8c392a5553236b7bad766f04b0c9b847e3c3f489e21f884fc"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "fudan-cpu-numeric-verification-v1",
+  "passed": true,
+  "upstream_sha256": "e29ac5c3012471583dbe48ae6642e3be4fc088ecb23fa05bd931a1c4cbc7d6fb",
+  "recording_path": "E:\\wheel_leg_rl-main\\outputs\\linkage_trials_20261124\\physics_c\\standing_hold_initial\\A_revolute.pt",
+  "recording_sha256": "9ace9e182ee2221726966b5dd96d2a59b46d2a72af36a709e6480d35a4fe6d8d",
+  "real_recorded_states": 512,
+  "reward_max_abs_errors": {
+    "tracking_lin_vel": 0.0,
+    "tracking_lin_vel_enhance": 0.0,
+    "tracking_ang_vel": 0.0,
+    "tracking_ang_vel_enhance": 0.0,
+    "base_height": 0.0,
+    "nominal_state": 0.0,
+    "lin_vel_z": 0.0,
+    "ang_vel_xy": 0.0,
+    "orientation": 0.0,
+    "dof_vel": 0.0,
+    "dof_acc": 0.0,
+    "torques": 0.0,
+    "action_rate": 0.0,
+    "action_smooth": 0.0,
+    "collision": 0.0,
+    "dof_pos_limits": 0.0
+  },
+  "observation_shape": [
+    512,
+    25
+  ],
+  "history_shape": [
+    512,
+    125
+  ],
+  "privileged_shape": [
+    512,
+    141
+  ],
+  "actor_shape": [
+    512,
+    6
+  ],
+  "ppo_encoder_parameter_groups_disjoint": true,
+  "optimizer_steps": 0,
+  "periodic_velocity_matches_original": true,
+  "unbounded_limits_preserved": true,
+  "export_roundtrip_max_error": 0.0,
+  "physical_backend_verified": false,
+  "training_started": false
+}

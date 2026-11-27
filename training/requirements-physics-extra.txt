@@ -1,0 +1,10 @@
+numpy==1.26.0
+pyzmq==27.3.0
+msgpack==1.2.4
+psutil==5.9.8
+scipy==1.15.3
+imageio==2.37.0
+imageio-ffmpeg==0.6.0
+PyYAML==6.0.2
+pillow==11.3.0
+

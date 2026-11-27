@@ -1,0 +1,227 @@
+{
+  "schema": "UniversityRecoveryIndependentExportV1",
+  "arm": "scut",
+  "identity_sha256": "9e27dd78e0d75bed8b9fc1abc491ba39c8e493ff637636fb427c78a5f259ade2",
+  "physics_contract": {
+    "schema": "UniversityMechanismPhysicsContractV2",
+    "scope": "scut_recovery",
+    "solver_type": 1,
+    "solver": "TGS",
+    "physics_dt": 0.005,
+    "control_dt": 0.02,
+    "position_iterations": 96,
+    "velocity_iterations": 4,
+    "loop_threshold_m": 0.005,
+    "loop_failure": "isolate_environment_and_fail_episode",
+    "learning_invalid_on_loop": true
+  },
+  "input_dim": 110,
+  "output_dim": 6,
+  "critic_required": false,
+  "world_model_required": false,
+  "action_contract": {
+    "action_reference_rad": [
+      0.33367156982421875,
+      -0.33366918563842773,
+      0.33367112278938293,
+      -0.33366817235946655
+    ],
+    "action_schema": {
+      "joint_names": [
+        "jIO",
+        "jIJ",
+        "jAG",
+        "jAB",
+        "jwheel_left",
+        "jwheel_right"
+      ],
+      "reference_rad": [
+        0.33367156982421875,
+        -0.33366918563842773,
+        0.33367112278938293,
+        -0.33366817235946655
+      ],
+      "scales": [
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        25.0,
+        25.0
+      ],
+      "target_types": [
+        "position_rad",
+        "position_rad",
+        "position_rad",
+        "position_rad",
+        "velocity_rad_s",
+        "velocity_rad_s"
+      ],
+      "version": "UniversityRecoveryActionV1/scut"
+    },
+    "asset_sha256": "fcf2e691235288433075686126184dd97700c159a7e08e534e4159b9ceeba255",
+    "axis_names": [
+      "jIO",
+      "jIJ",
+      "jAG",
+      "jAB",
+      "jwheel_left",
+      "jwheel_right"
+    ],
+    "hardware_verified": false,
+    "jacobian_transpose_actuation": false,
+    "leg_action_scale_rad": 0.35,
+    "nominal_inverse_initialization_only": true,
+    "nominal_reference_source": "legacy_recovery_REFERENCE",
+    "observation_axis_names": [
+      "jIO",
+      "jOP",
+      "jAG",
+      "jGH",
+      "jwheel_left",
+      "jwheel_right"
+    ],
+    "observation_reference_rad": [
+      0.33367156982421875,
+      -0.3715003728866577,
+      0.33367112278938293,
+      0.37148618698120117
+    ],
+    "pace_binding": {
+      "jAB": "jAB",
+      "jAG": "jAG",
+      "jIJ": "jIJ",
+      "jIO": "jIO",
+      "jwheel_left": "jwheel_left",
+      "jwheel_right": "jwheel_right"
+    },
+    "pace_channel_roles": [
+      "jIO",
+      "jIJ",
+      "jAG",
+      "jAB",
+      "jwheel_left",
+      "jwheel_right"
+    ],
+    "raw_action_clipped": false,
+    "serial_actuator_equivalent_approximation": false,
+    "target_types": [
+      "position_rad",
+      "position_rad",
+      "position_rad",
+      "position_rad",
+      "velocity_rad_s",
+      "velocity_rad_s"
+    ],
+    "task": "eight_pose_recovery",
+    "virtual_target_inverse": false,
+    "wheel_action_scale_rad_s": 25.0,
+    "wheel_signs": [
+      1.0,
+      -1.0
+    ]
+  },
+  "observation_contract": {
+    "activation": "elu",
+    "actor_frame_dim": 22,
+    "actor_hidden_dims": [
+      256,
+      128,
+      64
+    ],
+    "actor_input_dim": 110,
+    "angular_sigma_rad_s": 0.5,
+    "angular_velocity_clip": 5.0,
+    "angular_velocity_scale": 0.25,
+    "applied_torque_clip": 5.0,
+    "applied_torque_scale": 0.05,
+    "base_height_clip": 5.0,
+    "control_dt_s": 0.02,
+    "critic_hidden_dims": [
+      256,
+      128,
+      64
+    ],
+    "critic_input_dim": 34,
+    "effort_limits": [
+      18.0,
+      18.0,
+      18.0,
+      18.0,
+      2.42,
+      2.42
+    ],
+    "failure_reward": -10.0,
+    "gamma": 0.99,
+    "height_command_span": 0.04,
+    "height_sigma_m": 0.04,
+    "height_target_m": 0.2,
+    "height_weight": 1.0,
+    "history_layout": "frame_major",
+    "history_length": 5,
+    "isaac_decimation": 4,
+    "isaac_physics_dt_s": 0.005,
+    "joint_velocity_clip": 5.0,
+    "joint_velocity_scale": 0.05,
+    "leg_action_scale": 0.35,
+    "leg_kd": 0.5995115995115995,
+    "leg_kp": 19.902319902319903,
+    "leg_position_clip": 1.5,
+    "leg_position_scale": 1.0,
+    "leg_smooth_weight": 0.01,
+    "max_loop_error_m": 0.005,
+    "max_recovery_steps": 400,
+    "mujoco_decimation": 20,
+    "mujoco_physics_dt_s": 0.001,
+    "nominal_base_height": 0.2,
+    "pose_sigma_rad": 0.2,
+    "potential_weight": 2.0,
+    "preserve_raw_previous_action": true,
+    "projected_gravity_clip": 1.0,
+    "q_nominal": [
+      0.33367157,
+      -0.37150037,
+      0.33367112,
+      0.37148619
+    ],
+    "reward_gate_tilt_rad": 0.5,
+    "root_linear_velocity_clip": 6.0,
+    "root_linear_velocity_scale": 2.0,
+    "schema_version": "SinglePoseRecoveryPhysicsV1",
+    "stable_weight": 1.0,
+    "success_reward": 10.0,
+    "time_weight": 0.1,
+    "torque_weight": 0.002,
+    "upright_weight": 2.0,
+    "wheel_action_scale": 25.0,
+    "wheel_kd": 0.0,
+    "wheel_sigma_rad_s": 2.0,
+    "wheel_smooth_weight": 0.01
+  },
+  "history_source": "final_checkpoint_environment_state_real_PhysX_history_first64",
+  "checkpoint": {
+    "path": "R:\\wheel_leg_rl_runs\\university_comparison_20261125_scut_tgs_reset_a\\train\\checkpoint_001000.pt",
+    "bytes": 18352627,
+    "sha256": "0893242eecd989c5e8d5b44dad1ce58edcc1e37cc2200fdf59cf051f57edbbab"
+  },
+  "actor_sha256": "197e62cd44d84afbc56851b17742b8eceb4913e35c143e0c9809a14e6f5a1edb",
+  "history_sha256": "60a648c6590ad739df6cfa5626706fd09120ea10218a40e62480a9f9e8c364f3",
+  "validation_samples": 64,
+  "full_validation_samples": 8192,
+  "parameters_exact_equal": true,
+  "same_device_limit": 1e-06,
+  "comparisons": {
+    "64": {
+      "cpu_reload_max_abs": 0.0,
+      "cuda_reload_max_abs": 0.0,
+      "cpu_cuda_max_abs": 1.1920928955078125e-06
+    },
+    "8192": {
+      "cpu_reload_max_abs": 0.0,
+      "cuda_reload_max_abs": 0.0,
+      "cpu_cuda_max_abs": 1.430511474609375e-06
+    }
+  },
+  "cross_device_gate_passed": false,
+  "hardware_verified": false
+}

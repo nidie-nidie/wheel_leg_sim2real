@@ -1,0 +1,73 @@
+{
+  "schema": "PublishedTrainingExportVerificationV1",
+  "models": [
+    {
+      "family": "fudan",
+      "task": "walking",
+      "exact_real_history": true,
+      "exact_checkpoint_actions": true,
+      "onnx_max_error": {
+        "frozen": 7.152557373046875e-07,
+        "request": 7.152557373046875e-07
+      },
+      "wrong_observation_axes_rejected": "评测来源观测轴不一致"
+    },
+    {
+      "family": "fudan",
+      "task": "recovery",
+      "exact_real_history": true,
+      "exact_checkpoint_actions": true,
+      "onnx_max_error": {
+        "frozen": 7.152557373046875e-07,
+        "request": 7.152557373046875e-07
+      },
+      "wrong_observation_axes_rejected": "评测来源观测轴不一致"
+    },
+    {
+      "family": "scut",
+      "task": "walking",
+      "exact_real_history": true,
+      "exact_checkpoint_actions": true,
+      "onnx_max_error": {
+        "frozen": 1.6689300537109375e-06,
+        "request": 1.6689300537109375e-06
+      },
+      "wrong_observation_axes_rejected": "评测来源观测轴不一致"
+    },
+    {
+      "family": "scut",
+      "task": "recovery",
+      "exact_real_history": true,
+      "exact_checkpoint_actions": true,
+      "onnx_max_error": {
+        "frozen": 9.5367431640625e-07,
+        "request": 9.5367431640625e-07
+      },
+      "wrong_observation_axes_rejected": "评测来源观测轴不一致"
+    }
+  ],
+  "strict_exporter_only_root_changed": true,
+  "real_relocated_export_exit": 0,
+  "relocated_command": [
+    "E:\\wheel_leg_rl-main\\sim2real_h723\\.venv\\Scripts\\python.exe",
+    "E:\\wheel_leg_rl-main\\outputs\\training_publication_20261127\\export_verification_final_a\\relocated\\training\\tools\\export_firmware.py",
+    "--sources",
+    "E:\\wheel_leg_rl-main\\outputs\\training_publication_20261127\\export_verification_final_a\\relocated\\training\\provenance\\export_inputs\\sources.json",
+    "--path-map",
+    "E:\\wheel_leg_rl-main\\outputs\\training_publication_20261127\\export_verification_final_a\\relocated\\training\\provenance\\export_inputs\\artifact_locations.json",
+    "--output",
+    "E:\\wheel_leg_rl-main\\outputs\\training_publication_20261127\\export_verification_final_a\\relocated_export"
+  ],
+  "relocated_export": {
+    "path": "E:\\wheel_leg_rl-main\\outputs\\training_publication_20261127\\export_verification_final_a\\relocated_export\\training_export.json",
+    "bytes": 27125,
+    "sha256": "f57dd5a14b64b6da0a26c649870ff00abbac1e76a056b50ecd9673209606461e"
+  },
+  "external_checkpoint_consumed": false,
+  "hardware_verified": false,
+  "implementation": {
+    "path": "E:\\wheel_leg_rl-main\\outputs\\training_publication_20261127\\verify_training_export.py",
+    "bytes": 6420,
+    "sha256": "cd0c69eb0d0ef07e80a7b37bb3cc23bbb1c07bfaf4a697e0642c76d21454e79a"
+  }
+}

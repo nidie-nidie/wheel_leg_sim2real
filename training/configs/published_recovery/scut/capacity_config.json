@@ -1,0 +1,234 @@
+{
+  "schema": "UniversityRecoveryConfigV2",
+  "arm": "scut",
+  "num_envs": 8192,
+  "seed": 42,
+  "updates": 1,
+  "run_kind": "capacity",
+  "legacy": {
+    "actuator_profile": "actual_mit_velocity_20261124",
+    "asset_path": "E:\\wheel_leg_rl-main\\dreamwaq_supermimic_official\\assets\\limited_mass_robot.usda",
+    "asset_profile": "joint_limits_mass_20261119.v1",
+    "contract": {
+      "activation": "elu",
+      "actor_frame_dim": 22,
+      "actor_hidden_dims": [
+        256,
+        128,
+        64
+      ],
+      "actor_input_dim": 110,
+      "angular_sigma_rad_s": 0.5,
+      "angular_velocity_clip": 5.0,
+      "angular_velocity_scale": 0.25,
+      "applied_torque_clip": 5.0,
+      "applied_torque_scale": 0.05,
+      "base_height_clip": 5.0,
+      "control_dt_s": 0.02,
+      "critic_hidden_dims": [
+        256,
+        128,
+        64
+      ],
+      "critic_input_dim": 34,
+      "effort_limits": [
+        18.0,
+        18.0,
+        18.0,
+        18.0,
+        2.42,
+        2.42
+      ],
+      "failure_reward": -10.0,
+      "gamma": 0.99,
+      "height_command_span": 0.04,
+      "height_sigma_m": 0.04,
+      "height_target_m": 0.2,
+      "height_weight": 1.0,
+      "history_layout": "frame_major",
+      "history_length": 5,
+      "isaac_decimation": 4,
+      "isaac_physics_dt_s": 0.005,
+      "joint_velocity_clip": 5.0,
+      "joint_velocity_scale": 0.05,
+      "leg_action_scale": 0.35,
+      "leg_kd": 0.5995115995115995,
+      "leg_kp": 19.902319902319903,
+      "leg_position_clip": 1.5,
+      "leg_position_scale": 1.0,
+      "leg_smooth_weight": 0.01,
+      "max_loop_error_m": 0.005,
+      "max_recovery_steps": 400,
+      "mujoco_decimation": 20,
+      "mujoco_physics_dt_s": 0.001,
+      "nominal_base_height": 0.2,
+      "pose_sigma_rad": 0.2,
+      "potential_weight": 2.0,
+      "preserve_raw_previous_action": true,
+      "projected_gravity_clip": 1.0,
+      "q_nominal": [
+        0.33367157,
+        -0.37150037,
+        0.33367112,
+        0.37148619
+      ],
+      "reward_gate_tilt_rad": 0.5,
+      "root_linear_velocity_clip": 6.0,
+      "root_linear_velocity_scale": 2.0,
+      "schema_version": "SinglePoseRecoveryPhysicsV1",
+      "stable_weight": 1.0,
+      "success_reward": 10.0,
+      "time_weight": 0.1,
+      "torque_weight": 0.002,
+      "upright_weight": 2.0,
+      "wheel_action_scale": 25.0,
+      "wheel_kd": 0.0,
+      "wheel_sigma_rad_s": 2.0,
+      "wheel_smooth_weight": 0.01
+    },
+    "control_profile": "serial_position.v1",
+    "device": "cuda:0",
+    "environment": {
+      "device": "cuda:0",
+      "run_dir": "E:\\wheel_leg_rl-main\\policy_switching\\artifacts\\mit_velocity_adaptation_20261124_accepted\\recovery_physics"
+    },
+    "limit_penalty": {
+      "buffer_deg": 5.0,
+      "weight_per_second": 10.0
+    },
+    "nonwheel_support_penalty": {
+      "gate_full_height_m": 0.18,
+      "gate_start_height_m": 0.1,
+      "support_fraction_tolerance": 0.05,
+      "weight_per_second": 20.0
+    },
+    "num_envs": 32,
+    "physics": {
+      "decimation": 4,
+      "dt": 0.005,
+      "episode_control_steps": 400,
+      "max_loop_error_m": 0.005,
+      "maximum_ground_penetration_m": 0.01,
+      "position_iterations": 96,
+      "solver": "PGS",
+      "velocity_iterations": 4
+    },
+    "pose_path": "E:\\wheel_leg_rl-main\\wheelleg_dreamwaq\\recovery\\artifacts\\multi-pose-randomized-5070ti-4096-5000-20261122\\poses\\original.json",
+    "ppo": {
+      "algorithm": {
+        "clip_param": 0.2,
+        "desired_kl": 0.01,
+        "entropy_coef": 0.01,
+        "gamma": 0.99,
+        "lam": 0.95,
+        "learning_rate": 0.001,
+        "max_grad_norm": 1.0,
+        "multi_gpu_cfg": null,
+        "normalize_advantage_per_mini_batch": false,
+        "num_learning_epochs": 5,
+        "num_mini_batches": 8,
+        "rnd_cfg": null,
+        "schedule": "adaptive",
+        "symmetry_cfg": null,
+        "use_clipped_value_loss": true,
+        "value_loss_coef": 1.0
+      },
+      "num_steps_per_env": 24,
+      "policy": {
+        "activation": "elu",
+        "actor_hidden_dims": [
+          256,
+          128,
+          64
+        ],
+        "actor_obs_normalization": false,
+        "critic_hidden_dims": [
+          256,
+          128,
+          64
+        ],
+        "critic_obs_normalization": false,
+        "init_noise_std": 1.0,
+        "noise_std_type": "log",
+        "state_dependent_std": false
+      },
+      "save_interval": 25
+    },
+    "randomization": {
+      "effort_range": [
+        0.95,
+        1.0
+      ],
+      "friction_range": [
+        0.6,
+        1.4
+      ],
+      "gain_range": [
+        0.95,
+        1.05
+      ],
+      "initial_pose_randomization": false
+    },
+    "run_dir": "E:\\wheel_leg_rl-main\\policy_switching\\artifacts\\mit_velocity_adaptation_20261124_accepted\\recovery_physics",
+    "schema_version": "MultiPoseRecoveryConfigV2",
+    "seed": 42343,
+    "success": {
+      "angular_speed_rad_s": 0.5,
+      "height_m": 0.2,
+      "height_tolerance_m": 0.02,
+      "hold_steps": 50,
+      "nonwheel_weight_fraction": 0.05,
+      "tilt_deg": 10.0,
+      "wheel_support_n": 1.0,
+      "xy_speed_m_s": 0.1
+    },
+    "updates": 5000,
+    "world_model": false,
+    "multi_pose": {
+      "bank_path": "E:\\wheel_leg_rl-main\\wheelleg_dreamwaq\\recovery\\artifacts\\multi-pose-randomized-5070ti-4096-5000-20261122\\pose_bank.json",
+      "bank_sha256": "6f4df4cd9c07c435d3cd4c57bd49d2bb7b74c98f02faeda7a3efa6dd69cce5da"
+    },
+    "initialization": {
+      "mode": "fresh",
+      "source_updates": 0
+    },
+    "inertial_randomization": {
+      "schema_version": "MultiPoseInertialRandomizationV1",
+      "mass_scale_range": [
+        0.8,
+        1.2
+      ],
+      "mass_body_selection": "physical_bodies_exclude_dummy",
+      "base_com_offset_half_extent_fraction": 0.2,
+      "resample": "creation"
+    },
+    "motor_transmission": "chassis_mit_velocity",
+    "mapped_response_profile": "actual_mit_velocity_20261124",
+    "source_profile": "workspace_pace_20261124",
+    "mapped_geometry_sha256": "107b1f7123973dd6d7a9abd3e08d1a842908f15a7ccf5e6b7c38c1d569d8e2c0",
+    "mapped_gate": "E:\\wheel_leg_rl-main\\policy_switching\\artifacts\\mit_velocity_adaptation_20261124_accepted\\mit_preflight.json",
+    "pace_model_sha256": "eed84e538375a41239246503868b5398eb138e020079ce5c2a829d01a284e8b4"
+  },
+  "physics_contract": {
+    "schema": "UniversityMechanismPhysicsContractV2",
+    "scope": "scut_recovery",
+    "solver_type": 1,
+    "solver": "TGS",
+    "physics_dt": 0.005,
+    "control_dt": 0.02,
+    "position_iterations": 96,
+    "velocity_iterations": 4,
+    "loop_threshold_m": 0.005,
+    "loop_failure": "isolate_environment_and_fail_episode",
+    "learning_invalid_on_loop": true
+  },
+  "asset_manifest": {
+    "path": "university_reproduction/asset_manifest.json",
+    "sha256": "038844d6930c91f0c24957c810429bbf1953cc392e40c2274380ea014397f7cf"
+  },
+  "backend_asset": {
+    "path": "university_reproduction/scut/assets/training_closed_chain.usdc",
+    "sha256": "fcf2e691235288433075686126184dd97700c159a7e08e534e4159b9ceeba255"
+  },
+  "identity_sha256": "f480c0ef7c5f6f9a3ce01b4af80da64370b17621b4758248c6dbcdffd9371625"
+}

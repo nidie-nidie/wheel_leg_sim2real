@@ -1,0 +1,24 @@
+{
+  "schema": "UniversityCommonWalkingPreparationV1",
+  "arms": {
+    "fudan": {
+      "configs": {
+        "train": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\configs\\published_walking\\fudan\\train_config.json",
+        "preflight": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\configs\\published_walking\\fudan\\preflight_config.json"
+      },
+      "comparison_identity_sha256": "b034fa978b959ca084144e16fda86727169ce603233128d59fcc7bec5a9c1ef7",
+      "training_started": false,
+      "physical_preflight_passed": false
+    },
+    "scut": {
+      "configs": {
+        "train": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\configs\\published_walking\\scut\\train_config.json",
+        "preflight": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\configs\\published_walking\\scut\\preflight_config.json"
+      },
+      "comparison_identity_sha256": "87c6eae0c609dc31c497c543518261e5fdb266e303864faaca8222ba5a01a28f",
+      "training_started": false,
+      "physical_preflight_passed": false
+    }
+  },
+  "training_started": false
+}

@@ -1,0 +1,148 @@
+{
+  "schema": "CommonMechanismCookedGeometryV1",
+  "body_names": [
+    "base_link",
+    "jIO",
+    "jAG",
+    "jOP",
+    "jGH",
+    "jwheel_left",
+    "jwheel_right"
+  ],
+  "body_count": 7,
+  "collider_count": 7,
+  "colliders": [
+    {
+      "path": "/World/envs/env_0/Robot/base_link/collisions/collision_0/child_0",
+      "body_name": "base_link",
+      "body_index": 0,
+      "convex_count": 1,
+      "vertex_count": 35,
+      "vertices_link_sha256": "f0716a11415bdb39c83538f371d273f5cd9a6a29635a466b0b1bae4b129dc9bc",
+      "minimum_link_m": [
+        -0.20657099783420563,
+        -1.5982999801635707,
+        -0.0892549976706507
+      ],
+      "maximum_link_m": [
+        0.29082900285720825,
+        -0.9999999999999964,
+        0.10273600369691827
+      ]
+    },
+    {
+      "path": "/World/envs/env_0/Robot/jAG/collisions/collision_0/child_0",
+      "body_name": "jAG",
+      "body_index": 2,
+      "convex_count": 1,
+      "vertex_count": 52,
+      "vertices_link_sha256": "8ca8cc1672b57ee92ad2fb4c7b306dd6a617ae3b567c375d6d36183743ca9e6b",
+      "minimum_link_m": [
+        -0.2410710006952304,
+        -0.0028719999827444566,
+        -0.042619001120329354
+      ],
+      "maximum_link_m": [
+        0.03489299863576712,
+        0.019128000363707542,
+        0.05234599858522372
+      ]
+    },
+    {
+      "path": "/World/envs/env_0/Robot/jGH/collisions/collision_0/child_0",
+      "body_name": "jGH",
+      "body_index": 4,
+      "convex_count": 1,
+      "vertex_count": 42,
+      "vertices_link_sha256": "0e13eaabd96013f73ee6162d23555ea9cd8fdcf8603410219918d4800915bedf",
+      "minimum_link_m": [
+        -0.046385001391172416,
+        -0.003000000026077032,
+        -0.18974199891090376
+      ],
+      "maximum_link_m": [
+        0.258296012878418,
+        0.026000000536441803,
+        0.06028499826788926
+      ]
+    },
+    {
+      "path": "/World/envs/env_0/Robot/jIO/collisions/collision_0/child_0",
+      "body_name": "jIO",
+      "body_index": 1,
+      "convex_count": 1,
+      "vertex_count": 51,
+      "vertices_link_sha256": "76d70d23ebba9227024a8d3ec3ce14310eca330b67ccdada47f769a0c7b28286",
+      "minimum_link_m": [
+        -0.2410700023174251,
+        -0.019128000363705766,
+        -0.04261900112032869
+      ],
+      "maximum_link_m": [
+        0.03489299863577245,
+        0.0028719999827462313,
+        0.05234599858522439
+      ]
+    },
+    {
+      "path": "/World/envs/env_0/Robot/jOP/collisions/collision_0/child_0",
+      "body_name": "jOP",
+      "body_index": 3,
+      "convex_count": 1,
+      "vertex_count": 35,
+      "vertices_link_sha256": "24eac937d8521da37bbb538dd35b67f2b260e7197ca56ababbb999528db2b9d7",
+      "minimum_link_m": [
+        -0.04638500139117064,
+        -0.026000000536441803,
+        -0.189741998910904
+      ],
+      "maximum_link_m": [
+        0.2582960128784198,
+        0.003000000026077032,
+        0.06028499826788904
+      ]
+    },
+    {
+      "path": "/World/envs/env_0/Robot/jwheel_left/collisions/collision_0/child_0",
+      "body_name": "jwheel_left",
+      "body_index": 5,
+      "convex_count": 1,
+      "vertex_count": 50,
+      "vertices_link_sha256": "3619846e619605fdd1e28d2648b2533d93f6ff617a7bfb2fcbafca17da6dcfd2",
+      "minimum_link_m": [
+        -0.06245300173759462,
+        -0.0551999993622303,
+        -0.06230400130152704
+      ],
+      "maximum_link_m": [
+        0.06244599819183351,
+        0.0020000000949949035,
+        0.06250000000000001
+      ]
+    },
+    {
+      "path": "/World/envs/env_0/Robot/jwheel_right/collisions/collision_0/child_0",
+      "body_name": "jwheel_right",
+      "body_index": 6,
+      "convex_count": 1,
+      "vertex_count": 50,
+      "vertices_link_sha256": "23800b647ba5687baeb161879d04cb11aec2f4aba3f0376f060cf9dbfb4fc208",
+      "minimum_link_m": [
+        -0.06233999878168285,
+        -0.002000000094993127,
+        -0.06247000023722628
+      ],
+      "maximum_link_m": [
+        0.062497001141307976,
+        0.05519999936223208,
+        0.062424000352621314
+      ]
+    }
+  ],
+  "loop_count": 0,
+  "loops": [],
+  "length_unit": "m",
+  "quaternion_order": "wxyz",
+  "collision_representation": "PhysX_cooked_convex_vertices_in_link_coordinates",
+  "sha256": "66149694a89f0f9dcfd278867523a88ac21e3376791deac1b987ba1dd988c076"
+}

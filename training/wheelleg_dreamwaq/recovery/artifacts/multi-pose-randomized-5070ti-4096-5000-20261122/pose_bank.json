@@ -1,0 +1,49 @@
+{
+  "schema_version": "MultiPoseRecoveryBankV1",
+  "records": [
+    {
+      "id": "original",
+      "path": "poses/original.json",
+      "sha256": "c351292b09e974051e0e66f05eb9c79d418e2a0f5de88098ef2fa3096b6b6568"
+    },
+    {
+      "id": "candidate_02",
+      "path": "poses/candidate_02.json",
+      "sha256": "2b4f5cca3d409311322ab6ad5e4f7431e3ca98cdfc58412de7ac641d17a9bcbc"
+    },
+    {
+      "id": "candidate_03",
+      "path": "poses/candidate_03.json",
+      "sha256": "e578d34e2ce505a03b92c03e4d1d3c460cd10989bd933a8c251f16b8caa564a4"
+    },
+    {
+      "id": "candidate_05",
+      "path": "poses/candidate_05.json",
+      "sha256": "a6728ff5fb25e5a283b9f9095b4b89f2720f38e2e5bc7cab0b231e03673e11c4"
+    },
+    {
+      "id": "candidate_06",
+      "path": "poses/candidate_06.json",
+      "sha256": "afc344bedf01f2210398cf1defea607ea46d1c1beebeed30f0bf606f83a3fe77"
+    },
+    {
+      "id": "candidate_10",
+      "path": "poses/candidate_10.json",
+      "sha256": "bfeadda8aabcd35050f3cc6aad2e8305d7c91d7609f582df100e5081c0e1ea4b"
+    },
+    {
+      "id": "candidate_14",
+      "path": "poses/candidate_14.json",
+      "sha256": "e9e0a34b7885d9a0efbc62fdcb5462229641d3159824a4fb90f82f61c9b16e29"
+    },
+    {
+      "id": "candidate_17",
+      "path": "poses/candidate_17.json",
+      "sha256": "ea1d5f63fd25db404b5b5763dd1437fe9b7e91887a57387928d5915251b22b36"
+    }
+  ],
+  "validation_summary_path": "pose_evidence/summary.json",
+  "validation_summary_sha256": "41002515fb9c8968ce719693bac597e1f4d0fcb7d8cdbfb88d73d0b86984265c",
+  "verification_path": "pose_evidence/verification.json",
+  "verification_sha256": "a87e61e985c1cab9a58ae0b91877219be27528c3fbf50ff3b6b480c1fe1e9ab7"
+}

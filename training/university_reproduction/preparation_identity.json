@@ -1,0 +1,106 @@
+{
+  "source_layers": [
+    {
+      "path": "E:\\wheel_leg_rl-main\\dreamwaq_supermimic_official\\assets\\limited_mass_robot.usda",
+      "sha256": "cc2530a0b336fc9a02d5a66936114aaf1b8bace736b9fc34dd7100e433bdf28f",
+      "matches": true
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\wheel_leg_urdf4_usd_joint_limits_20261119\\wheel_leg_urdf4\\configuration\\wheel_leg_urdf4_base.usd",
+      "sha256": "d980be2205d0078aa7845aee7c22b5c7f04fd5a05e79d327fc7e3ed28066c28e",
+      "matches": true
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\wheel_leg_urdf4_usd_joint_limits_20261119\\wheel_leg_urdf4\\configuration\\wheel_leg_urdf4_physics.usd",
+      "sha256": "a8f67b6bdd1210d13ae4bd1254be8bb87662312bc713046e5cb9478a8c0a2ce5",
+      "matches": true
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\wheel_leg_urdf4_usd_joint_limits_20261119\\wheel_leg_urdf4\\configuration\\wheel_leg_urdf4_robot.usd",
+      "sha256": "81415c4fb375daec1a8ddfd0fe5ceab6a1904fb77f29050149ded24c1f3436a1",
+      "matches": true
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\wheel_leg_urdf4_usd_joint_limits_20261119\\wheel_leg_urdf4\\configuration\\wheel_leg_urdf4_sensor.usd",
+      "sha256": "d31e77e5c105470304de4f5d8caa9b3db2a4d70ecc245510ad96c53f185a8314",
+      "matches": true
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\wheel_leg_urdf4_usd_joint_limits_20261119\\wheel_leg_urdf4\\wheel_leg_urdf4.usd",
+      "sha256": "fe9d5e141081044b39eaaf7c2cef4b412c003c40f7ca8ecb8bd55aadc43022ba",
+      "matches": true
+    }
+  ],
+  "variants": [
+    {
+      "name": "fudan_training_serial",
+      "path": "E:\\wheel_leg_rl-main\\university_reproduction\\fudan\\assets\\training_serial.usdc",
+      "matches": true
+    },
+    {
+      "name": "fudan_replay_closed_chain",
+      "path": "E:\\wheel_leg_rl-main\\university_reproduction\\fudan\\assets\\replay_closed_chain.usdc",
+      "matches": true
+    },
+    {
+      "name": "scut_training_closed_chain",
+      "path": "E:\\wheel_leg_rl-main\\university_reproduction\\scut\\assets\\training_closed_chain.usdc",
+      "matches": true
+    }
+  ],
+  "historical_source_snapshots": [
+    {
+      "path": "E:\\wheel_leg_rl-main\\outputs\\linkage_trials_20261124\\physics_c\\source_snapshot\\policy_switching\\compare_linkage_controls.py",
+      "matches": true
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\outputs\\linkage_trials_20261124\\physics_c\\source_snapshot\\wheelleg_dreamwaq\\training\\recovery\\single_pose_geometry.py",
+      "matches": true
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\outputs\\linkage_trials_20261124\\physics_c\\source_snapshot\\policy_switching\\linkage_comparison\\__init__.py",
+      "matches": true
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\outputs\\linkage_trials_20261124\\physics_c\\source_snapshot\\policy_switching\\linkage_comparison\\assets.py",
+      "matches": true
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\outputs\\linkage_trials_20261124\\physics_c\\source_snapshot\\policy_switching\\linkage_comparison\\control.py",
+      "matches": true
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\outputs\\linkage_trials_20261124\\physics_c\\source_snapshot\\policy_switching\\linkage_comparison\\isaac_environment.py",
+      "matches": true
+    },
+    {
+      "path": "E:\\wheel_leg_rl-main\\outputs\\linkage_trials_20261124\\physics_c\\source_snapshot\\policy_switching\\linkage_comparison\\verify_control.py",
+      "matches": true
+    }
+  ],
+  "production_geometry_matches_baseline": true,
+  "images": [
+    {
+      "name": "original",
+      "path": "E:\\wheel_leg_rl-main\\university_reproduction\\runs\\previews_20261124_b\\original.png",
+      "matches": true
+    },
+    {
+      "name": "fudan_training_serial",
+      "path": "E:\\wheel_leg_rl-main\\university_reproduction\\runs\\previews_20261124_b\\fudan_training_serial.png",
+      "matches": true
+    },
+    {
+      "name": "fudan_replay_closed_chain",
+      "path": "E:\\wheel_leg_rl-main\\university_reproduction\\runs\\previews_20261124_b\\fudan_replay_closed_chain.png",
+      "matches": true
+    },
+    {
+      "name": "scut_training_closed_chain",
+      "path": "E:\\wheel_leg_rl-main\\university_reproduction\\runs\\previews_20261124_b\\scut_training_closed_chain.png",
+      "matches": true
+    }
+  ],
+  "all_identity_checks_passed": true,
+  "training_started": false
+}

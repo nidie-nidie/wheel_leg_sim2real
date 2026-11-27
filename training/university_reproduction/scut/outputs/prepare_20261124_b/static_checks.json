@@ -1,0 +1,26 @@
+{
+  "static_checks_passed": true,
+  "initial_state_count": 8,
+  "actual_axis_order": [
+    "jIO",
+    "jIJ",
+    "jAG",
+    "jAB",
+    "jwheel_left",
+    "jwheel_right"
+  ],
+  "source_identity": {
+    "remote": "https://github.com/scutrobotlab/wheeled-legged_RL.git",
+    "commit": "1a26356d6f591734d4f6f666f5cead1a6925da67",
+    "task": "Robotics-Wheelbipe-V14-Flat-DreamWaQ-v0",
+    "algorithm_sha256": {
+      "source/agent_rl/agent_rl/rsl_rl/algorithms/ppo_dreamwaq.py": "586edd868b4ed962c0d08b0be188c47fc2dc2eba37a1a05a981756b80bad4726",
+      "source/agent_rl/agent_rl/rsl_rl/runners/on_policy_runner_dreamwaq.py": "d102ee2014f80865cb10cf4bd8f5aecb48eba39c41c8309ba31838290e90bcfa",
+      "source/agent_rl/agent_rl/rsl_rl/modules/actor_critic_dreamwaq.py": "49d81a9a9e333d136c5cad78b4bc453d5198698abacb1b34b16405adc9104a37",
+      "source/agent_rl/agent_rl/rsl_rl/storage/rollout_storage.py": "bbf38e70fb52c3cbeb93ab70971067d23b278bf5ab21dc2af001efd051a01a98"
+    },
+    "agent_rl_file_count": 38
+  },
+  "isaac_started": false,
+  "optimizer_created": false
+}

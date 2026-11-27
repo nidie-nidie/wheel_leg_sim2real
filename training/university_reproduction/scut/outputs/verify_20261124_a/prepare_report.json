@@ -1,0 +1,38 @@
+{
+  "remote": "https://github.com/scutrobotlab/wheeled-legged_RL.git",
+  "commit": "1a26356d6f591734d4f6f666f5cead1a6925da67",
+  "task": "Robotics-Wheelbipe-V14-Flat-DreamWaQ-v0",
+  "algorithm_sha256": {
+    "source/agent_rl/agent_rl/rsl_rl/algorithms/ppo_dreamwaq.py": "586edd868b4ed962c0d08b0be188c47fc2dc2eba37a1a05a981756b80bad4726",
+    "source/agent_rl/agent_rl/rsl_rl/runners/on_policy_runner_dreamwaq.py": "d102ee2014f80865cb10cf4bd8f5aecb48eba39c41c8309ba31838290e90bcfa",
+    "source/agent_rl/agent_rl/rsl_rl/modules/actor_critic_dreamwaq.py": "49d81a9a9e333d136c5cad78b4bc453d5198698abacb1b34b16405adc9104a37",
+    "source/agent_rl/agent_rl/rsl_rl/storage/rollout_storage.py": "bbf38e70fb52c3cbeb93ab70971067d23b278bf5ab21dc2af001efd051a01a98"
+  },
+  "agent_rl_file_count": 38,
+  "asset": "E:\\wheel_leg_rl-main\\university_reproduction\\scut\\assets\\training_closed_chain.usdc",
+  "asset_sha256": "fcf2e691235288433075686126184dd97700c159a7e08e534e4159b9ceeba255",
+  "bank_sha256": "46af9d570a51f38878d5f0a98c44f8c3c0ec37a5dcaf3a2a4048dbb22578f847",
+  "actual_axis_order": [
+    "jIO",
+    "jIJ",
+    "jAG",
+    "jAB",
+    "jwheel_left",
+    "jwheel_right"
+  ],
+  "training_started": false,
+  "isaac_started": false,
+  "optimizer_created": false,
+  "pace_enabled": false,
+  "dynamic_verification": "pending",
+  "adapter_sha256": {
+    "audit_assets.py": "93963d26ae997e9c0126c02a5ad4bcffe1fb0378245914f30288b996ab4d2400",
+    "config.py": "6dcb61eeeb0e45c4bc3c0b38d9c720055d46b449af7d385fbd83e48ca01112a0",
+    "environment.py": "39d1de7ee7a549de683e27d914791b71246205bcf3b90e43f72340f3f4a4897f",
+    "roles.py": "e89874e445b882eb4954def8a6a089417cf75fe5cace867f2b8b3c0d0609ee57",
+    "run.py": "9c17137ce4bf3a83d5ba64b1c231c126cb18992b4df6c02a36b590a57df06df4",
+    "source_contract.py": "993e5a7d9da03f26993a6d7c6c887bd26e7ed988cb009c124199053af6bc2150",
+    "verify.py": "d676a5ded66839949fb76bd671db2a135dedabac6ac20495d59d6fc14be86eb1",
+    "__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  }
+}

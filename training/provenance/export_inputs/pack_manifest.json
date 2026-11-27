@@ -1,0 +1,124 @@
+{
+  "schema": "H723PublishedExportInputsV1",
+  "models": [
+    {
+      "family": "fudan",
+      "task": "walking",
+      "original_export": {
+        "path": "E:\\wheel_leg_rl-main\\outputs\\training_publication_20261127\\export_asset_verified_request_a\\models\\fudan\\walking\\export.json",
+        "bytes": 264794,
+        "sha256": "739bb017b82811ff0f93886ccd786388efe8934120b32646fd75e381ad52493d"
+      },
+      "checkpoint": {
+        "path": "../../checkpoints/frozen_20261127/fudan/walking/final.pt",
+        "bytes": 2290759,
+        "sha256": "8b54f4e0d0cc7d197ac9b94d2d72d3724b848f02679eab347fcc02c4a2b42687"
+      },
+      "envelope": {
+        "path": "fudan/walking/source.json",
+        "bytes": 255917,
+        "sha256": "534152446d7aa8b5bbb4dc7f97536ce0893d41206d8c864af513ee620b768755"
+      },
+      "history_origin": {
+        "path": "E:\\wheel_leg_rl-main\\outputs\\training_publication_20261127\\export_asset_verified_request_a\\sources\\fudan\\walking\\history.npy",
+        "bytes": 32128,
+        "sha256": "b3394c762023ee4f437b33d6b2a8a607372e938d7fced9a4fb36b93b9b6cbfd3"
+      },
+      "hardware_verified": false
+    },
+    {
+      "family": "fudan",
+      "task": "recovery",
+      "original_export": {
+        "path": "E:\\wheel_leg_rl-main\\outputs\\training_publication_20261127\\export_asset_verified_request_a\\models\\fudan\\recovery\\export.json",
+        "bytes": 516602,
+        "sha256": "ce0790e5fb5ed36f7f0159f4740b2a8926b6b055f4a4cb9b235f7be2d75258e5"
+      },
+      "checkpoint": {
+        "path": "../../checkpoints/frozen_20261127/fudan/recovery/checkpoint_001000.pt",
+        "bytes": 10223923,
+        "sha256": "df574e28a337664070f3799395b4a6ade83c75ce9a57cc01b91369919d68339a"
+      },
+      "envelope": {
+        "path": "fudan/recovery/source.json",
+        "bytes": 507676,
+        "sha256": "d82e879f8a547f8a825ec7f46ec9bbcc83ccf3451b658e8e5466b3b1dc5f45bf"
+      },
+      "history_origin": {
+        "path": "E:\\wheel_leg_rl-main\\outputs\\training_publication_20261127\\export_asset_verified_request_a\\sources\\fudan\\recovery\\history.npy",
+        "bytes": 28288,
+        "sha256": "38bcf249c2a7add110c18f126f064c9cfc31259b8ee64cf5c7a0c6c64f03923b"
+      },
+      "hardware_verified": false
+    },
+    {
+      "family": "scut",
+      "task": "walking",
+      "original_export": {
+        "path": "E:\\wheel_leg_rl-main\\outputs\\training_publication_20261127\\export_asset_verified_request_a\\models\\scut\\walking\\export.json",
+        "bytes": 275994,
+        "sha256": "cd04246933952d335d2f17fc7e643a3b9eb9c46c77c3d7031574eef0877bb078"
+      },
+      "checkpoint": {
+        "path": "../../checkpoints/frozen_20261127/scut/walking/final.pt",
+        "bytes": 2310791,
+        "sha256": "bd3ebab72e0be737f33b256ecd90ad8f6f649f20aa8402ef484517efc9b209ea"
+      },
+      "envelope": {
+        "path": "scut/walking/source.json",
+        "bytes": 267113,
+        "sha256": "71ac3e1341722eee134c860d128f4c170d0e718c8f96338c7dd5979888665a44"
+      },
+      "history_origin": {
+        "path": "E:\\wheel_leg_rl-main\\outputs\\training_publication_20261127\\export_asset_verified_request_a\\sources\\scut\\walking\\history.npy",
+        "bytes": 32128,
+        "sha256": "8055c89a357f6565e79f4e906220cff423448cf05171eb6fb68838e34d94f537"
+      },
+      "hardware_verified": false
+    },
+    {
+      "family": "scut",
+      "task": "recovery",
+      "original_export": {
+        "path": "E:\\wheel_leg_rl-main\\outputs\\training_publication_20261127\\export_asset_verified_request_a\\models\\scut\\recovery\\export.json",
+        "bytes": 531493,
+        "sha256": "87b679ed5c029f1c12d457abbd18fd7fe19ee855ce0f7017e61d80d12d055d81"
+      },
+      "checkpoint": {
+        "path": "../../checkpoints/frozen_20261127/scut/recovery/checkpoint_001000.pt",
+        "bytes": 18352627,
+        "sha256": "0893242eecd989c5e8d5b44dad1ce58edcc1e37cc2200fdf59cf051f57edbbab"
+      },
+      "envelope": {
+        "path": "scut/recovery/source.json",
+        "bytes": 522571,
+        "sha256": "3c482a51a892084958e5733a700fd9569f422bc12ab852b9938c68ac5e8e85cf"
+      },
+      "history_origin": {
+        "path": "E:\\wheel_leg_rl-main\\outputs\\training_publication_20261127\\export_asset_verified_request_a\\sources\\scut\\recovery\\history.npy",
+        "bytes": 28288,
+        "sha256": "60a648c6590ad739df6cfa5626706fd09120ea10218a40e62480a9f9e8c364f3"
+      },
+      "hardware_verified": false
+    }
+  ],
+  "path_base": "manifest_directory",
+  "artifact_count": 40,
+  "published_locations": {
+    "path": "artifact_locations.json",
+    "bytes": 15408,
+    "sha256": "f0c3e62ea107578b743e5c55e9beeec1b738c7db80890fe8e4eb2227e8fd6dcb"
+  },
+  "sources": {
+    "path": "sources.json",
+    "bytes": 688,
+    "sha256": "6bcf3a2ced924ed4511367fae1a5fcfdaeb10c266d39e8b0f7380b06ca0d8a67"
+  },
+  "source_files_preserved": true,
+  "hardware_verified": false,
+  "implementation": {
+    "path": "../../tools/pack_export_inputs.py",
+    "bytes": 6945,
+    "sha256": "7bd3b6263ab867e49db447182ecc5d2dfa94c691e2a152ad00c88a0175a32931"
+  }
+}

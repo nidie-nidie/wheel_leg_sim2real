@@ -1,0 +1,17 @@
+{
+  "schema": "fudan-own-hardware-preparation-v1",
+  "hardware_path": "E:\\wheel_leg_rl-main\\university_reproduction\\fudan\\hardware.json",
+  "hardware_identity": "ac33b3790353d588bbdcc5ae9c4e8085e4ad5e2c62f31ef4a2f65f0573b38589",
+  "real_source_environment_id": 0,
+  "real_source_transition_row": 110,
+  "sources": {
+    "E:\\wheel_leg_rl-main\\university_reproduction\\asset_manifest.json": "038844d6930c91f0c24957c810429bbf1953cc392e40c2274380ea014397f7cf",
+    "E:\\wheel_leg_rl-main\\policy_switching\\artifacts\\isaac_all_8\\manifest.json": "c2d09fafb9fead2b6d858d0554ff524006f461020ba6dc2e2c19d7e2769cdcc8",
+    "E:\\wheel_leg_rl-main\\policy_switching\\artifacts\\isaac_all_8\\initial_state.json": "3c4ca65fce176e79caaca6be5c5829484ff7462ed1c5f24f1283e29ed32fd9e2",
+    "E:\\wheel_leg_rl-main\\policy_switching\\artifacts\\isaac_all_8\\transitions.npz": "e1ab7828b0e10093b0ae2638957de14ff38f39eab72352c177ce79c5c4e93f99"
+  },
+  "unbounded_joint_limit_json": null,
+  "gain_adaptation": "本车名义MIT增益及轮速度反馈阻尼，替换复旦原20/1与轮0.2；本轮Ideal无PACE动态。",
+  "hardware_capability_measured": false,
+  "training_started": false
+}

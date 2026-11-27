@@ -1,0 +1,256 @@
+{
+  "schema": "TrainingCheckpointDeterministicExportV1",
+  "arm": "fudan",
+  "university_arm": "fudan",
+  "completed_updates": 1000,
+  "identity_sha256": "a99653acd3e62519de377157b61044ec5139421d25b33e500fa0a88045c8a6bd",
+  "comparison_identity_sha256": "a99653acd3e62519de377157b61044ec5139421d25b33e500fa0a88045c8a6bd",
+  "checkpoint": {
+    "path": "E:\\wheel_leg_rl-main\\outputs\\sim2real_github_publish_20261127\\wheel_leg_sim2real\\training\\checkpoints\\frozen_20261127\\fudan\\recovery\\checkpoint_001000.pt",
+    "bytes": 10223923,
+    "sha256": "df574e28a337664070f3799395b4a6ade83c75ce9a57cc01b91369919d68339a"
+  },
+  "actor_sha256": "e26ef339bd7254f24b37cda7a99cbf99ccd9e10284163fa658331576c94eee3c",
+  "observation_reference": [
+    0.33367156982421875,
+    -0.3715003728866577,
+    0.33367112278938293,
+    0.37148618698120117
+  ],
+  "action_schema": {
+    "joint_names": [
+      "jIO",
+      "jOP",
+      "jAG",
+      "jGH",
+      "jwheel_left",
+      "jwheel_right"
+    ],
+    "reference_rad": [
+      0.33367156982421875,
+      -0.3715003728866577,
+      0.33367112278938293,
+      0.37148618698120117
+    ],
+    "scales": [
+      0.35,
+      0.35,
+      0.35,
+      0.35,
+      25.0,
+      25.0
+    ],
+    "target_types": [
+      "position_rad",
+      "position_rad",
+      "position_rad",
+      "position_rad",
+      "velocity_rad_s",
+      "velocity_rad_s"
+    ],
+    "version": "UniversityRecoveryActionV1/fudan"
+  },
+  "action_contract": {
+    "action_reference_rad": [
+      0.33367156982421875,
+      -0.3715003728866577,
+      0.33367112278938293,
+      0.37148618698120117
+    ],
+    "action_schema": {
+      "joint_names": [
+        "jIO",
+        "jOP",
+        "jAG",
+        "jGH",
+        "jwheel_left",
+        "jwheel_right"
+      ],
+      "reference_rad": [
+        0.33367156982421875,
+        -0.3715003728866577,
+        0.33367112278938293,
+        0.37148618698120117
+      ],
+      "scales": [
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        25.0,
+        25.0
+      ],
+      "target_types": [
+        "position_rad",
+        "position_rad",
+        "position_rad",
+        "position_rad",
+        "velocity_rad_s",
+        "velocity_rad_s"
+      ],
+      "version": "UniversityRecoveryActionV1/fudan"
+    },
+    "asset_sha256": "9db437adb60478d81e9453e71be3cf3a246e5ef9a9295481ff05684cc616721b",
+    "axis_names": [
+      "jIO",
+      "jOP",
+      "jAG",
+      "jGH",
+      "jwheel_left",
+      "jwheel_right"
+    ],
+    "hardware_verified": false,
+    "jacobian_transpose_actuation": false,
+    "leg_action_scale_rad": 0.35,
+    "nominal_inverse_initialization_only": false,
+    "nominal_reference_source": "legacy_recovery_REFERENCE",
+    "observation_axis_names": [
+      "jIO",
+      "jOP",
+      "jAG",
+      "jGH",
+      "jwheel_left",
+      "jwheel_right"
+    ],
+    "observation_reference_rad": [
+      0.33367156982421875,
+      -0.3715003728866577,
+      0.33367112278938293,
+      0.37148618698120117
+    ],
+    "pace_binding": {
+      "jAG": "jAG",
+      "jGH": "jAB",
+      "jIO": "jIO",
+      "jOP": "jIJ",
+      "jwheel_left": "jwheel_left",
+      "jwheel_right": "jwheel_right"
+    },
+    "pace_channel_roles": [
+      "jIO",
+      "jIJ",
+      "jAG",
+      "jAB",
+      "jwheel_left",
+      "jwheel_right"
+    ],
+    "raw_action_clipped": false,
+    "serial_actuator_equivalent_approximation": true,
+    "target_types": [
+      "position_rad",
+      "position_rad",
+      "position_rad",
+      "position_rad",
+      "velocity_rad_s",
+      "velocity_rad_s"
+    ],
+    "task": "eight_pose_recovery",
+    "virtual_target_inverse": false,
+    "wheel_action_scale_rad_s": 25.0,
+    "wheel_signs": [
+      1.0,
+      -1.0
+    ]
+  },
+  "observation_contract": {
+    "activation": "elu",
+    "actor_frame_dim": 22,
+    "actor_hidden_dims": [
+      256,
+      128,
+      64
+    ],
+    "actor_input_dim": 110,
+    "angular_sigma_rad_s": 0.5,
+    "angular_velocity_clip": 5.0,
+    "angular_velocity_scale": 0.25,
+    "applied_torque_clip": 5.0,
+    "applied_torque_scale": 0.05,
+    "base_height_clip": 5.0,
+    "control_dt_s": 0.02,
+    "critic_hidden_dims": [
+      256,
+      128,
+      64
+    ],
+    "critic_input_dim": 34,
+    "effort_limits": [
+      18.0,
+      18.0,
+      18.0,
+      18.0,
+      2.42,
+      2.42
+    ],
+    "failure_reward": -10.0,
+    "gamma": 0.99,
+    "height_command_span": 0.04,
+    "height_sigma_m": 0.04,
+    "height_target_m": 0.2,
+    "height_weight": 1.0,
+    "history_layout": "frame_major",
+    "history_length": 5,
+    "isaac_decimation": 4,
+    "isaac_physics_dt_s": 0.005,
+    "joint_velocity_clip": 5.0,
+    "joint_velocity_scale": 0.05,
+    "leg_action_scale": 0.35,
+    "leg_kd": 0.5995115995115995,
+    "leg_kp": 19.902319902319903,
+    "leg_position_clip": 1.5,
+    "leg_position_scale": 1.0,
+    "leg_smooth_weight": 0.01,
+    "max_loop_error_m": 0.005,
+    "max_recovery_steps": 400,
+    "mujoco_decimation": 20,
+    "mujoco_physics_dt_s": 0.001,
+    "nominal_base_height": 0.2,
+    "pose_sigma_rad": 0.2,
+    "potential_weight": 2.0,
+    "preserve_raw_previous_action": true,
+    "projected_gravity_clip": 1.0,
+    "q_nominal": [
+      0.33367157,
+      -0.37150037,
+      0.33367112,
+      0.37148619
+    ],
+    "reward_gate_tilt_rad": 0.5,
+    "root_linear_velocity_clip": 6.0,
+    "root_linear_velocity_scale": 2.0,
+    "schema_version": "SinglePoseRecoveryPhysicsV1",
+    "stable_weight": 1.0,
+    "success_reward": 10.0,
+    "time_weight": 0.1,
+    "torque_weight": 0.002,
+    "upright_weight": 2.0,
+    "wheel_action_scale": 25.0,
+    "wheel_kd": 0.0,
+    "wheel_sigma_rad_s": 2.0,
+    "wheel_smooth_weight": 0.01
+  },
+  "history_sha256": "38bcf249c2a7add110c18f126f064c9cfc31259b8ee64cf5c7a0c6c64f03923b",
+  "validation_input": {
+    "file": "history.npy",
+    "sha256": "38bcf249c2a7add110c18f126f064c9cfc31259b8ee64cf5c7a0c6c64f03923b",
+    "shape": [
+      64,
+      110
+    ],
+    "source": "sealed_real_history_from_explicit_run_export"
+  },
+  "history_origin": {
+    "history": {
+      "path": "R:\\wheel_leg_rl_runs\\university_comparison_20261125_fudan_recovery_retrain_a\\training\\fudan_recovery\\export\\history.npy",
+      "bytes": 28288,
+      "sha256": "38bcf249c2a7add110c18f126f064c9cfc31259b8ee64cf5c7a0c6c64f03923b"
+    },
+    "deployment": {
+      "path": "R:\\wheel_leg_rl_runs\\university_comparison_20261125_fudan_recovery_retrain_a\\training\\fudan_recovery\\export\\deployment.json",
+      "bytes": 5066,
+      "sha256": "9a005bd66f6aeefb4931fba6b5a6b6c756893494e1cfecf301e9fe65a18ea5e8"
+    }
+  },
+  "history_same_checkpoint_confirmed": false,
+  "hardware_verified": false
+}

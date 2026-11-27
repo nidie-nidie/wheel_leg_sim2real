@@ -1,0 +1,24 @@
+{
+  "accepted": true,
+  "task": "recovery",
+  "training_started": false,
+  "implementation_sha256": {
+    "policy_switching/training/mit_control.py": "7144ea5fcb67aeed9eb315f3dac620dadfbd518f09c4e8df86a198ae64aaf680",
+    "policy_switching/training/mit_gate.py": "93fe1b53736909f26e6f1873bed14b48b88195ec15751eacd0ab171d50411287",
+    "policy_switching/training/mapped_control.py": "6c12999a1b36345f4de9422512af504e06247524b34440fbeb1a7dd4011656af",
+    "policy_switching/training/environment.py": "3108474daf5005dcb32aaa7bce2045e86f7dbfbc563eabf34cf366337eb505e0",
+    "policy_switching/training/sources.py": "f8c7e72bfc9bc218d9b1e0cd4c8a5ceaf8def9c6f770c179ada5becd09016b8c",
+    "policy_switching/training/config.py": "ae2faca6cf1c501e47333b8f38b8986bc789e123566a4c8ef98483f46574f401",
+    "policy_switching/training/verify_mit_environment.py": "96fd721f0bbf0f1c44512ad1eee90acae459bcd8782a857234be40b49583b23a",
+    "policy_switching/motor_transmission/geometry.py": "4bc3bc15517c763fea89c260f96b36d9e6af34b780f7f04f3d5c19901b4c06d6",
+    "dreamwaq_supermimic_official/src/supermimic_isaac/mit_velocity_response.py": "9319282a06f000f0634c483f81642f2c7700fed110a2697c63083d0c6553bb25",
+    "wheelleg_dreamwaq/training/recovery/single_pose_env.py": "8881eda819b7e93289d600b4f408f1f197ef23bd603f64f39e775a3a4daba0bf",
+    "wheelleg_dreamwaq/training/recovery/single_pose_config.py": "1c19c93f6ba2bc93c5e01173283ff7b256a6b92d55830322349b0f50b0661bd1",
+    "wheelleg_dreamwaq/training/recovery/mapped_articulation.py": "ef46acd4d828868345c842b8f4a42d4bbeb01dd4f592771f2676884206f9d1bf",
+    "wheelleg_dreamwaq/training/recovery/multi_pose_train.py": "9844a67fbce476d3232fac40c9c43e18f00722e03483b715bcb8efb458bc5718",
+    "wheelleg_dreamwaq/training/recovery/multi_pose_env.py": "7f460ab72643e8697edf8fd84e2c1d80e11e238218e0cad50d9f58159d48c281",
+    "wheelleg_dreamwaq/training/recovery/actuation_identity.py": "aa42c743fef0b7c84576294420efc5f622f2931912f44c2060108f4cc6817e68",
+    "wheelleg_dreamwaq/training/recovery/randomized_multi_pose_env.py": "87b2d78ed456c38f928e98340fee7bfdba510bd9770ddf14e7bb923d5e2448eb",
+    "policy_switching/artifacts/switch_common_nonwheel60_mujoco_all8_20261123_a/models/environment_00/model.xml": "107b1f7123973dd6d7a9abd3e08d1a842908f15a7ccf5e6b7c38c1d569d8e2c0"
+  }
+}

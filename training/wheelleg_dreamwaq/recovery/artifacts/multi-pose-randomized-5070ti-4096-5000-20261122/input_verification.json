@@ -1,0 +1,80 @@
+{
+  "cuda_initialized": false,
+  "files_verified": 186,
+  "inertial_randomization": {
+    "base_com_offset_half_extent_fraction": 0.2,
+    "mass_body_selection": "physical_bodies_exclude_dummy",
+    "mass_scale_range": [
+      0.8,
+      1.2
+    ],
+    "resample": "creation",
+    "schema_version": "MultiPoseInertialRandomizationV1"
+  },
+  "inherited_learning_rate": [
+    7.593750000000004e-05
+  ],
+  "new_ppo_updates": 5000,
+  "num_envs": 4096,
+  "passed": true,
+  "pose_bank_identity": {
+    "bank_file_sha256": "6f4df4cd9c07c435d3cd4c57bd49d2bb7b74c98f02faeda7a3efa6dd69cce5da",
+    "bank_identity_sha256": "f64516ad22797f75d911f93309392ea54dc51056ec6e0e4ff280943ac1682a63",
+    "records": [
+      {
+        "id": "original",
+        "sha256": "c351292b09e974051e0e66f05eb9c79d418e2a0f5de88098ef2fa3096b6b6568"
+      },
+      {
+        "id": "candidate_02",
+        "sha256": "2b4f5cca3d409311322ab6ad5e4f7431e3ca98cdfc58412de7ac641d17a9bcbc"
+      },
+      {
+        "id": "candidate_03",
+        "sha256": "e578d34e2ce505a03b92c03e4d1d3c460cd10989bd933a8c251f16b8caa564a4"
+      },
+      {
+        "id": "candidate_05",
+        "sha256": "a6728ff5fb25e5a283b9f9095b4b89f2720f38e2e5bc7cab0b231e03673e11c4"
+      },
+      {
+        "id": "candidate_06",
+        "sha256": "afc344bedf01f2210398cf1defea607ea46d1c1beebeed30f0bf606f83a3fe77"
+      },
+      {
+        "id": "candidate_10",
+        "sha256": "bfeadda8aabcd35050f3cc6aad2e8305d7c91d7609f582df100e5081c0e1ea4b"
+      },
+      {
+        "id": "candidate_14",
+        "sha256": "e9e0a34b7885d9a0efbc62fdcb5462229641d3159824a4fb90f82f61c9b16e29"
+      },
+      {
+        "id": "candidate_17",
+        "sha256": "ea1d5f63fd25db404b5b5763dd1437fe9b7e91887a57387928d5915251b22b36"
+      }
+    ],
+    "root_orientation_target_wxyz": [
+      0.9999010684593043,
+      0.013493593142054408,
+      -5.360622635987233e-05,
+      -0.003971569517344425
+    ],
+    "schema_version": "MultiPoseRecoveryBankV1",
+    "source_task_version": "single_pose.v2",
+    "validation_summary_sha256": "41002515fb9c8968ce719693bac597e1f4d0fcb7d8cdbfb88d73d0b86984265c",
+    "verification_sha256": "a87e61e985c1cab9a58ae0b91877219be27528c3fbf50ff3b6b480c1fe1e9ab7"
+  },
+  "pose_ids": [
+    "original",
+    "candidate_02",
+    "candidate_03",
+    "candidate_05",
+    "candidate_06",
+    "candidate_10",
+    "candidate_14",
+    "candidate_17"
+  ],
+  "quality_acceptance": false,
+  "source_updates": 1200
+}

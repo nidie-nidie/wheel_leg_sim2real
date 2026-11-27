@@ -1,0 +1,29 @@
+{
+  "schema": "H723ModelSourcesV1",
+  "models": [
+    {
+      "family": "fudan",
+      "task": "walking",
+      "kind": "compatible_checkpoint",
+      "source_file": "fudan/walking/source.json"
+    },
+    {
+      "family": "fudan",
+      "task": "recovery",
+      "kind": "compatible_checkpoint",
+      "source_file": "fudan/recovery/source.json"
+    },
+    {
+      "family": "scut",
+      "task": "walking",
+      "kind": "compatible_checkpoint",
+      "source_file": "scut/walking/source.json"
+    },
+    {
+      "family": "scut",
+      "task": "recovery",
+      "kind": "compatible_checkpoint",
+      "source_file": "scut/recovery/source.json"
+    }
+  ]
+}

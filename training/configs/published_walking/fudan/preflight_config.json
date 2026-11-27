@@ -1,0 +1,63 @@
+{
+  "protocol": "common_walking_v1",
+  "num_envs": 32,
+  "seed": 42,
+  "device": "cuda:0",
+  "endpoint": "tcp://127.0.0.1:5591",
+  "updates": 22,
+  "rollout_steps": 24,
+  "episode_steps": 500,
+  "warmup_steps": 100,
+  "timeout_ms": 300000,
+  "checkpoint_interval_updates": 25,
+  "init_noise_std": 1.0,
+  "critic_hidden_dims": [
+    256,
+    128
+  ],
+  "train_world_model": false,
+  "motor_transmission": "university_fudan_serial",
+  "source_profile": "workspace_pace_20261124",
+  "mapped_response_profile": "actual_mit_velocity_20261124",
+  "pace_model_sha256": "eed84e538375a41239246503868b5398eb138e020079ce5c2a829d01a284e8b4",
+  "physics_source": {
+    "config": {
+      "path": "wheelleg_dreamwaq/recovery/artifacts/multi-pose-randomized-5070ti-4096-5000-20261122/training_config.json",
+      "sha256": "58815cae68114c3ded112a0431b1ec99280effb938ccee18a746099830140d34"
+    },
+    "asset": {
+      "path": "dreamwaq_supermimic_official/assets/limited_mass_robot.usda",
+      "sha256": "cc2530a0b336fc9a02d5a66936114aaf1b8bace736b9fc34dd7100e433bdf28f"
+    },
+    "pose_bank": {
+      "path": "wheelleg_dreamwaq/recovery/artifacts/multi-pose-randomized-5070ti-4096-5000-20261122/pose_bank.json",
+      "sha256": "6f4df4cd9c07c435d3cd4c57bd49d2bb7b74c98f02faeda7a3efa6dd69cce5da"
+    }
+  },
+  "mapped_geometry_sha256": "107b1f7123973dd6d7a9abd3e08d1a842908f15a7ccf5e6b7c38c1d569d8e2c0",
+  "ppo": {
+    "num_learning_epochs": 5,
+    "num_mini_batches": 8,
+    "learning_rate": 0.001,
+    "clip_param": 0.2,
+    "gamma": 0.99,
+    "lam": 0.95,
+    "entropy_coef": 0.01,
+    "value_loss_coef": 1.0,
+    "max_grad_norm": 1.0,
+    "desired_kl": 0.01
+  },
+  "comparison_schema": "UniversityCommonWalkingConfigV1",
+  "arm": "fudan",
+  "university_arm": "fudan",
+  "run_kind": "preflight",
+  "asset_manifest": {
+    "path": "university_reproduction/asset_manifest.json",
+    "sha256": "038844d6930c91f0c24957c810429bbf1953cc392e40c2274380ea014397f7cf"
+  },
+  "backend_asset": {
+    "path": "university_reproduction/fudan/assets/training_serial.usdc",
+    "sha256": "9db437adb60478d81e9453e71be3cf3a246e5ef9a9295481ff05684cc616721b"
+  },
+  "comparison_identity_sha256": "b034fa978b959ca084144e16fda86727169ce603233128d59fcc7bec5a9c1ef7"
+}

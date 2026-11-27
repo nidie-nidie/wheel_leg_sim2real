@@ -1,0 +1,189 @@
+{
+  "schema": "IndependentNativeUsdUniversityAuditV1",
+  "source_sha_unchanged": true,
+  "source": {
+    "body_count": 27,
+    "tree_dof_count": 26,
+    "closure_count": 4,
+    "collider_count": 14,
+    "closure_types": {
+      "/wheel_leg_urdf4/jIO/jIO_loop_closure": "PhysicsRevoluteJoint",
+      "/wheel_leg_urdf4/jKN/jKN_loop_closure": "PhysicsRevoluteJoint",
+      "/wheel_leg_urdf4/jEC/jAG_loop_closure": "PhysicsRevoluteJoint",
+      "/wheel_leg_urdf4/jCF/jCF_revolute_joint": "PhysicsRevoluteJoint"
+    },
+    "limits_deg": {
+      "jOP": [
+        -92.5,
+        3.0
+      ],
+      "jGH": [
+        -3.0,
+        92.5
+      ]
+    },
+    "mass_kg": 10.87965894676745,
+    "com_w_m": [
+      0.041857546929205354,
+      -1.2871219567305265,
+      -0.0006603666716732238
+    ],
+    "inertia_com_w_kg_m2": [
+      [
+        0.062324332888392474,
+        2.022872031636242e-05,
+        4.993509786891331e-05
+      ],
+      [
+        2.022872031636242e-05,
+        0.21728800739341633,
+        0.013013204058491918
+      ],
+      [
+        4.993509786891331e-05,
+        0.013013204058491918,
+        0.2298073932381124
+      ]
+    ]
+  },
+  "variants": {
+    "fudan_training_serial": {
+      "body_count": 7,
+      "tree_dof_count": 6,
+      "closure_count": 0,
+      "collider_count": 7,
+      "closure_types": {},
+      "limits_deg": {
+        "jOP": [
+          -92.5,
+          3.0
+        ],
+        "jGH": [
+          -3.0,
+          92.5
+        ]
+      },
+      "mass_kg": 10.879658877849579,
+      "com_w_m": [
+        0.04185754764286384,
+        -1.2871219884818081,
+        -0.0006603669549409521
+      ],
+      "inertia_com_w_kg_m2": [
+        [
+          0.062324325891026544,
+          2.0228593336754468e-05,
+          4.9934984255064346e-05
+        ],
+        [
+          2.0228593336754468e-05,
+          0.21728800638351095,
+          0.013013208652826215
+        ],
+        [
+          4.9934984255064346e-05,
+          0.013013208652826218,
+          0.22980738465651013
+        ]
+      ]
+    },
+    "fudan_replay_closed_chain": {
+      "body_count": 27,
+      "tree_dof_count": 26,
+      "closure_count": 4,
+      "collider_count": 14,
+      "closure_types": {
+        "/wheel_leg_urdf4/jIO/jIO_loop_closure": "PhysicsSphericalJoint",
+        "/wheel_leg_urdf4/jKN/jKN_loop_closure": "PhysicsSphericalJoint",
+        "/wheel_leg_urdf4/jEC/jAG_loop_closure": "PhysicsSphericalJoint",
+        "/wheel_leg_urdf4/jCF/jCF_revolute_joint": "PhysicsSphericalJoint"
+      },
+      "limits_deg": {
+        "jOP": [
+          -92.5,
+          3.0
+        ],
+        "jGH": [
+          -3.0,
+          92.5
+        ]
+      },
+      "mass_kg": 10.87965894676745,
+      "com_w_m": [
+        0.041857546929205354,
+        -1.2871219567305265,
+        -0.0006603666716732238
+      ],
+      "inertia_com_w_kg_m2": [
+        [
+          0.062324332888392474,
+          2.022872031636242e-05,
+          4.993509786891331e-05
+        ],
+        [
+          2.022872031636242e-05,
+          0.21728800739341633,
+          0.013013204058491918
+        ],
+        [
+          4.993509786891331e-05,
+          0.013013204058491918,
+          0.2298073932381124
+        ]
+      ]
+    },
+    "scut_training_closed_chain": {
+      "body_count": 27,
+      "tree_dof_count": 26,
+      "closure_count": 4,
+      "collider_count": 14,
+      "closure_types": {
+        "/wheel_leg_urdf4/jIO/jIO_loop_closure": "PhysicsSphericalJoint",
+        "/wheel_leg_urdf4/jKN/jKN_loop_closure": "PhysicsSphericalJoint",
+        "/wheel_leg_urdf4/jEC/jAG_loop_closure": "PhysicsSphericalJoint",
+        "/wheel_leg_urdf4/jCF/jCF_revolute_joint": "PhysicsSphericalJoint"
+      },
+      "limits_deg": {
+        "jOP": [
+          -92.5,
+          3.0
+        ],
+        "jGH": [
+          -3.0,
+          92.5
+        ]
+      },
+      "mass_kg": 10.87965894676745,
+      "com_w_m": [
+        0.041857546929205354,
+        -1.2871219567305265,
+        -0.0006603666716732238
+      ],
+      "inertia_com_w_kg_m2": [
+        [
+          0.062324332888392474,
+          2.022872031636242e-05,
+          4.993509786891331e-05
+        ],
+        [
+          2.022872031636242e-05,
+          0.21728800739341633,
+          0.013013204058491918
+        ],
+        [
+          4.993509786891331e-05,
+          0.013013204058491918,
+          0.2298073932381124
+        ]
+      ]
+    }
+  },
+  "native_usd_version": [
+    0,
+    26,
+    11
+  ],
+  "static_only": true,
+  "isaac_started": false,
+  "training_started": false
+}

@@ -1,0 +1,17 @@
+#usda 1.0
+(
+    defaultPrim = "wheel_leg_urdf4"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "wheel_leg_urdf4" (
+    prepend references = @../../wheel_leg_urdf4_usd_joint_limits_20261119/wheel_leg_urdf4/wheel_leg_urdf4.usd@</wheel_leg_urdf4>
+)
+{
+    over "GroundPlane" (
+        active = false
+    )
+    {
+    }
+}

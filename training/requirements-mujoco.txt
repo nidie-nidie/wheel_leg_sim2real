@@ -1,0 +1,9 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.7.0+cpu
+numpy==2.4.6
+mujoco==3.14.0
+scipy==1.15.3
+psutil==5.9.8
+imageio==2.37.0
+imageio-ffmpeg==0.6.0
+

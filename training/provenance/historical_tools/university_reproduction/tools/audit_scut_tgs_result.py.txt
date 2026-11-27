@@ -1,0 +1,166 @@
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+import torch
+
+
+ROOT = Path("R:/wheel_leg_rl_runs/university_comparison_20261125_scut_recovery_a")
+RUN = ROOT / "diagnostics/scut_closure_tgs_20261125_a"
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def seal(path):
+    path = Path(path)
+    checksum = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            checksum.update(block)
+    return {"path": str(path.resolve()), "bytes": path.stat().st_size, "sha256": checksum.hexdigest()}
+
+
+def check_seal(record):
+    actual = seal(record["path"])
+    assert actual["bytes"] == record["bytes"] and actual["sha256"] == record["sha256"], record["path"]
+    return actual
+
+
+def canonical(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False,
+        separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+
+
+def exact(left, right):
+    if isinstance(left, torch.Tensor):
+        assert isinstance(right, torch.Tensor) and left.dtype == right.dtype and torch.equal(left, right)
+    elif isinstance(left, dict):
+        assert left.keys() == right.keys()
+        for key in left:
+            exact(left[key], right[key])
+    elif isinstance(left, (tuple, list)):
+        assert type(left) is type(right) and len(left) == len(right)
+        for first, second in zip(left, right, strict=True):
+            exact(first, second)
+    else:
+        assert left == right
+
+
+def main():
+    result = read(RUN / "result.json")
+    inputs = read(RUN / "diagnostic_inputs.json")
+    observer = read(RUN / "trace/observer.json")
+    proof = read(RUN / "initial_evidence_comparison.json")
+    manifest = read(RUN / "manifest.json")
+    old_manifest = read(ROOT / "training/scut_recovery/manifest.json")
+    layout = read(RUN / "trace/layout.json")
+    metadata = read(RUN / "trace/tgs_initial_metadata.json")
+    diagnostic_manifest = read(RUN / "diagnostic_manifest.json")
+    exception = read(RUN / "original_exception.json")
+    records = inputs["sources"] + inputs["diagnostic_code"] + observer["files"]
+    records += [proof["actual_physical_readback"], proof["source_physical_readback"]]
+    records += list(proof["inertia_npz"].values())
+    records += [diagnostic_manifest["original_worker_manifest"]]
+    parameters_proof = result["initial_parameters_comparison"]
+    records += [parameters_proof[key] for key in ("source", "actual", "derived_source_readback_for_comparison")]
+    seals = [check_seal(record) for record in records]
+
+    # 完整参数独立逐项核对，只替换已经明确记录的求解器名称。
+    actual = read(parameters_proof["actual"]["path"])
+    source = read(parameters_proof["source"]["path"])
+    assert canonical(actual["parameters"]) == actual["parameters_sha256"]
+    assert canonical(source["parameters"]) == source["parameters_sha256"]
+    assert source["parameters"]["solver"]["solver"] == "PGS"
+    assert actual["parameters"]["solver"]["solver"] == "TGS"
+    source["parameters"]["solver"]["solver"] = "TGS"
+    assert source["parameters"] == actual["parameters"]
+    assert parameters_proof["actual_parameters_sha256"] == actual["parameters_sha256"]
+    assert diagnostic_manifest["physical_parameters_sha256"] == actual["parameters_sha256"]
+    assert metadata["actual_environment_metadata"]["parameters_sha256"] == actual["parameters_sha256"]
+    assert layout["parameters_sha256"] == actual["parameters_sha256"]
+    for field in ("config", "identity", "initial_model_sha256"):
+        assert manifest[field] == old_manifest[field], field
+
+    # NPZ全部数组精确相同，元数据仅允许采集时钟不同。
+    with np.load(proof["inertia_npz"]["actual"]["path"], allow_pickle=False) as new, np.load(
+            proof["inertia_npz"]["source"]["path"], allow_pickle=False) as old:
+        assert set(new.files) == set(old.files)
+        for key in new.files:
+            if key == "metadata_json":
+                left, right = json.loads(str(new[key])), json.loads(str(old[key]))
+                left.pop("captured_at_utc")
+                right.pop("captured_at_utc")
+                assert left == right
+            else:
+                assert new[key].dtype == old[key].dtype and new[key].shape == old[key].shape
+                assert np.array_equal(new[key], old[key]), key
+    left, right = manifest["initial_validation"], old_manifest["initial_validation"]
+    left = json.loads(json.dumps(left))
+    right = json.loads(json.dumps(right))
+    for value in (left, right):
+        value["audit"].pop("parameters_sha256")
+        value["audit"].pop("readback_path")
+        value["audit"]["inertial_validation"].pop("initial_readback_evidence_path")
+    assert left == right
+
+    trace = torch.load(RUN / "trace/physics_steps.pt", map_location="cpu", weights_only=False)
+    rows = trace["rows"]
+    baseline = torch.load(ROOT / "diagnostics/scut_closure_baseline_20261125_a/trace/physics_steps.pt",
+        map_location="cpu", weights_only=False)
+    for key in ("before", "pace_before", "compute_input", "episode_steps_before", "pose_id_before"):
+        exact(rows[0][key], baseline["rows"][0][key])
+    assert len(rows) == 223 and [row["physics_step"] for row in rows] == list(range(1, 224))
+    assert trace["pending_incomplete_interval"] is None
+    assert not observer["observer_errors"]
+    assert all(item["before"] == item["after"] for item in observer["rng_checks"])
+    assert observer["call_counts"] == {"compute": 223, "guard": 223, "reset": 56, "update": 2}
+    assert all(row["global_environments_above_5mm"] == 0 for row in rows)
+    peak = max(rows, key=lambda row: row["global_maximum_loop_error_m"])
+    assert peak["global_maximum_loop_error_m"] == result["maximum_loop_error_m"] < .005
+    assert exception["error"] == "DiagnosticBoundaryReached"
+    assert result["outcome"] == "bounded_prefix_completed" and result["fault_file"] is None
+    assert not (RUN / "environment/physics/first_loop_closure_failure.pt").exists()
+    assert result["actual_solver"]["temporary_functions_restored"] is True
+    assert result["actual_solver"]["actual_solver_readback"] == actual["parameters"]["solver"]
+    assert result["actual_solver"]["configuration_calls"] == 1
+    assert result["actual_solver"]["solver_readback_calls"] == 7
+    assert actual["parameters"]["solver"]["checked_environments"] == 8192
+    assert actual["parameters"]["solver"]["position_iterations"] == 96
+    assert actual["parameters"]["solver"]["velocity_iterations"] == 4
+
+    summary = {"schema": "IndependentSCUTTGSAuditV1", "passed": True,
+        "input_directory": str(RUN), "seals_checked": seals,
+        "initial_state_and_inertial_arrays_exact": True, "only_solver_parameter_differs": True,
+        "initial_focus_recorded_state_pace_and_actual_input_exact": True,
+        "initial_model_and_original_identity_exact": True,
+        "source_parameter_sha256": parameters_proof["source_parameters_sha256"],
+        "actual_parameter_sha256": actual["parameters_sha256"],
+        "physics_steps": len(rows), "control_steps_started": rows[-1]["current_control_step"],
+        "final_substep_in_control": rows[-1]["substep_in_control"],
+        "simulation_duration_s": len(rows) * .005,
+        "global_maximum_loop_error_m": peak["global_maximum_loop_error_m"],
+        "global_peak_physics_step": peak["physics_step"],
+        "focus_6610_maximum_loop_error_m": max(float(row["after"]["loop_errors_m"].max()) for row in rows),
+        "focus_6610_step222_loop_errors_m": rows[221]["after"]["loop_errors_m"].tolist(),
+        "focus_6610_step223_loop_errors_m": rows[222]["after"]["loop_errors_m"].tolist(),
+        "rng_checks": len(observer["rng_checks"]), "rng_checks_changed": 0,
+        "call_counts": observer["call_counts"], "ppo_updates": result["ppo_updates"],
+        "exception_type": exception["error"], "exception_message": exception["message"],
+        "same_state_single_interval_causality": False, "long_training_validated": False,
+        "physical_loop_error_meaning": "positive_Euclidean_anchor_distance_in_meters; no_sign",
+        "limitations": ["Global maxima do not identify the peak environment in the saved observer data.",
+            "Scene/iteration readback is from actual stage attributes; individual native joint impulses were unavailable.",
+            "The solver differs from scene creation, so subsequent states/actions/PPO updates may diverge."]}
+    output = ROOT / "diagnostics/scut_tgs_independent_audit_20261125_a.json"
+    output.write_text(json.dumps(summary, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    print(json.dumps({"output": seal(output), **{key: value for key, value in summary.items()
+        if key not in ("seals_checked", "ppo_updates", "limitations")}}, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

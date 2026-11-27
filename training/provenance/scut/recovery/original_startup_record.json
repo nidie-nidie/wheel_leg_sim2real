@@ -1,0 +1,22 @@
+{
+  "command": [
+    "E:\\wheel_leg_rl-main\\wheelleg_dreamwaq\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "university_reproduction.recovery.worker",
+    "--headless",
+    "--config",
+    "E:\\wheel_leg_rl-main\\university_reproduction\\runs\\tgs_reset_20261125_a\\configs\\scut\\train_config.json",
+    "--output",
+    "R:\\wheel_leg_rl_runs\\university_comparison_20261125_scut_tgs_reset_a\\train",
+    "--mode",
+    "train",
+    "--preflight-report",
+    "R:\\wheel_leg_rl_runs\\university_comparison_20261125_scut_tgs_reset_a\\preflight\\preflight.json",
+    "--capacity-report",
+    "R:\\wheel_leg_rl_runs\\university_comparison_20261125_scut_tgs_reset_a\\capacity\\capacity.json"
+  ],
+  "pid": 43268,
+  "mode": "train",
+  "arm": "scut"
+}

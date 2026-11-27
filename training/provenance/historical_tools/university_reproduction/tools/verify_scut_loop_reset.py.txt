@@ -1,0 +1,455 @@
+from __future__ import annotations
+
+import argparse
+from copy import deepcopy
+import hashlib
+import importlib.metadata
+import json
+import os
+from pathlib import Path
+import random
+import traceback
+
+import numpy as np
+import torch
+
+from university_reproduction.common.physics_contract import contract_for_diagnostic
+from university_reproduction.recovery.prepare import identity, make_config, runtime_dependencies, stable_hash, write_json
+
+
+FAULT_SHA = "208dac4cea8d0f7c5885cee0facc9f099f64104a883ec405ddc12017cc739b1f"
+SOURCE_ROOT = Path("R:/wheel_leg_rl_runs/university_comparison_20261125_scut_recovery_a")
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def seal(path):
+    path = Path(path).resolve()
+    with path.open("rb") as stream:
+        sha = hashlib.file_digest(stream, "sha256").hexdigest()
+    return {"path": str(path), "bytes": path.stat().st_size, "sha256": sha}
+
+
+def cpu(value):
+    if isinstance(value, torch.Tensor):
+        return value.detach().cpu().clone()
+    if isinstance(value, dict):
+        return {name: cpu(item) for name, item in value.items()}
+    if isinstance(value, (tuple, list)):
+        return type(value)(cpu(item) for item in value)
+    return deepcopy(value)
+
+
+def exact(actual, expected, name):
+    if isinstance(expected, torch.Tensor):
+        if (not isinstance(actual, torch.Tensor) or actual.dtype != expected.dtype
+                or actual.shape != expected.shape or not torch.equal(actual.cpu(), expected.cpu())):
+            raise ValueError("真实证据不相同：" + name)
+    elif isinstance(expected, dict):
+        if not isinstance(actual, dict) or set(actual) != set(expected):
+            raise ValueError("真实证据字段不同：" + name)
+        for key in expected:
+            exact(actual[key], expected[key], name + "/" + str(key))
+    elif isinstance(expected, (tuple, list)):
+        if not isinstance(actual, type(expected)) or len(actual) != len(expected):
+            raise ValueError("真实证据列表不同：" + name)
+        for index, (first, second) in enumerate(zip(actual, expected, strict=True)):
+            exact(first, second, name + "/" + str(index))
+    elif actual != expected:
+        raise ValueError(f"真实证据不同：{name}: {actual!r} != {expected!r}")
+
+
+def check_inputs(args):
+    source, baseline = args.source_run.resolve(), args.baseline.resolve()
+    fault_path = source / "environment/physics/first_loop_closure_failure.pt"
+    if seal(fault_path)["sha256"] != FAULT_SHA:
+        raise ValueError("原闭链故障文件SHA不同")
+    fault = torch.load(fault_path, map_location="cpu", weights_only=False)
+    if (fault["physics_step"] != 222 or fault["control_step"] != 55
+            or fault["environment_ids"].tolist() != [6610] or fault["failure"] != "loop_closure"):
+        raise ValueError("原故障时钟或环境身份不同")
+    baseline_result = read(baseline / "result.json")
+    for name in ("expected_original_failure_reproduced", "exact_source_losses", "exact_source_fault_tensors"):
+        if baseline_result.get(name) is not True:
+            raise ValueError("原PGS基线缺少严格通过证据：" + name)
+    manifest = read(source / "manifest.json")
+    config = make_config("scut", num_envs=8192, updates=3, seed=42, run_kind="preflight",
+                         save_interval=manifest["config"]["legacy"]["ppo"]["save_interval"])
+    exact(config["legacy"], manifest["config"]["legacy"], "原任务和PPO配置")
+    for name, version in runtime_dependencies().items():
+        if importlib.metadata.version(name) != version:
+            raise ValueError("本次实际Python依赖与配置不同：" + name)
+    diagnostic = deepcopy(config)
+    diagnostic["physics_contract"] = contract_for_diagnostic()
+    diagnostic["identity_sha256"] = stable_hash(identity(diagnostic))
+    # 诊断合同只用于直接构造环境，不进入正式配置加载、准备或训练入口。
+    paths = [Path(__file__), source / "manifest.json", fault_path, baseline / "result.json",
+             baseline / "trace/ppo_updates.json", Path(manifest["initial_validation"]["audit"]["readback_path"])]
+    sources = [seal(path) for path in paths]
+    if not args.output.resolve().is_relative_to(source.parent.parent / "diagnostics"):
+        raise ValueError("独立诊断只能输出到本实验diagnostics目录")
+    if args.output.exists():
+        raise FileExistsError(args.output)
+    return config, diagnostic, manifest, fault, baseline_result["ppo_updates"], sources
+
+
+class Observer:
+    def __init__(self, direct, runner, output, fault, updates):
+        self.direct, self.runner, self.backend = direct, runner, direct.backend
+        self.output, self.source_fault, self.source_updates = output, fault, updates
+        self.originals, self.isolations, self.fault_controls, self.ppo = [], [], [], []
+        self.isolated = torch.zeros(direct.num_envs, device=direct.device, dtype=torch.bool)
+        self.control = 0
+        self.batch_rows = []
+        self.last_values = None
+        self.first_fault_compared = False
+
+    def patch(self, obj, name, replacement):
+        original = getattr(obj, name)
+        self.originals.append((obj, name, original))
+        setattr(obj, name, replacement(original))
+
+    def detach(self):
+        for obj, name, original in reversed(self.originals):
+            setattr(obj, name, original)
+        self.originals.clear()
+
+    def pace(self):
+        response = self.backend.response
+        return {name: getattr(response, name).clone() for name in (
+            "history", "primed", "steps", "wheel_state", "last_delayed_targets", "last_quantized_targets",
+            "last_mit_effort", "computed_effort", "target_clipped")}
+
+    def task(self):
+        env = self.direct
+        return {"pose_rng": env._pose_generator.get_state().clone(),
+            "history": env._history.flattened().clone(), **{name: getattr(env, name).clone() for name in (
+                "pose_ids", "episode_length_buf", "_action", "_raw_action", "_previous_action",
+                "_previous_previous_action", "_pose_reset_counts", "_hold_steps")}}
+
+    def attach(self):
+        self.patch(self.backend, "_record_loop_isolation", self.record_fault)
+        self.patch(self.backend, "_isolate_loop_environments", self.isolate)
+        self.patch(self.backend, "_guard", self.guard)
+        self.patch(self.backend, "step", self.physics_step)
+        self.patch(self.direct, "step", self.task_step)
+        self.patch(self.runner.algorithm.storage, "compute_returns", self.returns)
+        self.patch(self.runner.algorithm.storage, "mini_batch_generator", self.batches)
+        self.patch(self.runner.algorithm, "update", self.update)
+
+    def record_fault(self, original):
+        def wrapped(ids, inputs, peaks):
+            record = original(ids, inputs, peaks)
+            if not self.first_fault_compared:
+                path = self.backend.run_dir / "first_loop_closure_failure.pt"
+                actual = torch.load(path, map_location="cpu", weights_only=False)
+                exact(actual, self.source_fault, "原始222子步故障全部字段")
+                self.first_fault_compared = True
+                write_json(self.output / "exact_first_fault.json", {"passed": True,
+                    "original": FAULT_SHA, "actual": seal(path), "all_payload_fields_equal": True})
+            return record
+        return wrapped
+
+    def isolate(self, original):
+        def wrapped(ids, record):
+            backend, env = self.backend, self.direct
+            healthy = torch.ones(env.num_envs, dtype=torch.bool, device=env.device)
+            healthy[ids] = False
+            before_task, before_pace = self.task(), self.pace()
+            generation, selected = backend._reset_generation.clone(), backend._bank_selection[ids].clone()
+            original(ids, record)
+            exact(self.task(), before_task, "隔离不改变任务历史、姿态和回合计数")
+            expected_generation = generation.clone()
+            expected_generation[ids] += 1
+            exact(backend._reset_generation, expected_generation, "隔离重置代次")
+            exact(backend._bank_selection[ids], selected, "隔离保持原姿态编号")
+            after_pace = self.pace()
+            for name, value in before_pace.items():
+                axis = 1 if name == "history" else 0
+                exact(after_pace[name].index_select(axis, healthy.nonzero().flatten()),
+                      value.index_select(axis, healthy.nonzero().flatten()), "健康PACE/" + name)
+            self.check_prime(ids)
+            if (backend.robot.root_physx_view.get_dof_actuation_forces()[ids] != 0).any():
+                raise ValueError("子步隔离后的真实PhysX力矩未清零")
+            self.isolated[ids] = True
+            self.isolations.append({"physics_step": backend.physics_steps, "control_step": backend.control_steps + 1,
+                "environment_ids": ids.cpu().tolist(), "new_fault": record, "healthy_pace_unchanged": True,
+                "task_unchanged": True, "selected_prime_verified": True})
+        return wrapped
+
+    def check_prime(self, ids):
+        response = self.backend.response
+        q = self.backend.robot.data.joint_pos[:, self.backend.active_ids].clone()
+        q[:, 4:] = 0.
+        quantized = response.quantize_targets(q)[ids]
+        exact(response.history[:, ids], quantized[None].expand(response.history.shape[0], -1, -1), "prime实际角历史")
+        for name in ("last_delayed_targets", "last_quantized_targets"):
+            exact(getattr(response, name)[ids], quantized, "prime/" + name)
+        for name in ("steps", "wheel_state", "last_mit_effort", "computed_effort", "target_clipped"):
+            value = getattr(response, name)[ids]
+            if value.any():
+                raise ValueError("prime未清空：" + name)
+        if not response.primed[ids].all():
+            raise ValueError("prime未标记真实初始化")
+
+    def guard(self, original):
+        def wrapped(before, inputs):
+            if self.backend.physics_steps > 288:
+                raise RuntimeError("诊断超出三次PPO更新的物理预算")
+            if self.isolated.any():
+                for name in ("limited_effort_nm", "physx_actuation_effort_nm"):
+                    if inputs[name][self.isolated].any():
+                        raise ValueError("已隔离环境后续子步仍有实际施力：" + name)
+            return original(before, inputs)
+        return wrapped
+
+    def physics_step(self, original):
+        def wrapped(action):
+            self.isolated.zero_()
+            steps_before = self.backend.response.steps.clone()
+            result = original(action)
+            exact(result["learning_valid"], ~self.isolated, "生产后端学习有效位")
+            healthy = ~self.isolated
+            exact(self.backend.response.steps[healthy], (steps_before + 4)[healthy], "健康环境四个PACE子步")
+            if self.backend.response.steps[self.isolated].any():
+                raise ValueError("控制步结束隔离环境PACE计数非零")
+            return result
+        return wrapped
+
+    def task_step(self, original):
+        def wrapped(action):
+            from university_reproduction.recovery.verification import _check_transition, _frame
+
+            env, backend = self.direct, self.backend
+            previous_hold = env._hold_steps.clone()
+            generation = backend._reset_generation.clone()
+            reset_counts = env._pose_reset_counts.clone()
+            isolation_start = len(self.isolations)
+            result = original(action)
+            observation, reward, terminated, truncated, extras = result
+            invalid = ~extras["learning_valid"]
+            done = terminated | truncated
+            expected_generation = generation + done.long()
+            for event in self.isolations[isolation_start:]:
+                expected_generation[torch.tensor(event["environment_ids"], device=env.device)] += 1
+            exact(backend._reset_generation, expected_generation, "仅真实隔离和done环境增加重置代次")
+            exact(env._pose_reset_counts, reset_counts + done.long(), "每个任务终态只重置一次")
+            if invalid.any():
+                transition = env.last_transition_validation
+                if transition is None:
+                    raise ValueError("诊断缺少真实终态前转移")
+                errors = _check_transition(env, transition, extras, previous_hold)
+                exact(extras["terminal_observation_valid"], ~invalid, "真实终态观测有效位")
+                exact(extras["physical_failure_masks"]["loop_closure"], invalid, "真实闭链失败与学习排除")
+                if not terminated[invalid].all() or truncated[invalid].any() or "time_outs" in extras:
+                    raise ValueError("闭链失败未成为真实terminated")
+                if ((extras["failure_reasons"][invalid] & 1) == 0).any():
+                    raise ValueError("闭链失败缺少bit0")
+                exact(extras["reward_terms"]["failure"][invalid], reward.new_full((int(invalid.sum()),), -10.), "原失败奖励")
+                ids = invalid.nonzero().flatten()
+                self.check_prime(ids)
+                for name in ("_action", "_raw_action", "_previous_action", "_previous_previous_action", "_hold_steps"):
+                    if getattr(env, name)[ids].any():
+                        raise ValueError("任务重置未清空：" + name)
+                state = env._read_state()
+                frame = _frame(state, env._action, env._q_reference)
+                exact(env._history.frames()[ids], frame[ids, None].expand(-1, 5, -1), "任务重置真实五帧")
+                path = self.output / f"control_{backend.control_steps:06d}.pt"
+                torch.save(cpu({"transition": transition, "extras": extras, "generation_before": generation,
+                    "generation_after": backend._reset_generation, "task_reset_counts_before": reset_counts,
+                    "task_reset_counts_after": env._pose_reset_counts, "observations_after_reset": observation}), path)
+                self.fault_controls.append({"control_step": backend.control_steps, "physics_step": backend.physics_steps,
+                    "environment_ids": ids.cpu().tolist(), "terminated": True, "truncated": False,
+                    "failure_term": -10., "reset_history_verified": True, "reward_recomputation_errors": errors,
+                    "evidence": seal(path), "healthy_not_done_count": int((~done & ~invalid).sum())})
+            self.control += 1
+            return result
+        return wrapped
+
+    def returns(self, original):
+        def wrapped(last_values, gamma, lam, normalize_advantage=True):
+            self.last_values = last_values.clone()
+            return original(last_values, gamma, lam, normalize_advantage)
+        return wrapped
+
+    def batches(self, original):
+        def wrapped(num_mini_batches, num_epochs=8):
+            storage = self.runner.algorithm.storage
+            valid = storage.learning_valid.flatten()
+            for batch in original(num_mini_batches, num_epochs):
+                ids = storage.last_batch_indices.clone()
+                if not valid[ids].all():
+                    raise ValueError("真实PPO mini-batch包含闭链无效样本")
+                self.batch_rows.append(ids.cpu())
+                yield batch
+        return wrapped
+
+    def update(self, original):
+        def wrapped():
+            from university_reproduction.recovery.worker import model_digest
+
+            storage, algorithm = self.runner.algorithm.storage, self.runner.algorithm
+            update = self.runner.completed_updates + 1
+            valid = storage.learning_valid.clone()
+            excluded = int((~valid).sum())
+            self.batch_rows = []
+            expected = torch.zeros_like(self.last_values)
+            returns = torch.empty_like(storage.returns)
+            for index in reversed(range(storage.num_transitions_per_env)):
+                next_value = self.last_values if index == storage.num_transitions_per_env - 1 else storage.values[index + 1]
+                continuing = 1. - storage.dones[index].float()
+                delta = storage.rewards[index] + continuing * algorithm.gamma * next_value - storage.values[index]
+                expected = torch.where(valid[index], delta + continuing * algorithm.gamma * algorithm.lam * expected, 0.)
+                returns[index] = expected + storage.values[index]
+            exact(storage.returns, returns, "实际完整rollout的GAE边界")
+            if excluded:
+                exact(storage.returns[~valid], storage.values[~valid], "无效样本return等于原V")
+                if storage.advantages[~valid].any():
+                    raise ValueError("无效样本优势非零")
+                sample = {name: cpu(getattr(storage, name)) for name in (
+                    "learning_valid", "dones", "rewards", "values", "returns", "advantages")}
+                sample["last_values"] = cpu(self.last_values)
+                torch.save(sample, self.output / f"masked_rollout_{update:03d}.pt")
+            result = original()
+            if len(self.batch_rows) != 40:
+                raise ValueError("PPO没有执行5epoch×8mini-batch")
+            selected = valid.flatten().nonzero().flatten().cpu().sort().values
+            for epoch in range(5):
+                rows = self.batch_rows[epoch * 8:(epoch + 1) * 8]
+                exact(torch.cat(rows).sort().values, selected, "每个epoch完整覆盖且只覆盖有效样本")
+                sizes = [len(row) for row in rows]
+                if max(sizes) - min(sizes) > 1:
+                    raise ValueError("mini-batch大小差超过一")
+            sha = model_digest(self.runner.policy)
+            if update <= 2:
+                if excluded:
+                    raise ValueError("原故障前出现额外闭链事件")
+                source = self.source_updates[update - 1]
+                exact(sha, source["model_sha256"], "故障前PPO完整模型")
+                exact({name: result[name] for name in source["losses"]}, source["losses"], "故障前PPO损失")
+            row = {"update": update, "valid_samples": int(valid.sum()), "excluded_samples": excluded,
+                "model_sha256": sha, "losses": result, "all_40_batches_valid": True,
+                "five_epochs_exact_valid_coverage": True, "full_rollout_gae_equal": True,
+                "source_all_valid_exact": update <= 2}
+            self.ppo.append(row)
+            torch.save(self.batch_rows, self.output / f"minibatch_indices_{update:03d}.pt")
+            write_json(self.output / "ppo_checks.json", self.ppo)
+            return result
+        return wrapped
+
+
+def execute(args, formal, config, manifest, fault, updates, sources):
+    from policy_switching.training.sources import WORKSPACE_PROFILE, use_training_sources
+
+    use_training_sources({"source_profile": WORKSPACE_PROFILE})
+    from isaaclab_rl.rsl_rl import RslRlVecEnvWrapper
+    from university_reproduction.recovery.environment import ComparisonRecoveryEnvironment
+    from university_reproduction.recovery.guarded_ppo import GuardedRecoveryPPORunner
+    from university_reproduction.recovery.verification import verify_initial
+    from university_reproduction.recovery.worker import model_digest
+
+    random.seed(42)
+    np.random.seed(42)
+    torch.manual_seed(42)
+    torch.cuda.manual_seed_all(42)
+    direct = runner = observer = None
+    try:
+        direct = ComparisonRecoveryEnvironment(config, args.output / "environment")
+        wrapped = RslRlVecEnvWrapper(direct, clip_actions=None)
+        initial = verify_initial(direct, args.output)
+        current_parameters = read(initial["audit"]["readback_path"])["parameters"]
+        old_parameters = read(manifest["initial_validation"]["audit"]["readback_path"])["parameters"]
+        current_parameters.pop("physics_contract")
+        exact(current_parameters, old_parameters, "除显式隔离合同外的全部真实PGS参数")
+        resolved = deepcopy(config["legacy"])
+        resolved.update(num_envs=8192, seed=42, updates=3, run_dir=str(args.output / "learner"))
+        resolved["environment"] = {"device": "cuda:0", "run_dir": str(args.output / "learner")}
+        runner = GuardedRecoveryPPORunner(wrapped, resolved)
+        exact(model_digest(runner.policy), manifest["initial_model_sha256"], "全新网络初始化")
+        observer = Observer(direct, runner, args.output, fault, updates)
+        observer.attach()
+        records = runner.learn(3)
+        direct.rollout_barrier()
+        statistics = direct.physics_statistics
+        isolated = sum(len(row["environment_ids"]) for row in observer.fault_controls)
+        isolate_resets = sum(len(row["environment_ids"]) for row in observer.isolations)
+        if (not observer.first_fault_compared or not observer.fault_controls or observer.ppo[-1]["excluded_samples"] == 0
+                or direct.backend.physics_steps != 288 or direct.backend.control_steps != 72
+                or runner.completed_updates != 3):
+            raise ValueError("诊断未完成真实故障、后续控制和被过滤的PPO更新")
+        for name in ("loop_isolated_control_transitions", "loop_failure_task_resets", "learning_invalid_transitions"):
+            exact(statistics[name], isolated, "生产隔离统计/" + name)
+        exact(statistics["loop_isolation_resets"], isolate_resets, "生产子步隔离次数")
+        exact(statistics["failure_counts"]["loop_closure"], isolated, "真实闭链失败回合数")
+        exact(sum(row["excluded_samples"] for row in observer.ppo), isolated, "PPO排除与真实闭链转移")
+        for record in sources:
+            exact(seal(record["path"]), record, "输入原始证据未修改")
+        exact(stable_hash(identity(config)), config["identity_sha256"], "诊断源码与输入身份保持")
+        result = {"schema": "UniversitySCUTLoopResetDiagnosticV1", "passed": True,
+            "formal_training_started": False, "quality_acceptance": False,
+            "formal_tgs_identity_reference": formal["identity_sha256"],
+            "diagnostic_identity_sha256": config["identity_sha256"], "physics_contract": config["physics_contract"],
+            "num_envs": 8192, "seed": 42, "completed_updates": 3, "control_steps": 72, "physics_steps": 288,
+            "initial_validation": initial, "source_fault_all_fields_exact": True,
+            "first_two_ppo_updates_exact": True, "substep_isolations": observer.isolations,
+            "fault_controls": observer.fault_controls, "ppo": observer.ppo,
+            "physics_statistics": statistics, "learning_statistics": runner.algorithm.learning_totals,
+            "records": records, "sources_unchanged": True,
+            "evidence_scope": "natural_original_PGS_fault_through_production_guard_isolation_task_reset_and_masked_PPO",
+            "long_term_TGS_stability_proven": False}
+        write_json(args.output / "verification.json", result)
+        print("SCUT_LOOP_EPISODE_RESET_VERIFIED " + json.dumps({key: result[key] for key in
+              ("passed", "num_envs", "completed_updates", "physics_steps")}), flush=True)
+    except BaseException as error:
+        write_json(args.output / "diagnostic_failure.json", {"error": type(error).__name__, "message": str(error),
+            "traceback": traceback.format_exc(), "isolations": [] if observer is None else observer.isolations,
+            "ppo": [] if observer is None else observer.ppo})
+        raise
+    finally:
+        if observer is not None:
+            observer.detach()
+        if runner is not None:
+            runner.close()
+        if direct is not None:
+            direct.close()
+
+
+def main():
+    parser = argparse.ArgumentParser(description="真实8192环境PGS闭链故障逐环境隔离及PPO排除验证")
+    parser.add_argument("--source-run", type=Path, default=SOURCE_ROOT / "training/scut_recovery")
+    parser.add_argument("--baseline", type=Path, default=SOURCE_ROOT / "diagnostics/scut_closure_baseline_20261125_a")
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--check-inputs", action="store_true")
+    args = parser.parse_args()
+    formal, config, manifest, fault, updates, sources = check_inputs(args)
+    if args.check_inputs:
+        print(json.dumps({"schema": "UniversitySCUTLoopResetDiagnosticInputsV1", "checked": True,
+            "formal_tgs_identity_reference": formal["identity_sha256"], "diagnostic_config": config,
+            "sources": sources, "isaac_started": False}, ensure_ascii=False), flush=True)
+        return
+    args.output = args.output.resolve()
+    args.output.mkdir(parents=True)
+    write_json(args.output / "diagnostic_manifest.json", {"schema": "UniversitySCUTLoopResetDiagnosticInputsV1",
+        "formal_tgs_config": formal, "diagnostic_config": config, "sources": sources,
+        "formal_training_started": False, "maximum_updates": 3, "maximum_physics_steps": 288})
+    os.environ["OMNI_KIT_ACCEPT_EULA"] = "YES"
+    from isaaclab.app import AppLauncher
+
+    launcher = AppLauncher({"headless": True, "device": "cuda:0", "livestream": -1, "enable_cameras": False})
+    try:
+        execute(args, formal, config, manifest, fault, updates, sources)
+    except BaseException as error:
+        write_json(args.output / "entry_failure.json", {"error": type(error).__name__, "message": str(error),
+            "traceback": traceback.format_exc()})
+        import omni.kit.app
+
+        omni.kit.app.get_app().post_quit(1)
+        raise
+    finally:
+        launcher.app.close()
+
+
+if __name__ == "__main__":
+    main()
